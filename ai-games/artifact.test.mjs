@@ -7,6 +7,28 @@ test('public IDs and published paths cannot address private artifacts', () => {
   assert.equal(validId('oVXfHVxRFo55saZAqoKj'), true);
   assert.throws(() => manifestFor({ fileManifest: [{name:'index.html'}], storageBasePath: 'games/private' }, 'public'));
 });
+test('released files resolve only inside the listed game and release', async () => {
+  const game = {
+    fileManifest: [{ name: 'index.html' }, { name: 'game.js' }],
+    releaseId: 'release_1',
+    storageBasePath: 'ai_game_releases/public/release_1/files',
+  };
+  const fetched = [];
+  await loadArtifact(game, 'public', async path => {
+    fetched.push(path);
+    return new Response('ready');
+  });
+  assert.deepEqual(fetched, ['ai_game_releases/public/release_1/files/index.html', 'ai_game_releases/public/release_1/files/game.js']);
+  for (const location of [
+    'ai_game_releases/another/release_1/files',
+    'ai_game_releases/public/another/files',
+    'ai_game_releases/public/release_1/files/private',
+  ]) {
+    assert.throws(() => manifestFor({ ...game, storageBasePath: location }, 'public'), /Unexpected game location/);
+  }
+  assert.throws(() => manifestFor({ ...game, releaseId: '../draft' }, 'public'), /Unexpected game location/);
+  assert.throws(() => manifestFor({ ...game, releaseId: undefined }, 'public'), /Unexpected game location/);
+});
 test('manifest requires an entrypoint and safe unique bounded files', () => {
   for (const name of ['../main.js', '/main.js', '.hidden.js', 'a//main.js', 'a\\main.js', 'a/.hidden.js', 'main.exe']) {
     assert.throws(() => manifestFor({fileManifest:[{name:'index.html'},{name}]},'public'));

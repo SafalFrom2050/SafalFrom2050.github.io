@@ -19,8 +19,10 @@ export function manifestFor(game, id) {
   const names = entries.map(entry => entry?.name).filter(name =>
     !(typeof name === 'string' && /^preview(?:_v\d+)?\.(?:png|jpe?g|webp)$/i.test(name)));
   if (names.some(name => !validName(name)) || new Set(names).size !== names.length || !names.includes('index.html')) throw new Error('Invalid game files');
-  const base = game.storageBasePath ?? `ai_games_files/${id}`;
-  if (base !== `ai_games_files/${id}`) throw new Error('Unexpected game location');
+  const legacyBase = `ai_games_files/${id}`;
+  const releaseBase = validId(game.releaseId) ? `ai_game_releases/${id}/${game.releaseId}/files` : null;
+  const base = game.storageBasePath ?? legacyBase;
+  if (base !== legacyBase && base !== releaseBase) throw new Error('Unexpected game location');
   return { names, base };
 }
 export async function boundedBytes(response) {
