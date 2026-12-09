@@ -1107,7 +1107,6 @@
             <div class="modal-drag-handle" aria-hidden="true"></div>
             <button class="modal-close" type="button" aria-label="Close preview" onclick="closeModal()"><i class="material-icons" aria-hidden="true">close</i></button>
             <div id="modalPlayer" class="modal-player" style="display: none; position: relative;">
-                <iframe id="gameIframe" src="" title="AI game preview"></iframe>
                 <button class="fullscreen-btn" type="button" onclick="toggleFullscreen()" title="Fullscreen" aria-label="Toggle fullscreen">
                     <i class="material-icons">fullscreen</i>
                 </button>
@@ -1149,7 +1148,6 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-storage-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-check-compat.js"></script>
     <script src="/js/logo.js"></script>
     <script src="/js/app-promo.js"></script>
@@ -1177,15 +1175,6 @@
             );
         } catch (e) { console.warn("AppCheck failed to init", e); }
 
-        window.addEventListener('DOMContentLoaded', () => {
-            // Register AI Game Service Worker for virtual runtime
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('/ai-game-sw.js?v=3', { scope: '/' })
-                    .then(reg => console.log('[SW] Service Worker Registered', reg))
-                    .catch(err => console.warn('[SW] Registration failed', err));
-            }
-        });
-
         const linksList = document.getElementById('linksList');
         const db = firebase.firestore();
         const rtdb = firebase.database();
@@ -1203,7 +1192,9 @@
                 rating: data.stats ? data.stats.averageRating : 0,
                 isPortrait: data.isPortrait || false,
                 storageBasePath: data.storageBasePath || null,
-                projectId: data.projectId || null,
+                releaseId: data.releaseId || null,
+                playUrl: data.playUrl ?? null,
+                hasInlineGame: Boolean(data.htmlContent),
                 fileManifest: data.fileManifest || null,
                 imageUrl: (data.screenshotUrls && data.screenshotUrls.length > 0) ? data.screenshotUrls[0] : '/images/cover.png'
             };
@@ -1307,7 +1298,6 @@
         const mBanner = document.getElementById('modalBanner');
         const mPlayer = document.getElementById('modalPlayer');
         const mBrowserHelp = document.getElementById('browserHelp');
-        const mIframe = document.getElementById('gameIframe');
         const mTitle = document.getElementById('modalTitle');
         const mCategory = document.getElementById('modalCategory');
         const mStats = document.getElementById('modalStats');
@@ -1315,9 +1305,12 @@
         const mPlayBtn = document.getElementById('modalPlayBtn');
 
         let currentPlayerGame = null;
+        let modalRevision = 0;
         let previousFocus = null;
 
         function openModal(game) {
+            modalRevision++;
+            setPlayLoading(false);
             previousFocus = document.activeElement;
             currentPlayerGame = game;
             mCard.classList.remove('playing', 'restricted');
@@ -1325,7 +1318,7 @@
             mBanner.alt = `${game.title || 'Game'} preview`;
             mBanner.style.display = 'block';
             mPlayer.style.display = 'none';
-            mIframe.src = "about:blank";
+            mPlayer.querySelector('iframe')?.remove();
 
             mTitle.innerText = game.title;
             mCategory.textContent = game.category || 'AI game';
@@ -1344,7 +1337,7 @@
             mDesc.innerText = game.description || "No description available for this AI game.";
 
             // Initial button states
-            if (game.storageBasePath && game.fileManifest) {
+            if (game.playUrl || game.hasInlineGame || (game.storageBasePath && game.fileManifest)) {
                 mPlayBtn.style.display = 'flex';
                 mPlayBtn.onclick = () => launchGame(game);
             } else {
@@ -1425,6 +1418,13 @@
             });
         }
 
+        function setPlayLoading(loading) {
+            mPlayBtn.disabled = loading;
+            mPlayBtn.innerHTML = loading
+                ? '<div class="dot-pulse" style="left:0;--accent:#0f172a"></div>'
+                : '<i class="material-icons" style="font-size: 18px; margin-right: 5px;">play_arrow</i> PLAY NOW';
+        }
+
         async function launchGame(game) {
             // Instagram/Facebook iOS Fallback
             if (isRestrictedBrowser()) {
@@ -1437,34 +1437,13 @@
                 return;
             }
 
-            mPlayBtn.innerHTML = '<div class="dot-pulse" style="left:0;--accent:#0f172a"></div>';
-            mPlayBtn.disabled = true;
-
+            const revision = modalRevision;
+            setPlayLoading(true);
             try {
-                const storage = firebase.storage();
-                const manifest = {};
-
-                // Fetch download URLs for all critical files
-                const fetchPromises = game.fileManifest.map(async (file) => {
-                    try {
-                        const url = await storage.ref(`${game.storageBasePath}/${file.name}`).getDownloadURL();
-                        manifest[file.name] = url;
-                    } catch (e) { console.warn(`Failed to get URL for ${file.name}`, e); }
-                });
-
-                await Promise.all(fetchPromises);
-
-                // Register with Service Worker
-                const reg = await navigator.serviceWorker.ready;
-                if (reg.active) {
-                    reg.active.postMessage({
-                        type: 'REGISTER_GAME',
-                        projectId: game.projectId || game.id,
-                        manifest: manifest
-                    });
-                } else {
-                    console.warn("Service Worker active instance not found.");
-                }
+                const { createGameFrame } = await import('../published-player.mjs');
+                const frame = await createGameFrame(game, game.id, db);
+                if (revision !== modalRevision) return;
+                mPlayer.prepend(frame);
 
                 // Update UI: Switch from Banner to Iframe
                 mCard.classList.add('playing');
@@ -1475,17 +1454,13 @@
                 // Update Buttons
                 mPlayBtn.style.display = 'none';
 
-                // Short delay to ensure SW message is processed
-                setTimeout(() => {
-                    mIframe.src = `/ai-game-runtime/${game.projectId || game.id}/index.html`;
-                    gtag('event', 'level_start', {
-                        'level_name': game.title,
-                        'content_type': 'ai_game',
-                        'item_id': game.id
-                    });
-                }, 100);
-
+                gtag('event', 'level_start', {
+                    'level_name': game.title,
+                    'content_type': 'ai_game',
+                    'item_id': game.id
+                });
             } catch (err) {
+                if (revision !== modalRevision) return;
                 console.error("Failed to launch game:", err);
                 alert("We couldn't load the game assets. Please try again in a moment.");
             } finally {
@@ -1495,20 +1470,24 @@
                     'game_id': game.id,
                     'game_title': game.title
                 });
-                mPlayBtn.innerHTML = '<i class="material-icons" style="font-size: 18px; margin-right: 5px;">play_arrow</i> PLAY NOW';
-                mPlayBtn.disabled = false;
+                if (revision === modalRevision) setPlayLoading(false);
             }
         }
 
         function closeModal() {
+            modalRevision++;
             modal.classList.remove('active');
             mCard.style.transform = '';
             mCard.style.transition = '';
-            mIframe.src = "about:blank";
+            mPlayer.querySelector('iframe')?.remove();
             document.body.style.overflow = '';
             document.dispatchEvent(new Event('app:modal-closed'));
             if (previousFocus && previousFocus.isConnected) previousFocus.focus();
         }
+
+        window.addEventListener('pagehide', () => {
+            if (modal.classList.contains('active')) closeModal();
+        });
 
         const sheetHandle = mCard.querySelector('.modal-drag-handle');
         let sheetDragStart = null;

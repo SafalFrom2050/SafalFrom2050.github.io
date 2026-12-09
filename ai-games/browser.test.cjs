@@ -27,6 +27,15 @@ const server = createServer((req, res) => {
     const context = await browser.newContext();
     const page = await context.newPage();
     const errors = [];
+    const deliveryUrl = 'https://skyloop-play-pilot.skyloop-shared-game-assets.workers.dev/play/edge/current/index.html';
+    let published = true;
+    let edgeOpens = 0;
+    let storageRequests = 0;
+    await context.route(deliveryUrl, route => {
+      edgeOpens++;
+      return route.fulfill({ status: published ? 200 : 404, contentType: 'text/html',
+        headers: { 'cache-control': 'no-store' }, body: published ? '<h1>Edge game</h1>' : '<h1>Game unavailable</h1>' });
+    });
     page.on('pageerror', error => errors.push(error.message));
     const files = {
       'index.html': '<!doctype html><link rel="stylesheet" href="css/style.css"><h1 id="game">Starting</h1><script type="module" src="js/main.js"></script>',
@@ -38,9 +47,10 @@ const server = createServer((req, res) => {
     await context.route('https://www.gstatic.com/firebasejs/**', route => route.fulfill({ contentType:'text/javascript', body: `window.firebase={apps:[],initializeApp(){},firestore(){return {collection(){return {doc(id){return {async get(){
       if(id==='private')throw {code:'permission-denied'};
       if(id==='network')throw {code:'unavailable'};
-      return {exists:id!=='missing',data:()=>({title:'Shared test game',description:'A multi-file game',isPublished:true,publishStatus:'complete',...(id==='legacy'?{htmlContent:'<h1>Legacy game</h1>'}:{fileManifest:${JSON.stringify(Object.keys(files).map(name => ({name})))}})})};
+      return {exists:id!=='missing',data:()=>({title:'Shared test game',description:'A multi-file game',isPublished:true,publishStatus:'complete',...(id==='edge'?{releaseId:'current',playUrl:${JSON.stringify(deliveryUrl)}}:{}),...(id==='legacy'?{htmlContent:'<h1>Legacy game</h1>'}:{fileManifest:${JSON.stringify(Object.keys(files).map(name => ({name})))}})})};
     }}}}}}}};` }));
     await context.route('https://firebasestorage.googleapis.com/**', route => {
+      storageRequests++;
       const name = decodeURIComponent(new URL(route.request().url()).pathname.split('/o/')[1]).split('/').slice(2).join('/');
       return route.fulfill({contentType:'text/plain',body:files[name],headers:{'access-control-allow-origin':'*'}});
     });
@@ -78,6 +88,36 @@ const server = createServer((req, res) => {
     await page.goto(`${base}/ai-games/?gameId=legacy`);
     await play.click();
     await page.frameLocator('iframe').getByText('Legacy game',{exact:true}).waitFor();
+    const beforeEdge = storageRequests;
+    await page.goto(`${base}/ai-games/?gameId=edge`);
+    await play.click();
+    await page.frameLocator('iframe').getByRole('heading', {name:'Edge game'}).waitFor();
+    assert.equal(await page.locator('iframe').getAttribute('src'), deliveryUrl);
+    assert.equal(await page.frames()[1].evaluate(() => self.origin), 'null');
+    await page.getByRole('button',{name:'Close game',exact:true}).click();
+    published = false;
+    await play.click();
+    await page.frameLocator('iframe').getByRole('heading', {name:'Game unavailable'}).waitFor();
+    assert.equal(edgeOpens, 2);
+    assert.equal(storageRequests, beforeEdge);
+    const library = await context.newPage();
+    await library.addInitScript(game => {
+      // The library may have cached cards from before the migration.
+      if (location.pathname !== '/ai-games/library/') return;
+      localStorage.setItem('bio_games_cache', JSON.stringify({games:[game]}));
+    }, { id:'edge', title:'Shared test game', storageBasePath:'ai_games_files/edge', fileManifest:[{name:'index.html'}] });
+    await library.route('https://www.gstatic.com/firebasejs/**', route => route.fulfill({contentType:'text/javascript', body:
+      `window.firebase={initializeApp(){},database:()=>({ref:()=>({once:async()=>{throw Error('offline catalog')}})}),
+        firestore:()=>({collection:()=>({doc:()=>({get:async()=>({exists:true,data:()=>({title:'Shared test game',isPublished:true,publishStatus:'complete',releaseId:'current',playUrl:${JSON.stringify(deliveryUrl)}})})})})})};` }));
+    published = true;
+    await library.goto(`${base}/ai-games/library/?game=edge`, {waitUntil:'domcontentloaded'});
+    await library.locator('#modalPlayBtn').click();
+    await library.frameLocator('#modalPlayer iframe').getByRole('heading', {name:'Edge game'}).waitFor();
+    await library.getByRole('button', {name:'Close preview'}).click();
+    assert.equal(await library.locator('#modalPlayer iframe').count(), 0);
+    assert.equal(edgeOpens, 3);
+    assert.equal(storageRequests, beforeEdge);
+    await library.close();
     // Model browsers without element fullscreen (including iPhone Safari).
     await page.addInitScript(() => {
       Object.defineProperty(document, 'fullscreenEnabled', {configurable:true, get:()=>false});
