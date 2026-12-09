@@ -5,8 +5,12 @@
 to `/ai-games/`, preserving the query. No app URL change or server rewrite is
 required. Publish this directory with the existing GitHub Pages deployment.
 
-The page reads one public `ai_games` document and only displays complete,
-published games. It performs no authenticated requests or engagement writes.
+The page reads the public `ai_games` document and displays complete,
+published games. The share page and library both open the exact versioned
+`playUrl` advertised for that game in an opaque sandboxed iframe. Each open
+revalidates publication at the Worker. An unavailable release shows its error
+inside the frame. When the URL is absent, the player checks the current
+listing again and opens its Firebase files or legacy inline HTML.
 The public Firebase configuration is the same one used by `/ai-games/library/`.
 
 `artifact.mjs` validates and downloads bounded published manifests (32 files,
@@ -17,11 +21,11 @@ Android player. Binary game assets remain byte-preserving data URLs.
 `memory-player.mjs` packages files into an opaque sandboxed iframe. Relative
 scripts, CSS, module imports, and fetch/XHR requests resolve against the
 validated in-memory files. Acorn 8.18.0 is vendored with its MIT license to
-rewrite JavaScript imports using syntax locations. No service worker or remote
-player origin is needed. Closing the player destroys its frame and resources.
+rewrite JavaScript imports using syntax locations. Closing either player
+destroys its frame and resources.
 
-Game preferences use temporary in-frame storage and are discarded when the
-game closes. Camera, microphone, and other privileged native features are not
+The Firebase player offers temporary in-frame storage for game preferences.
+Camera, microphone, and other privileged native features are not
 enabled. Games requiring those features should be played in the Android app.
 This browser player does not emulate Android bridge APIs.
 

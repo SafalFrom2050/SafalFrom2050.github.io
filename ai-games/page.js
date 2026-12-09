@@ -1,10 +1,11 @@
-import { validId, loadArtifact } from './artifact.mjs';
-import { playerDocument } from './memory-player.mjs';
+import { validId } from './artifact.mjs';
+import { createGameFrame, readPublishedGame } from './published-player.mjs';
 import { setupPlayerDisplay } from './player-display.mjs';
 
 const $ = id => document.getElementById(id);
 const id = new URL(location.href).searchParams.get('gameId');
 let game;
+let visit = 0;
 const status = message => { $('status').textContent = message; };
 
 const display = setupPlayerDisplay({
@@ -23,21 +24,13 @@ async function closePlayer() {
 }
 
 async function play() {
+  const openingVisit = visit;
   $('play').disabled = true;
   status('Loading game files…');
   try {
 
-    const files = await loadArtifact(game, id, path => fetch(
-      `https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/${encodeURIComponent(path)}?alt=media`,
-      { credentials: 'omit', signal: AbortSignal.timeout(20000) }
-    ));
-
-    const frame = document.createElement('iframe');
-    frame.title = game.title || 'AI game';
-    frame.setAttribute('sandbox', 'allow-scripts allow-pointer-lock');
-    frame.setAttribute('allow', 'fullscreen');
-    frame.referrerPolicy = 'no-referrer';
-    frame.srcdoc = playerDocument(files);
+    const frame = await createGameFrame(game, id, firebase.firestore());
+    if (openingVisit !== visit) return;
     $('frame-host').classList.toggle('portrait', game.isPortrait !== false && game.orientation !== 'landscape');
     $('frame-host').replaceChildren(frame);
     $('details').hidden = true;
@@ -65,9 +58,8 @@ async function load() {
       projectId: 'dif-instantgames',
       appId: '1:555879374010:web:405a0d17f2b1b20e85b683'
     });
-    const snapshot = await firebase.firestore().collection('ai_games').doc(id).get({ source: 'server' });
-    game = snapshot.exists ? snapshot.data() : null;
-    if (!game || game.isPublished !== true || game.publishStatus !== 'complete') {
+    game = await readPublishedGame(firebase.firestore(), id);
+    if (!game) {
       $('title').textContent = 'Game unavailable';
       status('This game does not exist or is no longer published.');
       return;
@@ -96,5 +88,13 @@ async function load() {
 $('play').addEventListener('click', play);
 $('stop').addEventListener('click', async () => { await closePlayer(); $('play').focus(); });
 $('retry').addEventListener('click', () => location.reload());
+window.addEventListener('pagehide', () => {
+  visit++;
+  if ($('player').hidden) return;
+  $('frame-host').replaceChildren();
+  void display.exit();
+  $('player').hidden = true;
+  $('details').hidden = false;
+});
 
 load();

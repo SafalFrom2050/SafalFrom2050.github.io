@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { manifestFor, loadArtifact, validId, MAX_FILE, MAX_TOTAL } from './artifact.mjs';
+import { publishedPlayUrl } from './published-player.mjs';
+
+test('only the advertised canonical URL can navigate the sandboxed release frame', () => {
+  const expected = 'https://skyloop-play-pilot.skyloop-shared-game-assets.workers.dev/play/game/r1/index.html';
+  const release = { releaseId: 'r1' };
+  assert.equal(publishedPlayUrl(release, 'game'), null);
+  assert.equal(publishedPlayUrl({ ...release, playUrl: expected }, 'game'), expected);
+  for (const playUrl of [expected + '?v=1', expected.replace('/r1/', '/old/'), expected.replace('.dev/', '.dev.example/'), '', 'data:text/html,unavailable']) {
+    assert.throws(() => publishedPlayUrl({ ...release, playUrl }, 'game'));
+  }
+  assert.throws(() => publishedPlayUrl({ ...release, playUrl: expected }, 'another'));
+});
 
 test('public IDs and published paths cannot address private artifacts', () => {
   for (const id of ['', '../draft', 'a/b', 'a?b', 'a'.repeat(129)]) assert.equal(validId(id), false);
