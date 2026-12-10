@@ -1,0 +1,33 @@
+name: AI game player
+
+on:
+  pull_request:
+    paths:
+      - "ai-games/**"
+      - ".github/workflows/ai-game-player.yml"
+  push:
+    branches: [master]
+    paths:
+      - "ai-games/**"
+      - ".github/workflows/ai-game-player.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  player:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+      - name: Check public artifact and release policies
+        run: node --test ai-games/artifact.test.mjs
+      - name: Check sandbox and permission behavior in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ai-game-browser" --ignore-scripts --no-audit --no-fund playwright-core@1.62.1
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/ai-game-browser/node_modules/playwright-core"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node ai-games/browser.test.cjs
