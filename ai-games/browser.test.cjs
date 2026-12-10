@@ -94,6 +94,19 @@ const server = createServer((req, res) => {
     await page.frameLocator('iframe').getByRole('heading', {name:'Edge game'}).waitFor();
     assert.equal(await page.locator('iframe').getAttribute('src'), deliveryUrl);
     assert.equal(await page.frames()[1].evaluate(() => self.origin), 'null');
+    assert.equal(await page.frames()[1].evaluate(() => document.featurePolicy.allowsFeature('camera')), false);
+    assert.equal(await page.locator('iframe').getAttribute('allow'), "fullscreen; camera 'none'; microphone 'none'");
+    const cameraFrame = await page.evaluate(async () => {
+      const { createGameFrame } = await import('/ai-games/published-player.mjs');
+      const id = 'oVXfHVxRFo55saZAqoKj';
+      const releaseId = 'legacy-8a66f7aa44c76994789251dcac7736392071b151b23c6a23a34d8faa6cdde62d';
+      const origin = 'https://skyloop-camera-food.skyloop-shared-game-assets.workers.dev';
+      const frame = await createGameFrame({ releaseId, playUrl: `${origin}/play/${id}/${releaseId}/index.html` }, id);
+      return { origin, sandbox: frame.sandbox.value, allow: frame.allow, referrer: frame.referrerPolicy };
+    });
+    assert.equal(cameraFrame.sandbox, 'allow-scripts allow-same-origin');
+    assert.equal(cameraFrame.allow, `fullscreen; camera ${cameraFrame.origin}; microphone 'none'`);
+    assert.equal(cameraFrame.referrer, 'no-referrer');
     await page.getByRole('button',{name:'Close game',exact:true}).click();
     published = false;
     await play.click();
