@@ -14,6 +14,20 @@ test('only the advertised canonical URL can navigate the sandboxed release frame
   assert.throws(() => publishedPlayUrl({ ...release, playUrl: expected }, 'another'));
 });
 
+test('camera players accept only their own reviewed release, origin and entry point', () => {
+  const gameId = 'oVXfHVxRFo55saZAqoKj';
+  const releaseId = 'legacy-8a66f7aa44c76994789251dcac7736392071b151b23c6a23a34d8faa6cdde62d';
+  const origin = 'https://skyloop-camera-food.skyloop-shared-game-assets.workers.dev';
+  const playUrl = `${origin}/play/${gameId}/${releaseId}/index.html`;
+  assert.equal(publishedPlayUrl({ releaseId, playUrl }, gameId), playUrl);
+  for (const wrong of [
+    playUrl.replace('camera-food', 'camera-vitreous'), playUrl.replace('camera-food', 'play-pilot'),
+    playUrl.replace('.dev/', '.dev.example/'), playUrl.replace('index.html', 'preview.html')
+  ]) assert.throws(() => publishedPlayUrl({ releaseId, playUrl: wrong }, gameId));
+  assert.throws(() => publishedPlayUrl({ releaseId: 'replacement', playUrl: playUrl.replace(releaseId, 'replacement') }, gameId));
+  assert.throws(() => publishedPlayUrl({ releaseId, playUrl: playUrl.replace(gameId, 'other') }, 'other'));
+});
+
 test('public IDs and published paths cannot address private artifacts', () => {
   for (const id of ['', '../draft', 'a/b', 'a?b', 'a'.repeat(129)]) assert.equal(validId(id), false);
   assert.equal(validId('oVXfHVxRFo55saZAqoKj'), true);

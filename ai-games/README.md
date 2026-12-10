@@ -6,8 +6,12 @@ to `/ai-games/`, preserving the query. No app URL change or server rewrite is
 required. Publish this directory with the existing GitHub Pages deployment.
 
 The page reads the public `ai_games` document and displays complete,
-published games. The share page and library both open the exact versioned
-`playUrl` advertised for that game in an opaque sandboxed iframe. Each open
+published games. The share page and library open the exact versioned `playUrl`
+advertised for each game. Ordinary games run in an opaque sandbox. Vitreous
+Keys AR, Catch The Food and Velocity Vestige each have a separate Cloudflare
+origin for their reviewed release. Only those three exact URLs receive camera
+delegation. The browser asks the player for permission and processes the video
+on the device. Microphone access is disabled. Each open
 revalidates publication at the Worker. An unavailable release shows its error
 inside the frame. When the URL is absent, the player checks the current
 listing again and opens its Firebase files or legacy inline HTML.
@@ -25,8 +29,8 @@ rewrite JavaScript imports using syntax locations. Closing either player
 destroys its frame and resources.
 
 The Firebase player offers temporary in-frame storage for game preferences.
-Camera, microphone, and other privileged native features are not
-enabled. Games requiring those features should be played in the Android app.
+Games that require camera access can use their reviewed Cloudflare release or
+the Android app.
 This browser player does not emulate Android bridge APIs.
 
 The share page reuses the site's sprite logo, fonts, Skyloop blue accent, and
