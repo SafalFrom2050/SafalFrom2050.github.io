@@ -40,7 +40,7 @@ jobs:
         run: |
           git add -A -- 'game/*/index.html' library/genres/ library/index.html index.html \
             ai-games/library/index.html 'blog/*.html' blog/list.json js/genre-paths.json \
-            'sitemap*.xml' scripts/games-cache.json scripts/build-meta.json
+            'sitemap*.xml' robots.txt scripts/games-cache.json scripts/build-meta.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

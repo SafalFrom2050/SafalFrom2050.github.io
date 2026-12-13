@@ -14,4 +14,4 @@ Edit game markup in `scripts/game-page-template.html`, game-specific tips and ti
 
 Link to classic games at `/game/<id>/`. The old `/game/?id=<id>` route redirects in the browser because this host cannot route by query string. The AI player uses `/ai-games/?gameId=<id>`.
 
-Submit [the sitemap index](https://gamesp.xyz/sitemap.xml) to search engines. Games without descriptions or editorial tips stay playable in the directory and are omitted from the game sitemaps until their content is ready. The build omits modification dates because the catalog has no reliable content revision timestamp.
+Submit [the sitemap index](https://gamesp.xyz/sitemap.xml) to search engines. The build also lists its child sitemaps directly in `robots.txt` so crawlers can find them independently. Keep manual crawl rules outside the generated section. Games without descriptions or editorial tips stay playable in the directory and are omitted from the game sitemaps until their content is ready. The build omits modification dates because the catalog has no reliable content revision timestamp.

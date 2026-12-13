@@ -30,7 +30,8 @@ test('static links reach every game and every sitemap URL with consistent metada
     const submitted = children.flatMap(child => locations(child.slice(1)));
     const sitemap = new Set(submitted);
     assert.equal(sitemap.size, submitted.length);
-    assert.match(read('robots.txt'), /Sitemap: https:\/\/gamesp\.xyz\/sitemap\.xml/);
+    const directives = Array.from(read('robots.txt').matchAll(/^Sitemap: (\S+)$/gmi), m => m[1]);
+    assert.deepEqual(directives, ['/sitemap.xml', ...children].map(route => ORIGIN + route));
     assert.ok(sitemap.has('/blog/') && sitemap.has('/library/genres/'));
     const publicPages = new Set(sitemap);
     for (const game of games.values()) {
