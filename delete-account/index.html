@@ -1,28 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-agp="arcade">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Verify your identity and permanently delete your alt games portal account.">
+    <meta name="description" content="Verify your identity and permanently delete your Alt Games Portal account.">
     <link rel="canonical" href="https://gamesp.xyz/delete-account/">
     <link rel="icon" type="image/png" href="/images/favicon-rounded.png">
     <link rel="apple-touch-icon" href="/images/favicon-rounded.png">
     <link rel="manifest" href="/favicons/site.webmanifest">
-    <title>Delete Account | alt games portal</title>
-    
+    <title>Delete Account | Alt Games Portal</title>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    
+
     <!-- Bootstrap -->
     <link href="../css/bootstrap-4.0.0.css" rel="stylesheet">
-    <link href="../style.css?v=3.4" rel="stylesheet">
-    <link id="expressive-footer-styles" href="/css/expressive-footer.css?v=2" rel="stylesheet">
+    <link href="/style.css?v=4" rel="stylesheet">
+
     <link href="account.css?v=1" rel="stylesheet">
-    
+
     <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
@@ -30,41 +30,46 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-check-compat.js"></script>
     <script src="../dataRetreve.js"></script>
 
+    <script defer src="/js/logo.js"></script>
 </head>
-<body class="account-deletion-page">
+<body data-page="info" class="account-deletion-page">
     <!-- Navbar -->
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark card-glass">
-        <div class="container">
-            <a class="navbar-brand" href="/" aria-label="alt games portal home"><span class="sprite-logo" aria-hidden="true"></span> <span class="brand-alt">alt</span> <span class="brand-games">games portal</span></a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain" aria-label="Toggle navigation">
-                <i class="material-icons text-white" style="font-size: 30px;">menu</i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarMain">
-                <div class="navbar-nav ml-auto align-items-lg-center">
-                    <form class="form-inline my-2 my-lg-0 mr-lg-3" onsubmit="event.preventDefault(); window.location.href='/library/?q='+encodeURIComponent(document.getElementById('gameSearch').value);">
-                        <input id="gameSearch" class="form-control" type="search" placeholder="Search games..." aria-label="Search games">
-                    </form>
-                    <a href="/library/" class="nav-link">Library</a>
-                    <a href="/ai-games/library/" class="nav-link">AI games</a>
-                    <a href="/bio/" class="nav-link">Get the app</a>
-                    <a href="/about/" class="nav-link">About</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <a class="skip" href="#content">Skip to content</a>
+<header class="portal-header wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Primary">
+    <div class="destinations">
+      <a href="/" class="nav-classic"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#classic"/></svg><span>Classics</span></a>
+      <a href="/library/" class="nav-explore"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#explore"/></svg><span>Explore</span></a>
+      <a href="/ai-games/library/" class="nav-ai"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#ai"/></svg><span>AI Games</span></a>
+      <a href="/bio/" class="nav-lab"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#lab"/></svg><span><span class="wide-only">Game </span>Lab</span></a>
+    </div>
+    <a class="find" href="/library/" aria-label="Search games"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg></a>
+  </nav>
+  <search class="nav-search">
+      <form action="/library/">
+        <label for="gameSearch"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><span class="sr">Search games</span></label>
+        <input type="search" id="gameSearch" name="q" placeholder="Search games" enterkeyhint="search">
+      </form>
+    </search>
+  <a class="install pill" href="https://play.google.com/store/apps/details?id=dif.instantgames" aria-label="Get app on Google Play"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>Get app</a>
+</header>
 
-    <main class="container account-main">
+    <main class="container account-main" id="content">
         <section class="account-panel" aria-labelledby="delete-title">
             <span class="account-kicker"><span class="account-kicker-dot" aria-hidden="true"></span> ACCOUNT &amp; PRIVACY</span>
             <h1 id="delete-title">Delete your account</h1>
-            <p class="account-intro">Sign in to permanently remove your alt games portal account and profile.</p>
+            <p class="account-intro">Sign in to permanently remove your Alt Games Portal account and profile.</p>
 
             <div id="loginSection" class="account-state">
                 <span class="account-state-icon" aria-hidden="true"><i class="material-icons">verified_user</i></span>
                 <h2>Verify it’s you</h2>
                 <p>For your security, sign in with the Google account connected to your game profile before continuing.</p>
                 <button class="btn-google" type="button" onclick="signInWithGoogle()">
-                    Sign in with Google <i class="material-icons" aria-hidden="true">arrow_forward</i>
+                    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.29-2.66l-3.57-2.77c-.99.66-2.25 1.06-3.72 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88Z"/><path fill="#EA4335" d="M12 5.37c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.55 10.55 0 0 0 12 1a11 11 0 0 0-9.82 6.06L5.84 9.9C6.71 7.3 9.14 5.37 12 5.37Z"/></svg> Sign in with Google
                 </button>
             </div>
 
@@ -102,37 +107,23 @@
         </section>
     </main>
 
-    <footer class="mt-5 py-5 text-center">
-        <div class="container">
-            <a class="footer-brand" href="/">
-                <div class="sprite-logo"></div> <span class="brand-alt">alt</span> <span class="brand-games">games portal</span>
-            </a>
-            
-            <div class="d-block mb-4">
-                <a href="https://play.google.com/store/apps/details?id=dif.instantgames" class="playstore-btn">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height: 48px;">
-                </a>
-            </div>
-
-            <p class="mb-4 opacity-7">Play instantly on the web. Create with Skyloop on Android.</p>
-            
-            <div class="d-flex justify-content-center flex-wrap footer-links">
-                <a href="/about" class="mx-3">About</a>
-                <a href="/contact" class="mx-3">Contact</a>
-                <a href="/privacy" class="mx-3">Privacy</a>
-                <a href="/terms" class="mx-3">Terms</a>
-            </div>
-            
-            <p class="mt-5 mb-0 small opacity-5">© 2026 alt games portal. All rights reserved.</p>
-        </div>
-    </footer>
+    <footer class="agp-footer wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Explore more">
+    <a href="/library/">Library</a><a href="/ai-games/library/">AI Games</a><a href="/bio/">Game Lab</a>
+    <a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+    <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+  </nav>
+  <small>© 2026 Alt Games Portal</small>
+</footer>
 
     <!-- Scripts -->
     <script src="../js/jquery-3.2.1.min.js"></script>
     <script src="../js/popper.min.js"></script>
     <script src="../js/bootstrap-4.0.0.js"></script>
-    <script src="../js/logo.js"></script>
-    <script src="../js/footer.js?v=2"></script>
 
     <script>
         // Initialize App Check
@@ -198,4 +189,3 @@
     </script>
 </body>
 </html>
-

@@ -1,3 +1,4 @@
+import { share, score, node, harmonize } from '../js/catalog.js';
 import { validId } from './artifact.mjs';
 import { createGameFrame, readPublishedGame } from './published-player.mjs';
 import { setupPlayerDisplay } from './player-display.mjs';
@@ -20,7 +21,6 @@ async function closePlayer() {
   $('frame-host').replaceChildren();
   $('player').hidden = true;
   $('details').hidden = false;
-
 }
 
 async function play() {
@@ -28,7 +28,6 @@ async function play() {
   $('play').disabled = true;
   status('Loading game files…');
   try {
-
     const frame = await createGameFrame(game, id, firebase.firestore());
     if (openingVisit !== visit) return;
     $('frame-host').classList.toggle('portrait', game.isPortrait !== false && game.orientation !== 'landscape');
@@ -36,7 +35,8 @@ async function play() {
     $('details').hidden = true;
     $('player').hidden = false;
     status('');
-    $('stop').focus();
+    $('stop').focus({preventScroll:true});
+    $('player').scrollIntoView({block:'start'});
   } catch {
     await closePlayer();
     status('Could not load this game. Check your connection and try Play again, or open the link in a full browser. The game may no longer be available.');
@@ -66,7 +66,7 @@ async function load() {
     }
     const title = typeof game.title === 'string' ? game.title : 'Untitled AI game';
     $('title').textContent = title;
-    document.title = `${title} | alt games portal`;
+    document.title = `${title} | Alt Games Portal`;
     $('description').textContent = typeof game.description === 'string' ? game.description : '';
     $('category').textContent = typeof game.category === 'string' ? game.category : 'AI game';
     const preview = Array.isArray(game.screenshotUrls) && game.screenshotUrls.find(value => {
@@ -76,6 +76,12 @@ async function load() {
       $('preview').onload = () => { $('preview').hidden = false; $('placeholder').hidden = true; };
       $('preview').src = preview;
     }
+    harmonize($('details'), preview);
+    share($('share'), title, 'https://gamesp.xyz/ai-games/?gameId=' + encodeURIComponent(id));
+    const rating = score(game);
+    if (rating) $('facts').append(rating);
+    if (game.stats?.playCount != null) $('facts').append(node('span','',game.stats.playCount.toLocaleString() + ' plays'));
+    if (typeof game.isPortrait === 'boolean') $('facts').append(node('span','',game.isPortrait ? 'Portrait' : 'Landscape'));
     $('details').hidden = false;
     status('');
   } catch (error) {

@@ -1,217 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-agp="arcade">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Contact alt games portal for support, feedback, or business inquiries. We host 10,000+ instant browser games.">
+    <meta name="description" content="Contact Alt Games Portal for support, feedback, or business inquiries. We host 10,000+ instant browser games.">
     <link rel="canonical" href="https://gamesp.xyz/contact">
-    
+
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="alt games portal">
-    <meta property="og:title" content="Contact Us | alt games portal">
-    <meta property="og:description" content="Get in touch with the alt games portal team for support, feedback, or game submissions.">
+    <meta property="og:site_name" content="Alt Games Portal">
+    <meta property="og:title" content="Contact Us | Alt Games Portal">
+    <meta property="og:description" content="Get in touch with the Alt Games Portal team for support, feedback, or game submissions.">
     <meta property="og:image" content="https://gamesp.xyz/images/social-preview-2026.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1730">
     <meta property="og:image:height" content="909">
-    <meta property="og:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+    <meta property="og:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
     <meta property="og:url" content="https://gamesp.xyz/contact">
-    
+
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Contact Us | alt games portal">
-    <meta name="twitter:description" content="Get in touch with the alt games portal team for support, feedback, or game submissions.">
+    <meta name="twitter:title" content="Contact Us | Alt Games Portal">
+    <meta name="twitter:description" content="Get in touch with the Alt Games Portal team for support, feedback, or game submissions.">
     <meta name="twitter:image" content="https://gamesp.xyz/images/social-preview-2026.png">
-    <meta name="twitter:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
-    
+    <meta name="twitter:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+
     <link rel="apple-touch-icon" href="/images/favicon-rounded.png">
     <link rel="icon" type="image/png" href="/images/favicon-rounded.png">
     <link rel="manifest" href="/favicons/site.webmanifest">
-    <title>Contact Us | alt games portal</title>
-    
+    <title>Contact Us | Alt Games Portal</title>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    
+
     <link href="../css/bootstrap-4.0.0.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link href="../style.css?v=3.4" rel="stylesheet">
-    <link id="expressive-footer-styles" href="/css/expressive-footer.css?v=2" rel="stylesheet">
-    
-    <style>
-        :root {
-            --primary: #ff4757;
-            --primary-hover: #ff3344;
-            --bg-dark: #0f172a;
-            --card-glass: rgba(255, 255, 255, 0.03);
-            --border-glass: rgba(255, 255, 255, 0.08);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #22d3ee;
-        }
+    <link href="/style.css?v=4" rel="stylesheet">
 
-        body {
-            font-family: 'JetBrains Mono', monospace;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            padding-top: 80px;
-        }
-
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Press Start 2P', system-ui;
-        }
-
-        /* Glassmorphism Styling */
-        .glass-card {
-            background: var(--card-glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--border-glass);
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            margin-top: 40px;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .glass-card:hover {
-            transform: translateY(-5px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        h1 {
-            font-family: 'Press Start 2P', system-ui;
-            font-size: 1.5rem;
-            letter-spacing: -1px;
-            margin-bottom: 30px;
-            color: #fff;
-            text-transform: uppercase;
-        }
-
-        .contact-form .form-group {
-            margin-bottom: 24px;
-            position: relative;
-        }
-
-        .contact-form label {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            display: block;
-            transition: color 0.3s ease;
-        }
-
-        .contact-form .form-control {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--border-glass);
-            border-radius: 12px;
-            color: white;
-            padding: 14px 18px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .contact-form .form-control:focus {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: var(--primary);
-            box-shadow: 0 0 15px rgba(255, 71, 87, 0.3);
-            outline: none;
-        }
-
-        .contact-form .form-control::placeholder {
-            color: rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-submit {
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 14px;
-            padding: 16px 36px;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            width: 100%;
-            transition: all 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045);
-            margin-top: 10px;
-            cursor: pointer;
-        }
-
-        .btn-submit:hover {
-            background: var(--primary-hover);
-            transform: scale(1.02);
-            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.4);
-        }
-
-        .btn-submit:active {
-            transform: scale(0.98);
-        }
-
-
-
-        .nav-link {
-            color: rgba(255, 255, 255, 0.8) !important;
-            font-weight: 800;
-            margin-left: 20px;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link:hover {
-            color: #fff !important;
-        }
-
-        /* Micro-animations */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .animate-up {
-            animation: fadeIn 0.8s ease-out forwards;
-        }
-
-        .contact-info {
-            margin-top: 30px;
-            font-size: 15px;
-            color: var(--text-muted);
-        }
-
-        .contact-info a {
-            color: var(--accent);
-            text-decoration: none;
-            font-weight: 800;
-        }
-
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-    </style>
+    <script defer src="/js/logo.js"></script>
 </head>
-<body>
-    
+<body data-page="info">
+
     <!-- Navbar -->
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark card-glass">
-        <div class="container">
-            <a class="navbar-brand" href="/"><div class="sprite-logo"></div> <span class="brand-alt">alt</span> <span class="brand-games">games portal</span></a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain" aria-label="Toggle navigation">
-                <i class="material-icons text-white" style="font-size: 30px;">menu</i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarMain">
-                <div class="navbar-nav ml-auto align-items-lg-center">
-                    <form class="form-inline my-2 my-lg-0 mr-lg-3" onsubmit="event.preventDefault(); window.location.href='/library/?q='+document.getElementById('gameSearch').value;">
-                        <input id="gameSearch" class="form-control" type="search" placeholder="Search games..." aria-label="Search">
-                    </form>
-                    <a href="/library/" class="nav-link">Library</a>
-                    <a href="/about" class="nav-link">About</a>
-                    <a href="/contact" class="nav-link">Contact</a>
-                    <a href="/privacy" class="nav-link">Privacy</a>
-                    <a href="/terms" class="nav-link">Terms</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <a class="skip" href="#content">Skip to content</a>
+<header class="portal-header wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Primary">
+    <div class="destinations">
+      <a href="/" class="nav-classic"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#classic"/></svg><span>Classics</span></a>
+      <a href="/library/" class="nav-explore"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#explore"/></svg><span>Explore</span></a>
+      <a href="/ai-games/library/" class="nav-ai"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#ai"/></svg><span>AI Games</span></a>
+      <a href="/bio/" class="nav-lab"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#lab"/></svg><span><span class="wide-only">Game </span>Lab</span></a>
+    </div>
+    <a class="find" href="/library/" aria-label="Search games"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg></a>
+  </nav>
+  <search class="nav-search">
+      <form action="/library/">
+        <label for="gameSearch"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><span class="sr">Search games</span></label>
+        <input type="search" id="gameSearch" name="q" placeholder="Search games" enterkeyhint="search">
+      </form>
+    </search>
+  <a class="install pill" href="https://play.google.com/store/apps/details?id=dif.instantgames" aria-label="Get app on Google Play"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>Get app</a>
+</header>
+    <main id="content">
 
     <div class="container">
         <div class="row justify-content-center">
@@ -219,10 +72,10 @@
                 <div class="glass-card animate-up">
                     <h1 class="page-title">Get in Touch</h1>
                     <p class="text-muted mb-4">Have a suggestion, found a bug, or just want to say hello? We'd love to hear from you.</p>
-                    
+
                     <div class="mt-5 p-4 text-center" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-glass); border-radius: 20px;">
                         <h4 class="mb-3" style="color: white; font-weight: 800;">Email Us Directly</h4>
-                        <a href="mailto:safal.sharma.ss@gmail.com" class="btn-submit d-inline-block" style="text-decoration: none; width: auto; min-width: 250px;">safal.sharma.ss@gmail.com</a>
+                        <a href="mailto:safal.sharma.ss@gmail.com" class="btn-submit d-inline-block" style="text-decoration: none; width: auto; max-width: 100%;">safal.sharma.ss@gmail.com</a>
                         <p class="mt-4 text-muted" style="font-size: 0.9rem;">We typically respond to all inquiries within 24 hours.</p>
                     </div>
                 </div>
@@ -230,39 +83,24 @@
         </div>
     </div>
 
-    <footer class="mt-5 py-5 text-center">
-        <div class="container">
-            <a class="footer-brand" href="/">
-                <span class="brand-alt">alt</span> <span class="brand-games">games portal</span>
-            </a>
-            
-            <div class="d-block mb-4">
-                <a href="https://play.google.com/store/apps/details?id=dif.instantgames" class="playstore-btn">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height: 48px;">
-                </a>
-            </div>
-
-            <p class="mb-4 opacity-7">Play instantly on the web. Create with Skyloop on Android.</p>
-            
-            <div class="d-flex justify-content-center flex-wrap footer-links">
-                <a href="/about" class="mx-3">About</a>
-                <a href="/contact" class="mx-3">Contact</a>
-                <a href="/privacy" class="mx-3">Privacy</a>
-                <a href="/terms" class="mx-3">Terms</a>
-            </div>
-            
-            <p class="mt-5 mb-0 small opacity-5">© 2026 alt games portal. All rights reserved.</p>
-        </div>
-    </footer>
+    </main>
+    <footer class="agp-footer wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Explore more">
+    <a href="/library/">Library</a><a href="/ai-games/library/">AI Games</a><a href="/bio/">Game Lab</a>
+    <a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+    <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+  </nav>
+  <small>© 2026 Alt Games Portal</small>
+</footer>
 
     <!-- Scripts -->
     <script src="../js/jquery-3.2.1.min.js"></script>
-    <script src="../js/popper.min.js"></script> 
+    <script src="../js/popper.min.js"></script>
     <script src="../js/bootstrap-4.0.0.js"></script>
-    <script src="../js/logo.js"></script>
-    <script src="/js/footer.js?v=2"></script>
-
 
 </body>
 </html>
-

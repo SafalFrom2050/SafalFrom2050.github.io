@@ -1,34 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-agp="arcade">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Browse 10,000+ free HTML5 browser games — action, puzzle, sports, racing, arcade & AI-generated games. Play instantly online, no downloads required.">
     <link rel="canonical" href="https://gamesp.xyz/library/">
-    
+
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="alt games portal">
-    <meta property="og:title" content="Free HTML5 Game Library — 10,000+ Browser Games | alt games portal">
+    <meta property="og:site_name" content="Alt Games Portal">
+    <meta property="og:title" content="Free HTML5 Game Library — 10,000+ Browser Games | Alt Games Portal">
     <meta property="og:description" content="Browse and search over 10,000 free high-quality HTML5 browser games. Play instantly anywhere.">
     <meta property="og:image" content="https://gamesp.xyz/images/social-preview-2026.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1730">
     <meta property="og:image:height" content="909">
-    <meta property="og:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+    <meta property="og:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
     <meta property="og:url" content="https://gamesp.xyz/library/">
-    
+
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Free HTML5 Game Library — 10,000+ Browser Games">
     <meta name="twitter:description" content="Browse 10,000+ free HTML5 browser games. Action, puzzle, racing & more — play instantly online.">
     <meta name="twitter:image" content="https://gamesp.xyz/images/social-preview-2026.png">
-    <meta name="twitter:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
-    
+    <meta name="twitter:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+
     <link rel="apple-touch-icon" href="/images/favicon-rounded.png">
     <link rel="icon" type="image/png" href="/images/favicon-rounded.png">
     <link rel="manifest" href="/favicons/site.webmanifest">
-    <title>Free HTML5 Game Library — 10,000+ Browser Games | alt games portal</title>
-    
+    <title>Free HTML5 Game Library — 10,000+ Browser Games | Alt Games Portal</title>
+
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
@@ -51,384 +51,73 @@
       ]
     }
     </script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    
-    <!-- Bootstrap -->
-    <link href="../css/bootstrap-4.0.0.css" rel="stylesheet">
-    <link href="../style.css?v=3.4" rel="stylesheet">
-    <link href="../cookiePopupstyle.css?v=3.4" rel="stylesheet">
-    <link id="expressive-footer-styles" href="/css/expressive-footer.css?v=2" rel="stylesheet">
-    
-    <!-- Firebase (v10 Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
-    <script>
-        var config = {
-            apiKey: "AIzaSyCa21G1mEhrJKmoPLRZ8hbJikyI4lGdY5Y",
-            authDomain: "dif-instantgames.firebaseapp.com",
-            databaseURL: "https://dif-instantgames.firebaseio.com/",
-            projectId: "dif-instantgames",
-            storageBucket: "dif-instantgames.appspot.com",
-            appId: "1:555879374010:web:405a0d17f2b1b20e85b683"
-        };
-        firebase.initializeApp(config);
-    </script>
-    <script src="../js/firestoreService.js?v=2.1"></script>
+  <link rel="preload" as="font" href="/fonts/google-sans-flex/latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script defer src="/js/logo.js"></script>
+
+  <script defer src="/js/analytics.js"></script>
+  <script defer src="/js/app-promo.js"></script>
+  <script defer src="/cookiePopUp.js"></script>
+  <script type="module" src="/js/discover.js"></script>
 </head>
-<body style="padding-top: 80px;">
-<main>
-
-
-
-    
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="/"><div class="sprite-logo"></div> <span class="brand-alt">alt</span> <span class="brand-games">games portal</span></a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain" aria-label="Toggle navigation">
-                <i class="material-icons text-white" style="font-size: 30px;">menu</i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarMain">
-                <div class="navbar-nav ml-auto align-items-lg-center">
-                    <form class="form-inline my-2 my-lg-0 mr-lg-3 d-none d-lg-block" onsubmit="event.preventDefault(); window.location.href='/library/?q='+encodeURIComponent(document.getElementById('navGameSearch').value);">
-                        <input id="navGameSearch" class="form-control" type="search" placeholder="Search games..." aria-label="Search games">
-                    </form>
-                    <a href="/library/" class="nav-link active">Library</a>
-                    <a href="/ai-games/library/" class="nav-link">AI games</a>
-                    <a href="/bio/" class="nav-link">Get the app</a>
-                    <a href="/blog/" class="nav-link">Blog</a>
-                    <a href="/about" class="nav-link">About</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container mt-4">
-        <div class="glass-container library-finder mb-5 animate-in">
-            <span class="expressive-eyebrow"><span class="eyebrow-dot"></span> The full collection</span>
-            <h1 class="h2 mb-2">Find your next favorite game</h1>
-            <p class="library-intro">Pick a category or search for a mood. Every game starts in your browser.</p>
-            <form class="library-search" role="search" onsubmit="event.preventDefault(); triggerSearch();">
-                <label for="gameSearch">Search the library</label>
-                <div class="library-search-controls">
-                    <input id="gameSearch" class="form-control" type="search" placeholder="Game, genre, or mood" autocomplete="off">
-                    <button class="btn btn-primary" type="submit"><i class="material-icons" aria-hidden="true">search</i> Search</button>
-                </div>
-            </form>
-            <div class="category-heading"><strong>Browse by category</strong><button id="allCategoriesBtn" class="category-expand" type="button" aria-expanded="false" aria-controls="categoriesTab">All categories <span aria-hidden="true">⌄</span></button></div>
-            <div class="library-category-filter" id="categoryFilter" hidden>
-                <label class="sr-only" for="categorySearch">Find a category</label>
-                <i class="material-icons" aria-hidden="true">search</i>
-                <input id="categorySearch" type="search" placeholder="Find a category" autocomplete="off">
-            </div>
-            <div class="library-category-grid mb-3" id="categoriesTab" role="group" aria-label="Game categories"></div>
-            <p class="category-empty" id="categoryEmpty" hidden>No categories found.</p>
-            <div id="resultsInfo" class="text-muted small"></div>
-        </div>
-
-        <aside class="app-callout mb-5" data-app-promo hidden aria-label="Android app invitation"></aside>
-
-        <!-- Games Grid -->
-        <div id="scrollView" class="row"></div>
-        
-        <!-- Loader -->
-        <div id="loaderContainer" class="col-12 text-center p-5">
-            <div class="loader-sprite mx-auto"></div>
-        </div>
-        
-        <!-- Load More -->
-        <div class="text-center my-5" id="loadMoreContainer" style="display: none;">
-            <button id="loadMoreBtn" class="btn btn-primary btn-lg rounded-pill px-5">Load More Games</button>
-        </div>
+<body data-page="explore">
+<a class="skip" href="#content">Skip to content</a>
+<header class="portal-header wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Primary">
+    <div class="destinations">
+      <a href="/" class="nav-classic"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#classic"/></svg><span>Classics</span></a>
+      <a href="/library/" class="nav-explore" aria-current="page"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#explore"/></svg><span>Explore</span></a>
+      <a href="/ai-games/library/" class="nav-ai"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#ai"/></svg><span>AI Games</span></a>
+      <a href="/bio/" class="nav-lab"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#lab"/></svg><span><span class="wide-only">Game </span>Lab</span></a>
     </div>
+    <a class="find" href="#gameSearch" aria-label="Search games"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg></a>
+  </nav>
+
+  <a class="install pill" href="https://play.google.com/store/apps/details?id=dif.instantgames" aria-label="Get app on Google Play"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>Get app</a>
+</header>
+<main id="content" class="wrap">
+  <div class="library-head"><h1>Explore</h1>
+    <search class="library-search">
+      <form action="/library/">
+        <label for="gameSearch"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><span class="sr">Search games</span></label>
+        <input type="search" id="gameSearch" name="q" placeholder="Search games" enterkeyhint="search">
+      </form>
+    </search>
+    <button class="surprise" id="surprise" type="button"><span>Surprise me<small>Play a random game</small></span><span class="dice"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#dice"/></svg></span></button>
+  </div>
+  <div id="genres" class="chips" role="group" aria-label="Filter by genre"></div>
+  <section id="catalog" class="shelf" hidden>
+    <div class="bar category-heading">
+      <h2>Genres</h2>
+      <label><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><span class="sr">Find a category</span><input id="categorySearch" type="search" placeholder="Find a genre"></label>
+    </div>
+    <div id="tiles" class="tiles"></div>
+    <button class="pill more" id="allCategoriesBtn" hidden>All categories</button>
+  </section>
+  <section id="results" class="shelf">
+    <div class="bar"><h2 id="shelfTitle">All games</h2><span id="resultsInfo" role="status"></span></div>
+    <div id="shelfStatus" role="status"></div>
+    <ul id="grid" class="games" role="list"></ul>
+    <button class="pill more" id="loadMoreBtn" hidden>Load more games</button>
+  </section>
+  <aside class="app-callout" data-agp="studio" data-app-promo hidden aria-label="Android app invitation"></aside>
 </main>
-
-    <footer class="mt-5 py-5 text-center">
-        <div class="container">
-            <a class="footer-brand" href="/">
-                <span class="brand-alt">alt</span> <span class="brand-games">games portal</span>
-            </a>
-            
-            <div class="d-block mb-4">
-                <a href="https://play.google.com/store/apps/details?id=dif.instantgames" class="playstore-btn">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height: 48px;">
-                </a>
-            </div>
-
-            <p class="mb-4 opacity-7">Play instantly on the web. Create with Skyloop on Android.</p>
-            
-            <div class="d-flex justify-content-center flex-wrap footer-links">
-                <a href="/about" class="mx-3">About</a>
-                <a href="/contact" class="mx-3">Contact</a>
-                <a href="/privacy" class="mx-3">Privacy</a>
-                <a href="/terms" class="mx-3">Terms</a>
-            </div>
-            
-            <p class="mt-5 mb-0 small opacity-5">© 2026 alt games portal. All rights reserved.</p>
-        </div>
-    </footer>
-
-
-
-    <!-- Scripts -->
-    <script src="../js/jquery-3.2.1.min.js"></script>
-    <script src="../js/popper.min.js"></script> 
-    <script src="../js/bootstrap-4.0.0.js"></script>
-    <script src="../js/logo.js"></script>
-    <script src="../js/footer.js?v=2"></script>
-    <script src="../js/app-promo.js"></script>
-    <script src="../cookiePopUp.js?v=2.4"></script>
-    
-    <script>
-        let currentCategory = 'all';
-        let isFetching = false;
-        let isSearchMode = false;
-        let gameQueue = [];
-        const popularCategories = ['all', 'action', 'arcade', 'puzzle', 'racing', 'sports', 'casual', 'brain'];
-        const mobileCategories = ['all', 'action', 'puzzle', 'casual'];
-
-        async function init() {
-            // Check for search query in URL
-            const urlParams = new URLSearchParams(window.location.search);
-            const query = urlParams.get('q');
-            const category = urlParams.get('cat');
-
-            // Load Categories
-            const categories = await firestoreService.fetchCategories();
-            const tab = document.getElementById('categoriesTab');
-            
-            const sortedCategories = [...categories].sort((a, b) => {
-                const aRank = popularCategories.indexOf(a.toLowerCase());
-                const bRank = popularCategories.indexOf(b.toLowerCase());
-                return (aRank < 0 ? 999 : aRank) - (bRank < 0 ? 999 : bRank) || a.localeCompare(b);
-            });
-            const showAll = !!category && !popularCategories.includes(category.toLowerCase());
-            if (showAll) document.getElementById('allCategoriesBtn').setAttribute('aria-expanded', 'true');
-            sortedCategories.forEach(cat => {
-                const chip = document.createElement('button');
-                chip.type = 'button';
-                // Determine if this chip should be active (matching URL param or default to 'all')
-                const isActive = (category && category.toLowerCase() === cat.toLowerCase()) || (!category && cat.toLowerCase() === 'all');
-                chip.className = 'category-chip' + (isActive ? ' active' : '');
-                chip.dataset.category = cat.toLowerCase();
-                chip.setAttribute('aria-pressed', String(isActive));
-                chip.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
-                chip.onclick = () => loadCategory(cat, chip, true);
-                tab.appendChild(chip);
-
-            });
-
-            document.getElementById('allCategoriesBtn').onclick = function () {
-                const expanded = this.getAttribute('aria-expanded') === 'true';
-                this.setAttribute('aria-expanded', String(!expanded));
-                if (expanded) document.getElementById('categorySearch').value = '';
-                updateCategoryVisibility();
-                tab.scrollTop = 0;
-            };
-            document.getElementById('categorySearch').addEventListener('input', updateCategoryVisibility);
-            window.matchMedia('(max-width: 480px)').addEventListener('change', updateCategoryVisibility);
-            updateCategoryVisibility();
-            if (showAll) requestAnimationFrame(() => revealActiveCategory());
-
-            if (query) {
-                document.getElementById('gameSearch').value = query;
-                document.getElementById('navGameSearch').value = query;
-                performSearch(query);
-            } else if (category && category.toLowerCase() !== 'all') {
-                loadCategory(category, null, false);
-            } else {
-                loadCategory('all', null, false);
-            }
-        }
-
-        function updateCategoryVisibility() {
-            const tab = document.getElementById('categoriesTab');
-            const expanded = document.getElementById('allCategoriesBtn').getAttribute('aria-expanded') === 'true';
-            const filter = document.getElementById('categorySearch').value.trim().toLowerCase();
-            const active = tab.querySelector('.category-chip.active');
-            const visiblePopular = window.matchMedia('(max-width: 480px)').matches ? mobileCategories : popularCategories;
-            const extraActive = active && !visiblePopular.includes(active.dataset.category) ? active : null;
-            let visibleCount = 0;
-
-            tab.classList.toggle('expanded', expanded);
-            document.getElementById('categoryFilter').hidden = !expanded;
-            tab.querySelectorAll('.category-chip').forEach(chip => {
-                const rank = visiblePopular.indexOf(chip.dataset.category);
-                const visible = expanded
-                    ? chip.dataset.category.includes(filter)
-                    : (rank >= 0 && rank < visiblePopular.length - (extraActive ? 1 : 0)) || chip === extraActive;
-                chip.hidden = !visible;
-                if (visible) visibleCount++;
-            });
-            document.getElementById('categoryEmpty').hidden = !expanded || visibleCount > 0;
-        }
-
-        function revealActiveCategory() {
-            const tab = document.getElementById('categoriesTab');
-            const active = tab.querySelector('.category-chip.active');
-            if (!active || !tab.classList.contains('expanded')) return;
-            tab.scrollTop += active.getBoundingClientRect().top - tab.getBoundingClientRect().top - 16;
-        }
-
-        async function loadCategory(cat, element, updateUrl = true) {
-            const cleanCat = cat ? cat.toLowerCase() : 'all';
-
-            document.querySelectorAll('.category-chip').forEach(c => {
-                c.classList.remove('active');
-                c.setAttribute('aria-pressed', 'false');
-                if (element && c === element) {
-                    c.classList.add('active');
-                    c.setAttribute('aria-pressed', 'true');
-                } else if (!element) {
-                    // Fallback for initial load: match by text
-                    if (c.textContent.toLowerCase() === cleanCat) {
-                        c.classList.add('active');
-                        c.setAttribute('aria-pressed', 'true');
-                    }
-                }
-            });
-            updateCategoryVisibility();
-            if (!element) requestAnimationFrame(() => revealActiveCategory());
-
-            if (updateUrl) {
-                const currentCat = new URLSearchParams(window.location.search).get('cat');
-                if (cleanCat === 'all') {
-                    if (window.location.search) {
-                        window.history.pushState({ cat: 'all' }, '', window.location.pathname);
-                    }
-                } else if (!currentCat || currentCat.toLowerCase() !== cleanCat) {
-                    window.history.pushState({ cat: cleanCat }, '', window.location.pathname + '?cat=' + encodeURIComponent(cleanCat));
-                }
-            }
-            
-            isSearchMode = false;
-            currentCategory = cleanCat;
-            gameQueue = [];
-            if (updateUrl) document.getElementById('gameSearch').value = '';
-            document.getElementById('scrollView').innerHTML = firestoreService.getSkeletonGrid(24, "col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2");
-            document.getElementById('resultsInfo').innerHTML = '';
-            document.getElementById('loaderContainer').style.display = 'none';
-            document.getElementById('loadMoreContainer').style.display = 'none';
-            
-            await fetchNextBatch();
-        }
-
-        async function performSearch(query) {
-            if (!query || query.trim().length < 2) {
-                await loadCategory('all', null, false);
-                document.getElementById('resultsInfo').textContent = 'Enter at least two characters to search.';
-                return;
-            }
-            isSearchMode = true;
-            document.getElementById('scrollView').innerHTML = firestoreService.getSkeletonGrid(12, "col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2");
-            document.getElementById('loaderContainer').style.display = 'none';
-            document.getElementById('loadMoreContainer').style.display = 'none';
-            document.getElementById('resultsInfo').innerHTML = '';
-
-            const games = await firestoreService.searchGames(query, 24);
-            renderGames(games, false);
-            document.getElementById('resultsInfo').textContent = 'Found ' + games.length + ' results for "' + query + '"';
-        }
-
-        function triggerSearch() {
-            const query = document.getElementById('gameSearch').value;
-            if (query.trim().length >= 2) {
-                // Update URL without reload
-                const newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?q=' + encodeURIComponent(query);
-                window.history.pushState({path:newurl},'',newurl);
-                performSearch(query);
-            } else if (query.length === 0) {
-                const newurl = window.location.protocol + "//" + window.location.host + window.location.pathname;
-                window.history.pushState({path:newurl},'',newurl);
-                loadCategory('all');
-            }
-        }
-
-        async function fetchNextBatch() {
-            if (isFetching || isSearchMode) return;
-            isFetching = true;
-
-            const scrollView = document.getElementById('scrollView');
-            const loadMoreBtn = document.getElementById('loadMoreBtn');
-            loadMoreBtn.disabled = true;
-            loadMoreBtn.textContent = 'Loading...';
-            
-            // If queue is empty, fetch more into it from the periodic cache or next page
-            if (gameQueue.length === 0) {
-                const batchSize = 120;
-                const forceNext = scrollView.querySelectorAll('.game-card').length > 0;
-                const batch = await firestoreService.fetchGamesWithCache(currentCategory, batchSize, forceNext);
-                gameQueue = batch;
-                
-                // Clear skeletons if present
-                if (scrollView.querySelector('.skeleton')) {
-                    scrollView.innerHTML = '';
-                }
-            }
-
-            const batchToRender = gameQueue.splice(0, 24);
-            renderGames(batchToRender, true);
-
-            // Empty state check
-            if (scrollView.children.length === 0) {
-                scrollView.innerHTML = '<div class="col-12 text-center p-5 empty-results"><h2>No games here yet</h2><p>Try another category or search the full library.</p><a href="/library/" class="btn btn-outline-light">Show all games</a></div>';
-            }
-            
-            isFetching = false;
-            loadMoreBtn.disabled = false;
-            loadMoreBtn.textContent = 'Load More Games';
-            document.getElementById('loaderContainer').style.display = 'none';
-
-            // Show load more if games remain in queue or if we have rendered games
-            document.getElementById('loadMoreContainer').style.display = (gameQueue.length > 0 || scrollView.querySelectorAll('.game-card').length >= 24) ? 'block' : 'none';
-        }
-
-        function renderGames(games, append) {
-            const container = document.getElementById('scrollView');
-            if (!append) container.innerHTML = '';
-            
-            if (games.length === 0 && !append) {
-                container.innerHTML = '<div class="col-12 text-center p-5 empty-results"><h2>No matching games</h2><p>Try a broader search or explore every game.</p><a href="/library/" class="btn btn-outline-light">Show all games</a></div>';
-                return;
-            }
-
-            games.forEach(game => {
-                const card = `
-                    <div class="col-6 col-sm-6 col-md-4 col-lg-3 col-xl-2 p-2 animate-in">
-                        <a class="game-card" href="/game/?id=${encodeURIComponent(game.id)}">
-                            <img src="${game.imageUrl}" alt="" loading="lazy" onerror="this.src='/images/cover.png'">
-                            <h6>${game.name || game.title}</h6>
-                            <span class="game-badge">${game.category && game.category[0] || 'Game'}</span>
-                        </a>
-                    </div>
-                `;
-                container.innerHTML += card;
-            });
-        }
-
-        document.getElementById('loadMoreBtn').onclick = fetchNextBatch;
-
-        // Browser history navigation (Back / Forward)
-        window.addEventListener('popstate', () => {
-            const urlParams = new URLSearchParams(window.location.search);
-            const query = urlParams.get('q');
-            const cat = urlParams.get('cat');
-            if (query) {
-                document.getElementById('gameSearch').value = query;
-                performSearch(query);
-            } else {
-                document.getElementById('gameSearch').value = '';
-                loadCategory(cat || 'all', null, false);
-            }
-        });
-        
-        init();
-    </script>
+<footer class="agp-footer wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Explore more">
+    <a href="/library/">Library</a><a href="/ai-games/library/">AI Games</a><a href="/bio/">Game Lab</a>
+    <a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+    <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+  </nav>
+  <small>© 2026 Alt Games Portal</small>
+</footer>
 </body>
 </html>
-

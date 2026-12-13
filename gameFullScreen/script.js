@@ -1,121 +1,84 @@
-function getUrlParam(parameter, defaultvalue){
-    var urlparameter = defaultvalue;
-    if(window.location.href.indexOf(parameter) > -1){
-        urlparameter = getUrlVars()[parameter];
-		return urlparameter;
-     }
-    return "null";
-}
+'use strict';
 
-function getUrlVars() {
-    var vars = {};
-    var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,key,value) {
-        vars[key] = value;
+// Retain the legacy Realtime Database route for older shared links.
+async function startGame() {
+  const id = new URLSearchParams(location.search).get('id');
+  const loader = document.getElementById('loaderContainer');
+  try {
+    if (!/^[\w-]+$/.test(id || '')) throw new Error('Missing ID');
+    firebase.initializeApp({
+      apiKey: 'AIzaSyCa21G1mEhrJKmoPLRZ8hbJikyI4lGdY5Y',
+      authDomain: 'dif-instantgames.firebaseapp.com',
+      databaseURL: 'https://dif-instantgames.firebaseio.com/',
+      storageBucket: 'dif-instantgames.appspot.com'
     });
-    return vars;
+    const data = await Promise.race([
+      firebase.database().ref('/Game Collection/all/' + id).once('value'),
+      new Promise((_, reject) => setTimeout(reject, 15000))
+    ]);
+    const game = data.val();
+    const url = new URL(game.url);
+    if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Invalid URL');
+    const frame = document.createElement('iframe');
+    frame.src = url.href;
+    frame.title = document.title = game.name || 'Alt Games Portal';
+    frame.allowFullscreen = true;
+    frame.id = 'gameFrame';
+    document.getElementById('gameView').append(frame);
+    document.getElementById('floatingControls').style.display = 'block';
+    loader.hidden = true;
+  } catch {
+    const retry = document.createElement('button');
+    retry.textContent = 'Try again';
+    retry.onclick = () => location.reload();
+    loader.replaceChildren('Game unavailable', retry);
+  }
 }
-
-
-
-var loadStartTime = Date.now();
-const MIN_LOAD_TIME = 1200;
-
-function hideLoader() {
-    var loader = document.getElementById('loaderContainer');
-    var controls = document.getElementById('floatingControls');
-    if (!loader) return;
-    
-    var timeElapsed = Date.now() - loadStartTime;
-    var remainingTime = Math.max(0, MIN_LOAD_TIME - timeElapsed);
-    
-    setTimeout(function() {
-        loader.style.opacity = '0';
-        setTimeout(function() {
-            loader.style.display = 'none';
-            if (controls) {
-                controls.style.display = 'block';
-                controls.classList.add('animate-in');
-            }
-        }, 500);
-    }, remainingTime);
-}
-
-function loadGame(key){
-	 var config = {
-    apiKey: "AIzaSyCa21G1mEhrJKmoPLRZ8hbJikyI4lGdY5Y",
-    authDomain: "dif-instantgames.firebaseapp.com",
-    databaseURL: "https://dif-instantgames.firebaseio.com/",
-	storageBucket: "dif-instantgames.appspot.com"
-  };
-  firebase.initializeApp(config);
-	var database;
-	database = firebase.database().ref('/Game Collection/all/'+key);
-	database.once('value').then(function(snapshot) {
-		var name = (snapshot.val().name);
-		var imageUrl=(snapshot.val().imageUrl);
-		var url=(snapshot.val().url);
-		gameView(url,name);
-	});
-}
-
-function gameView(url, name){
-    document.title = name;
-
-	var content='<iframe id="gameFrame" allowfullscreen src="'+url+'" height="100%" width="100%" frameborder="0px" scrolling="no" style="border:none;overflow:hidden"></iframe>';
-    document.getElementById("gameView").innerHTML=content;
-    hideLoader();
-}
-
-
-
-let wakeLock = null;
-
+const params = new URLSearchParams(location.search);
+let wakeLock;
 async function requestWakeLock() {
-    if ('wakeLock' in navigator) {
-        try {
-            wakeLock = await navigator.wakeLock.request('screen');
-            console.log('Wake Lock is active');
-            
-            wakeLock.addEventListener('release', () => {
-                console.log('Wake Lock was released');
-            });
-        } catch (err) {
-            console.error(`${err.name}, ${err.message}`);
-        }
+    if (!('wakeLock' in navigator) || wakeLock) return;
+    try {
+        const lock = await navigator.wakeLock.request('screen');
+        wakeLock = lock;
+        lock.addEventListener('release', () => {
+            if (wakeLock === lock) wakeLock = null;
+        });
+    } catch (_) {
+        // Wake lock is optional and can be denied in power-saving mode.
     }
 }
 
-function handleVisibilityChange() {
-    if (wakeLock !== null && document.visibilityState === 'visible') {
-        requestWakeLock();
-    }
-}
-
-document.addEventListener('visibilitychange', handleVisibilityChange);
-
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && document.fullscreenElement) requestWakeLock();
+});
 document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) {
-        if (wakeLock !== null) {
-            wakeLock.release();
-            wakeLock = null;
-        }
+    if (!document.fullscreenElement && wakeLock) {
+        wakeLock.release().catch(() => {});
+        wakeLock = null;
     }
 });
 
-function goFullScreen(){
-    const elem = document.getElementById("gameFrame");
-    elem.requestFullscreen();
-
-    // Request wake lock when entering full screen
-    requestWakeLock();
-    
-    var isPortrait = getUrlParam("isPortrait","true");
-    if(isPortrait != true){
-        screen.orientation.lock('landscape');
-        console.log("Locking to landscape mode");
+async function goFullScreen() {
+    const frame = document.getElementById('gameFrame');
+    if (!frame) return;
+    try {
+        if (frame.requestFullscreen) {
+            await frame.requestFullscreen();
+        } else if (frame.webkitEnterFullscreen) {
+            frame.webkitEnterFullscreen();
+        } else {
+            return;
+        }
+        requestWakeLock();
+        const portrait = params.get('isPortrait');
+        if (portrait !== '1' && portrait !== 'true' && screen.orientation?.lock) {
+            await screen.orientation.lock('landscape');
+        }
+    } catch (_) {
+        // Fullscreen/orientation support varies by browser; the game stays usable.
     }
-    elem.webkitEnterFullscreen();
 }
 
-loadGame(getUrlParam("id","empty"));
-
+document.getElementById('full-screen-btn')?.addEventListener('click', goFullScreen);
+startGame();

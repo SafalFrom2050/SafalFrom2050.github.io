@@ -1,24 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-agp="arcade">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="The perfect stress reliever. It takes a universal frustration and turns it into a tightly designed, highly cathartic arcade shooter.">
     <link rel="canonical" href="https://gamesp.xyz/blog/alarm-smash.html">
-    
+
     <meta property="og:type" content="article">
-    <meta property="og:site_name" content="alt games portal">
-    <meta property="og:title" content="Alarm Smash: Final Hour - Digital Revenge on Your Alarm Clock | alt games portal">
+    <meta property="og:site_name" content="Alt Games Portal">
+    <meta property="og:title" content="Alarm Smash: Final Hour - Digital Revenge on Your Alarm Clock | Alt Games Portal">
     <meta property="og:image" content="https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775581821865_preview.jpg?alt=media&token=3c44c7f1-c511-42f3-b6b2-ac899be1b02e">
     <meta property="og:description" content="The perfect stress reliever. It takes a universal frustration and turns it into a tightly designed, highly cathartic arcade shooter.">
     <meta property="og:url" content="https://gamesp.xyz/blog/alarm-smash.html">
-    
+
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Alarm Smash: Final Hour - Digital Revenge on Your Alarm Clock">
     <meta name="twitter:description" content="The perfect stress reliever. It takes a universal frustration and turns it into a tightly designed, highly cathartic arcade shooter.">
     <meta name="twitter:image" content="https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775581821865_preview.jpg?alt=media&token=3c44c7f1-c511-42f3-b6b2-ac899be1b02e">
-    
+
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
@@ -32,12 +32,12 @@
           "datePublished": "2026-04-28",
           "author": {
             "@type": "Organization",
-            "name": "alt games portal",
+            "name": "Alt Games Portal",
             "url": "https://gamesp.xyz/"
           },
           "publisher": {
             "@type": "Organization",
-            "name": "alt games portal",
+            "name": "Alt Games Portal",
             "url": "https://gamesp.xyz/",
             "logo": { "@type": "ImageObject", "url": "https://gamesp.xyz/images/cover.png" }
           },
@@ -54,26 +54,25 @@
       ]
     }
     </script>
-    
+
     <link rel="apple-touch-icon" href="/images/favicon-rounded.png">
     <link rel="icon" type="image/png" href="/images/favicon-rounded.png">
-    <title>Alarm Smash: Final Hour - Digital Revenge on Your Alarm Clock | alt games portal</title>
-    
+    <title>Alarm Smash: Final Hour - Digital Revenge on Your Alarm Clock | Alt Games Portal</title>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    
+
     <!-- Bootstrap -->
     <link href="/css/bootstrap-4.0.0.css" rel="stylesheet">
-    <link href="/style.css?v=3.4" rel="stylesheet">
-    <link id="expressive-footer-styles" href="/css/expressive-footer.css?v=2" rel="stylesheet">
-    
+    <link href="/style.css?v=4" rel="stylesheet">
+
     <style>
         .blog-hero {
             padding: 100px 0 60px;
-            background: radial-gradient(circle at center, rgba(255, 94, 0, 0.15) 0%, transparent 70%);
+            background: var(--agp-canvas);
         }
         .main-post-image {
             width: 100%;
@@ -86,7 +85,7 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.4);
         }
         .markdown-body {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: var(--agp-font);
             color: var(--text-main);
             line-height: 1.8;
             font-size: 1.1rem;
@@ -136,29 +135,39 @@
             border: 2px solid var(--primary);
         }
     </style>
+    <script defer src="/js/logo.js"></script>
 </head>
-<body style="padding-top: 80px;">
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="/"><div class="sprite-logo"></div> <span class="brand-alt">alt</span> <span class="brand-games">games portal</span></a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain">
-                <i class="material-icons text-white" style="font-size: 30px;">menu</i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarMain">
-                <div class="navbar-nav ml-auto">
-                    <a href="/" class="nav-link">Home</a>
-                    <a href="/blog/" class="nav-link active">Blog</a>
-                    <a href="/library/" class="nav-link">Library</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+<body data-page="info">
+    <a class="skip" href="#content">Skip to content</a>
+<header class="portal-header wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Primary">
+    <div class="destinations">
+      <a href="/" class="nav-classic"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#classic"/></svg><span>Classics</span></a>
+      <a href="/library/" class="nav-explore"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#explore"/></svg><span>Explore</span></a>
+      <a href="/ai-games/library/" class="nav-ai"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#ai"/></svg><span>AI Games</span></a>
+      <a href="/bio/" class="nav-lab"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#lab"/></svg><span><span class="wide-only">Game </span>Lab</span></a>
+    </div>
+    <a class="find" href="/library/" aria-label="Search games"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg></a>
+  </nav>
+  <search class="nav-search">
+      <form action="/library/">
+        <label for="gameSearch"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><span class="sr">Search games</span></label>
+        <input type="search" id="gameSearch" name="q" placeholder="Search games" enterkeyhint="search">
+      </form>
+    </search>
+  <a class="install pill" href="https://play.google.com/store/apps/details?id=dif.instantgames" aria-label="Get app on Google Play"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>Get app</a>
+</header>
+    <main id="content">
 
     <div class="blog-hero">
         <div class="container">
             <div class="text-center animate-in">
                 <span class="game-badge" style="background: var(--primary-gradient); color: white; border: none;">Action</span>
-                <h1 class="mt-3 mb-4" style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: clamp(2rem, 5vw, 3.5rem);">Alarm Smash: Final Hour - Digital Revenge on Your Alarm Clock</h1>
+                <h1 class="mt-3 mb-4" style="font-family: var(--agp-font); font-weight: 800; font-size: clamp(2rem, 5vw, 3.5rem);">Alarm Smash: Final Hour - Digital Revenge on Your Alarm Clock</h1>
                 <p class="text-muted small">Published on 2026-04-28 • By Editor</p>
             </div>
         </div>
@@ -168,11 +177,10 @@
         <div class="row justify-content-center">
             <div class="col-lg-9">
                 <!-- Main Post Image -->
-                
+
                 <div class="text-center animate-in" style="animation-delay: 0.05s;">
                     <img src="https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775581821865_preview.jpg?alt=media&token=3c44c7f1-c511-42f3-b6b2-ac899be1b02e" alt="Alarm Smash: Final Hour - Digital Revenge on Your Alarm Clock" class="main-post-image">
                 </div>
-                
 
                 <!-- Editor's Review Callout -->
                 <div class="review-card animate-in" style="animation-delay: 0.1s;">
@@ -182,14 +190,13 @@
 
                 <!-- Main Content -->
                 <article class="markdown-body animate-in" style="animation-delay: 0.2s;">
-                    <h2>The Ultimate Morning Battle</h2><br><br>Are you tired of being jolted awake by your 7:00 AM alarm? <strong>Alarm Smash: Final Hour</strong> gives you the perfect outlet. Completely generated by our Game Developer Agent from a simple prompt, this game is a chaotic, action-packed shooter.<br><br><h3>Unique Features</h3><br><br><li style="list-style: none; margin-left: 20px;">• <strong>Intense Boss-Rush Mechanics</strong>: Face off against a giant, relentless alarm clock that throws everything it has at you.</li><br><li style="list-style: none; margin-left: 20px;">• <strong>Escalating Rhythmic Patterns</strong>: The attacks are synced to an adrenaline-pumping beat, requiring quick reflexes and pattern recognition.</li><br><li style="list-style: none; margin-left: 20px;">• <strong>Instant Action</strong>: Built with low-end devices in mind, you can dive straight into the chaos without any loading screens.</li><br><br><h3>How It Was Built</h3><br><br>The creator typed: <em>"a fighting game where you battle your own 7:00AM alarm clock."</em> <br>Within minutes, the AI compiled the game logic, generated the assets, and delivered a fully playable arcade experience right in the browser.<br><br><br><br><a href="https://play.google.com/store/apps/details?id=dif.instantgames" style="display:inline-block; padding:12px 24px; background:#22d3ee; color:#0f172a; text-decoration:none; border-radius:15px; font-weight: 800; font-family:'JetBrains Mono', monospace;">Try building your own game in just a minute</a>
+                    <h2>The Ultimate Morning Battle</h2><br><br>Are you tired of being jolted awake by your 7:00 AM alarm? <strong>Alarm Smash: Final Hour</strong> gives you the perfect outlet. Completely generated by our Game Developer Agent from a simple prompt, this game is a chaotic, action-packed shooter.<br><br><h3>Unique Features</h3><br><br><ul><li><strong>Intense Boss-Rush Mechanics</strong>: Face off against a giant, relentless alarm clock that throws everything it has at you.</li><li><strong>Escalating Rhythmic Patterns</strong>: The attacks are synced to an adrenaline-pumping beat, requiring quick reflexes and pattern recognition.</li><li><strong>Instant Action</strong>: Built with low-end devices in mind, you can dive straight into the chaos without any loading screens.</li></ul><br><h3>How It Was Built</h3><br><br>The creator typed: <em>"a fighting game where you battle your own 7:00AM alarm clock."</em> <br>Within minutes, the AI compiled the game logic, generated the assets, and delivered a fully playable arcade experience right in the browser.<br><br><br><br><a href="https://play.google.com/store/apps/details?id=dif.instantgames" style="display:inline-block; padding:12px 24px; background:#22d3ee; color:#0f172a; text-decoration:none; border-radius:15px; font-weight: 800; font-family:var(--agp-font);">Try building your own game in just a minute</a>
                 </article>
 
                 <!-- Featured Game Widget -->
-                
 
                 <hr class="my-5" style="border-color: var(--border-glass);">
-                
+
                 <div class="text-center">
                     <a href="/blog/" class="btn btn-outline-light rounded-pill px-4">← Back to Blog</a>
                 </div>
@@ -197,18 +204,22 @@
         </div>
     </div>
 
-    <footer class="mt-5 py-5 text-center">
-        <div class="container">
-            <a class="footer-brand" href="/">
-                <span class="brand-alt">alt</span> <span class="brand-games">games portal</span>
-            </a>
-            <p class="mt-4 mb-0 small opacity-5">© 2026 alt games portal. All rights reserved.</p>
-        </div>
-    </footer>
+    </main>
+    <footer class="agp-footer wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Explore more">
+    <a href="/library/">Library</a><a href="/ai-games/library/">AI Games</a><a href="/bio/">Game Lab</a>
+    <a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+    <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+  </nav>
+  <small>© 2026 Alt Games Portal</small>
+</footer>
 
     <script src="/js/jquery-3.2.1.min.js"></script>
     <script src="/js/bootstrap-4.0.0.js"></script>
-    <script src="/js/logo.js"></script>
-    <script src="/js/footer.js?v=2"></script>
+
 </body>
 </html>

@@ -1,0 +1,107 @@
+/*
+ * Alt Games Portal • Android 4.0.0 (69) → website
+ * Use data-agp="arcade" on the page and data-agp="studio" on AI sections.
+ * Reapply a scope on detached sheets, dialogs and player shells.
+ * Theme values mirror Android. Sizes below are proposed web defaults.
+ * No font, image or motion downloads are triggered by this file.
+ */
+:where([data-agp="arcade"], [data-agp="studio"]) {
+  color-scheme: dark;
+  --agp-on-action: #FFFFFF;
+  --agp-on-hero: #FFFFFF;
+  --agp-star: #FFD23F;
+  --agp-on-star: #241900;
+  --agp-star-surface: #332708;
+  --agp-on-star-surface: #FFE68F;
+  /* Use the following error ink through --agp-high. On --agp-highest use a panel. */
+  --agp-error: #FF6B7D;
+  --agp-error-surface: #661422;
+  --agp-on-error-surface: #FFDCE1;
+  --agp-success: #2EE0B2;
+  --agp-focus: #FFFFFF;
+  --agp-focus-underlay: #080A0E;
+  --agp-font: "Google Sans Flex", system-ui, sans-serif;
+  --agp-heading-weight: 800;
+  --agp-title-weight: 700;
+  --agp-label-weight: 600;
+  --agp-body-weight: 400;
+  --agp-gutter: clamp(1rem, 4vw, 2.5rem);
+  --agp-gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  --agp-content-max: 76rem;
+  --agp-touch-min: 3rem;
+  --agp-card-radius: 1.5rem;
+  --agp-hero-radius: 2rem;
+  --agp-sheet-radius: 2rem;
+  --agp-pill-radius: 999px;
+  --agp-display: clamp(2rem, 1.5rem + 2.5vw, 3.75rem);
+  --agp-section: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  --agp-title: 1.125rem;
+  --agp-body: 1rem;
+  --agp-meta: 0.875rem;
+  --agp-effect: 0ms;
+  --agp-move: 0ms;
+  --agp-ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+:where([data-agp="arcade"]) {
+  --agp-canvas: #0D0F14;
+  --agp-lowest: #080A0E;
+  --agp-low: #141820;
+  --agp-surface: #1B1F29;
+  --agp-high: #242A37;
+  --agp-highest: #2F3748;
+  --agp-ink: #F4F7FF;
+  --agp-secondary: #B0BCCF;
+  --agp-muted: #8F9EB8;
+  --agp-action: #E02F26;
+  --agp-hero: #B01E17;
+  --agp-accent: #FF5D52;
+  --agp-container: #381210;
+  --agp-on-container: #FFC8C4;
+  --agp-dock: #1C222E;
+}
+
+:where([data-agp="studio"]) {
+  --agp-canvas: #0A1020;
+  --agp-lowest: #060A15;
+  --agp-low: #10192E;
+  --agp-surface: #141F38;
+  --agp-high: #1D2C4D;
+  --agp-highest: #283B66;
+  --agp-ink: #F3F7FF;
+  --agp-secondary: #B8CBE6;
+  --agp-muted: #8EA7CC;
+  --agp-action: #2364E6;
+  --agp-hero: #1346A8;
+  --agp-accent: #45D1FF;
+  --agp-on-cyan: #002433;
+  --agp-container: #0D3552;
+  --agp-on-container: #CFF4FF;
+  --agp-dock: #15213B;
+  --agp-stage: #152954;
+  --agp-stage-on-hero: #1D56C4;
+  --agp-stage-active: #1B356B;
+  --agp-ember: #FF6E3A;
+}
+
+/* Opt into movement only in components that need it. */
+@media (prefers-reduced-motion: no-preference) {
+  :where([data-agp="arcade"], [data-agp="studio"]) {
+    --agp-effect: 150ms;
+    --agp-move: 260ms;
+  }
+}
+
+/* Optional helper for buttons/links. Put masks on an inner child only. */
+:where([data-agp]) .agp-focus:focus-visible {
+  box-shadow: 0 0 0 3px var(--agp-focus-underlay);
+  outline: 3px solid var(--agp-focus);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  :where([data-agp]) .agp-focus:focus-visible {
+    box-shadow: none;
+    outline-color: Highlight;
+  }
+}

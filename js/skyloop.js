@@ -1,180 +1,129 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const heroPlay = document.querySelector('.hero-play-fab');
-    const isAndroid = navigator.userAgentData?.platform?.toLowerCase() === 'android'
-        || /Android/i.test(navigator.userAgent);
-    if (heroPlay && isAndroid) {
-        heroPlay.href = heroPlay.dataset.androidHref;
-        heroPlay.setAttribute('aria-label', 'Get alt games portal on Google Play');
-        heroPlay.querySelector('.hero-play-caption').textContent = 'Get the app';
-    }
+// A single character, moved into the native sheet while the dock is open.
+const demo = document.querySelector('.sky-demo');
+const actor = demo.querySelector('.actor');
+const picture = actor.querySelector('img');
+const shape = actor.querySelector('path');
+const controls = demo.querySelector('.poses');
+const replay = demo.querySelector('.replay');
+const status = demo.querySelector('.pose-status');
+const sheet = document.querySelector('#skyloopDockSheet');
+const dock = document.querySelector('#skyloopDockFab');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const poses = {
+  idle: ['Wave', 3000, 'Skyloop waves hello.'],
+  planning: ['Plan', 4000, 'Skyloop checks the blueprint.'],
+  building: ['Build', 6000, 'Skyloop stacks two blocks.'],
+  workingHard: ['Code', 4000, 'Skyloop types the game code.'],
+  paintingAssets: ['Paint', 3000, 'Skyloop paints the artwork.'],
+  debugging: ['Test', 4000, 'Skyloop looks for bugs.']
+};
+let pose = 'idle';
+let active, timer, frame, paths, url;
+let visible = false, greeted = false;
+const allowsMotion = () => motion.matches && !navigator.connection?.saveData;
+const still = () => `/assets/skyloop/${pose}.webp`;
 
-    const avatar = document.querySelector('.skyloop-avatar');
-    const dock = document.getElementById('skyloopDockFab');
-    const sheet = document.getElementById('skyloopDockSheet');
-    if (!avatar || !dock || !sheet) return;
+function stop() {
+  active?.abort();
+  active = null;
+  clearTimeout(timer);
+  cancelAnimationFrame(frame);
+  if (picture.getAttribute('src') !== still()) picture.src = still();
+  if (url) URL.revokeObjectURL(url);
+  url = null;
+  actor.classList.remove('performing');
+  actor.style.setProperty('--stage', `url(/assets/shapes/stage-${pose}.svg)`);
+  replay.hidden = !allowsMotion();
+  replay.querySelector('use').setAttribute('href', '/assets/icons.svg#replay');
+  replay.setAttribute('aria-label', 'Replay animation');
+}
 
-    const dockImage = dock.querySelector('img');
-    const sheetImage = sheet.querySelector('.skyloop-dock-sheet-content > img');
-    const animatedImages = [avatar, dockImage, sheetImage];
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sequence = [1, 1, 2, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 2];
-    const frames = sequence.map(number => `images/skyloop/idle/${number}.webp`);
-    let timer = null;
-    let step = 2;
-    let avatarVisible = false;
-    let docked = false;
-    let preloaded = false;
-    let flight = null;
-    let flightImage = null;
-    let scrollQueued = false;
-    let lastScrollY = window.scrollY;
+function animateStage({from, to}, start) {
+  const numbers = /-?\d+(?:\.\d+)?/g;
+  const a = from.match(numbers).map(Number);
+  const b = to.match(numbers).map(Number);
+  const parts = from.split(numbers);
+  if (a.length !== b.length) return;
+  actor.classList.add('performing');
+  function draw(now) {
+    const p = (1 - Math.cos(Math.PI * (now - start) / 4200)) / 2;
+    let d = parts[0];
+    for (let i = 0; i < a.length; i++) d += (a[i] + (b[i] - a[i]) * p).toFixed(2) + parts[i+1];
+    shape.setAttribute('d', d);
+    shape.setAttribute('transform', `rotate(${22 * p} 500 500)`);
+    frame = requestAnimationFrame(draw);
+  }
+  frame = requestAnimationFrame(draw);
+}
 
-    function syncFrames() {
-        if (timer) window.clearInterval(timer);
-        timer = null;
-        if (document.hidden || motion.matches || !(avatarVisible || docked || sheet.open)) {
-            animatedImages.forEach(image => { image.src = 'images/skyloop/idle/3.webp'; });
-            return;
-        }
-        if (!preloaded) {
-            [...new Set(frames)].forEach(src => { const image = new Image(); image.src = src; });
-            preloaded = true;
-        }
-        timer = window.setInterval(() => {
-            step = (step + 1) % sequence.length;
-            animatedImages.forEach(image => { image.src = frames[step]; });
-        }, 195);
-    }
+async function perform() {
+  stop();
+  if (!allowsMotion() || document.hidden || (!visible && !sheet?.open)) return;
+  const controller = active = new AbortController();
+  replay.setAttribute('aria-label', 'Stop animation');
+  replay.querySelector('use').setAttribute('href', '/assets/icons.svg#stop');
+  timer = setTimeout(stop, 9000);
+  try {
+    paths ??= fetch('/assets/shapes/stage-paths.json').then(r => r.json()).catch(() => null);
+    const response = await fetch(`/assets/skyloop/${pose}-once.webp`, { signal: controller.signal });
+    if (!response.ok) throw new Error();
+    const [blob, stages] = await Promise.all([response.blob(), paths]);
+    if (controller.signal.aborted) return;
+    const ready = new Image();
+    ready.src = url = URL.createObjectURL(blob);
+    await ready.decode();
+    if (controller.signal.aborted) return;
+    clearTimeout(timer);
+    picture.src = url;
+    if (stages?.[pose]) animateStage(stages[pose], performance.now());
+    timer = setTimeout(stop, poses[pose][1]);
+  } catch { if (!controller.signal.aborted) stop(); }
+}
 
-    function cancelFlight() {
-        if (flight) flight.cancel();
-        if (flightImage) flightImage.remove();
-        flight = null;
-        flightImage = null;
-    }
+function choose(key) {
+  pose = key;
+  for (const btn of controls.children) btn.setAttribute('aria-pressed', String(btn.dataset.key === pose));
+  status.textContent = poses[pose][2];
+  perform();
+}
 
-    function fly(from, to, imageSource, done) {
-        cancelFlight();
-        if (motion.matches || !Element.prototype.animate) {
-            done();
-            return;
-        }
-        const startTop = from.bottom <= 0 ? -from.height * .72 : from.top;
-        const endTop = to.top >= window.innerHeight ? window.innerHeight - to.height * .28 : to.top;
-        const ghost = document.createElement('img');
-        ghost.className = 'skyloop-flight';
-        ghost.src = imageSource;
-        ghost.alt = '';
-        ghost.style.left = from.left + 'px';
-        ghost.style.top = startTop + 'px';
-        ghost.style.width = from.width + 'px';
-        ghost.style.height = from.height + 'px';
-        document.body.appendChild(ghost);
-        flightImage = ghost;
-        const dx = to.left + to.width / 2 - from.left - from.width / 2;
-        const dy = endTop + to.height / 2 - startTop - from.height / 2;
-        const scale = to.width / from.width;
-        flight = ghost.animate([
-            { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-            { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 1 }
-        ], { duration: 620, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'forwards' });
-        flight.onfinish = () => {
-            ghost.remove();
-            flight = null;
-            flightImage = null;
-            done();
-        };
-    }
+for (const [key, [label]] of Object.entries(poses)) {
+  const button = document.createElement('button');
+  button.textContent = label;
+  button.dataset.key = key;
+  button.setAttribute('aria-pressed', String(pose === key));
+  button.addEventListener('click', () => choose(key));
+  controls.append(button);
+}
+stop();
+replay.addEventListener('click', () => active ? stop() : perform());
+motion.addEventListener('change', stop);
+navigator.connection?.addEventListener('change', stop);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+// Some embedded browsers keep the page "visible" after focus moves to another tab.
+window.addEventListener('blur', stop);
+document.addEventListener('freeze', stop);
+document.addEventListener('app:modal-opened', stop);
+window.addEventListener('pagehide', stop);
+const home = demo.parentElement;
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  if (dock && !sheet.open) dock.hidden = visible || entry.boundingClientRect.bottom > 0;
+  if (!visible) stop();
+  else if (!greeted) {
+    greeted = true;
+    perform();
+  }
+}, { threshold: 0.01 }).observe(actor);
 
-    function setDock(next, animate = true) {
-        if (next === docked) return;
-        if (!animate) {
-            cancelFlight();
-            avatar.classList.remove('is-migrating');
-            dock.classList.remove('is-arriving');
-        }
-        const imageSource = avatar.currentSrc || avatar.src;
-        if (next) {
-            docked = true;
-            dock.hidden = false;
-            syncFrames();
-            if (!animate) return;
-            const from = avatar.getBoundingClientRect();
-            const to = dockImage.getBoundingClientRect();
-            avatar.classList.add('is-migrating');
-            dock.classList.add('is-arriving');
-            fly(from, to, imageSource, () => {
-                avatar.classList.remove('is-migrating');
-                dock.classList.remove('is-arriving');
-            });
-        } else {
-            docked = false;
-            syncFrames();
-            if (sheet.open) sheet.close();
-            if (!animate) {
-                dock.hidden = true;
-                return;
-            }
-            const from = dockImage.getBoundingClientRect();
-            const to = avatar.getBoundingClientRect();
-            avatar.classList.add('is-migrating');
-            dock.classList.add('is-arriving');
-            fly(from, to, imageSource, () => {
-                dock.hidden = true;
-                avatar.classList.remove('is-migrating');
-                dock.classList.remove('is-arriving');
-            });
-        }
-    }
-
-    function checkDock(animate = true) {
-        const avatarBottom = avatar.getBoundingClientRect().bottom;
-        const threshold = docked ? 230 : 165;
-        const jumped = Math.abs(window.scrollY - lastScrollY) > window.innerHeight * 1.25;
-        lastScrollY = window.scrollY;
-        setDock(avatarBottom < threshold, animate && !jumped);
-    }
-    function scheduleDockCheck() {
-        if (scrollQueued) return;
-        scrollQueued = true;
-        window.requestAnimationFrame(() => {
-            scrollQueued = false;
-            checkDock();
-        });
-    }
-    window.addEventListener('scroll', scheduleDockCheck, { passive: true });
-    window.addEventListener('resize', scheduleDockCheck);
-    window.addEventListener('pageshow', () => checkDock(false));
-    checkDock(false);
-
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-            avatarVisible = entries[0].isIntersecting;
-            syncFrames();
-        }, { rootMargin: '120px' });
-        observer.observe(avatar);
-    } else {
-        avatarVisible = true;
-        syncFrames();
-    }
-    if (motion.addEventListener) motion.addEventListener('change', syncFrames);
-    else motion.addListener(syncFrames);
-    document.addEventListener('visibilitychange', syncFrames);
-
-    dock.addEventListener('click', event => {
-        if (typeof sheet.showModal !== 'function') return;
-        event.preventDefault();
-        sheet.showModal();
-        dock.setAttribute('aria-expanded', 'true');
-        syncFrames();
-    });
-    sheet.querySelector('.skyloop-dock-close').addEventListener('click', () => sheet.close());
-    sheet.addEventListener('click', event => {
-        if (event.target === sheet) sheet.close();
-    });
-    sheet.addEventListener('close', () => {
-        dock.setAttribute('aria-expanded', 'false');
-        syncFrames();
-        if (docked) dock.focus();
-    });
+dock?.addEventListener('click', () => {
+  sheet.querySelector('.demo-slot').append(demo);
+  sheet.showModal();
+  dock.setAttribute('aria-expanded', 'true');
+  choose('idle');
+});
+sheet?.addEventListener('close', () => {
+  stop();
+  home.append(demo);
+  dock.setAttribute('aria-expanded', 'false');
 });

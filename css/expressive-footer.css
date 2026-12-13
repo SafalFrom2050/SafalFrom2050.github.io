@@ -94,11 +94,9 @@ footer.site-footer .footer-sprite {
     width: 48px;
     height: 48px;
     flex: 0 0 48px;
-    background: url('../images/frames.png') 0 0 / 2600% 100% no-repeat;
-    animation: sprite-play 2.4s steps(25) 1 forwards;
-    animation-play-state: paused;
+    background: black url('/assets/brand/full-mark.webp') center / contain no-repeat;
+    border-radius: 26%;
 }
-footer.site-footer.is-visible .footer-sprite { animation-play-state: running; }
 footer.site-footer .footer-wordmark { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
 footer.site-footer .footer-wordmark .brand-alt { display: inline-block; font: 700 13px/1 'Press Start 2P', 'JetBrains Mono', monospace; color: #6bb6ff; letter-spacing: -.07em; }
 footer.site-footer .footer-wordmark .brand-games { display: inline-block; font: 800 19px/1.1 'JetBrains Mono', monospace; color: #fff; letter-spacing: -.04em; }
@@ -131,6 +129,5 @@ footer.site-footer a:focus-visible { outline: 3px solid #6bb6ff; outline-offset:
     footer.site-footer .footer-identity p { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    footer.site-footer .footer-sprite { animation: none; background-position: 100% 0; }
     footer.site-footer .footer-action, footer.site-footer .footer-nav a { transition-duration: .01ms; }
 }

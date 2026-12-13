@@ -1,69 +1,37 @@
-/* Shared page chrome for generated and dynamic game detail pages. */
-body { background: #000; }
-body > main > .container.mb-5 { margin-top: 20px; }
-.game-context {
-    margin: 0 0 9px;
-    color: #b3b7c0;
-    font: 400 9px/1.5 'Press Start 2P', monospace;
-    text-transform: uppercase;
-    letter-spacing: 0;
+/* Classic detail and immediate player, including pre-rendered game URLs. */
+.classic .game-header, .classic .controls,.game-identity { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.game-header { min-block-size: 5.75rem; }
+.game-header .nav-search { max-inline-size: 22rem; margin-inline-end: .5rem; }
+.play-layout { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(21rem,1fr); gap: 1.5rem; align-items: start; }
+#playbox { background: var(--agp-low); border-radius: 2rem; padding: .75rem; }
+#playbox .controls { margin-block-end: .75rem; }
+#host { display: grid; place-items: center; block-size: clamp(21rem,65dvh,45rem); background: #000; border-radius: 1.5rem; overflow: clip; }
+#gameFrame { inline-size: 100%; block-size: 100%; border: 0; }
+#host.portrait iframe { max-inline-size: 28rem; }
+#gameInfo { --hue: 219; border-radius: 2rem; background: hsl(var(--hue) 30% 12%); padding: clamp(1rem,2vw,1.8rem); }
+.game-identity { justify-content: start; }
+.game-identity img { inline-size: 4rem; flex: none; }
+.game-identity h1 { font-size: clamp(1.4rem,1rem + 1vw,1.95rem); margin-block: .2rem; }
+.game-identity small { color: hsl(var(--hue) 100% 80%); font-weight: 700; font-size: .95rem; }
+.game-identity button { margin-inline-start: auto; }
+#gameInfo p { margin-block: 1.5rem; line-height: 1.64; overflow-wrap: anywhere; }
+#gameInfo .primary { inline-size: 100%; background: hsl(var(--hue) 75% var(--lightness,36%)); }
+#gameInfo .primary:hover { background: hsl(var(--hue) 75% 25%); }
+#gameInfo .facts { display: flex; gap: .4rem; flex-wrap: wrap; margin-block-start: 1.5rem; }
+#gameInfo .facts > span { flex: 1 1 auto; justify-content: center; padding: .85rem; text-align: center; background: hsl(var(--hue) 36% 21%); border-radius: 1rem; font-weight: 700; }
+#gameInfo .facts .rating { color: var(--agp-on-star-surface); background: var(--agp-star-surface); }
+#playbox:is(:fullscreen,.expanded) { position: fixed; inset: 0; display: flex; flex-direction: column; inline-size: 100%; block-size: 100dvh; z-index: 50; border-radius: 0; padding: max(.5rem,env(safe-area-inset-top)) .5rem max(.5rem,env(safe-area-inset-bottom)); }
+#playbox:is(:fullscreen,.expanded) #host { flex: 1; min-block-size: 0; }
+body.player-expanded { position: fixed; top: var(--page-scroll-top); left: 0; right: 0; }
+@media(max-width: 56rem) {
+  .play-layout { grid-template-columns: 1fr; }
+  .game-header { min-block-size: 4.5rem; }
+  .game-header .nav-search { display: none; }
+  .game-header .text-link { font-size: .85rem; }
+  #host { block-size: 55dvh; }
+  #host.portrait { block-size: 65dvh; }
 }
-.game-context a { color: #b8dfff; text-decoration: none; }
-.game-context a:hover { color: #fff; }
-#title {
-    margin-bottom: 21px !important;
-    color: #fff;
-    font: 800 clamp(29px, 3.3vw, 43px)/1.08 'Outfit', 'Roboto', sans-serif;
-    letter-spacing: -.045em;
-}
-#gameView:not(:fullscreen) {
-    border: 1px solid #343a46;
-    border-radius: 34px 24px 34px 24px;
-    box-shadow: none;
-    background: #090a0e;
-}
-.fullscreen-btn.visible { background: #3475a8; border-radius: 16px; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
-.fullscreen-btn:hover { transform: translateY(-2px); filter: none; border-radius: 22px 12px 22px 12px; }
-.fullscreen-btn:active { transform: scale(.97); }
-.game-detail-container {
-    margin-top: 24px;
-    padding: 24px;
-    background: #121212;
-    border: 1px solid #343a46;
-    border-radius: 30px 20px 30px 20px;
-}
-.game-detail-container h4 { font-family: 'Outfit', 'Roboto', sans-serif; font-weight: 800; }
-.game-detail-container p { color: #c4c8d0 !important; line-height: 1.6; }
-.game-detail-container .badge-primary { background: #19314b !important; color: #cce7ff !important; border: 1px solid #527eab; }
-.recommendation-sidebar {
-    padding: 23px;
-    background: #121212;
-    border: 1px solid #343a46;
-    border-radius: 32px 20px 32px 20px;
-    backdrop-filter: none;
-}
-.recommendation-sidebar h5 { margin-bottom: 17px !important; font: 800 22px/1.15 'Outfit', 'Roboto', sans-serif; }
-.sidebar-item {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-height: 75px;
-    margin-bottom: 7px;
-    padding: 5px;
-    border-radius: 16px;
-    color: #f4f4f6;
-    transition: transform 190ms cubic-bezier(.2,0,0,1), background 190ms cubic-bezier(.2,0,0,1), border-radius 190ms cubic-bezier(.2,0,0,1);
-}
-.sidebar-item:hover { transform: translateX(2px); background: #222630; border-radius: 22px 13px 22px 13px; }
-.sidebar-item:active { transform: scale(.98); }
-.sidebar-item img { width: 62px; height: 62px; flex: 0 0 62px; border-radius: 13px; }
-.sidebar-item h6 { margin-bottom: 4px; font: 700 14px/1.25 'Roboto', sans-serif; }
-.sidebar-item .badge { color: #b8dfff; background: #19314b; opacity: 1 !important; font-size: 10px !important; }
-.recommendation-sidebar > a { border-radius: 15px !important; }
-@media (max-width: 991px) {
-    .game-context { margin-top: 4px; }
-    .d-lg-none > h3 { font-family: 'Outfit', 'Roboto', sans-serif; font-weight: 800; }
-}
-@media (prefers-reduced-motion: reduce) {
-    .sidebar-item, .fullscreen-btn { transition-duration: .01ms; }
+@media(max-width: 24rem) {
+  .game-header .agp-brand { font-size: 1rem; }
+  .game-identity img { inline-size: 3rem; }
 }

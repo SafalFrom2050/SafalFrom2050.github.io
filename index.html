@@ -1,34 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-agp="arcade">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Play 10,000+ free HTML5 browser games online — action, puzzle, racing, sports & AI-generated games. No downloads, no installs. Play instantly on any device at alt games portal.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Play 10,000+ free HTML5 browser games online — action, puzzle, racing, sports & AI-generated games. No downloads, no installs. Play instantly on any device at Alt Games Portal.">
     <link rel="canonical" href="https://gamesp.xyz/">
-    
+
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="alt games portal">
-    <meta property="og:title" content="Play 10,000+ Free HTML5 Browser Games Online | alt games portal">
+    <meta property="og:site_name" content="Alt Games Portal">
+    <meta property="og:title" content="Play 10,000+ Free HTML5 Browser Games Online | Alt Games Portal">
     <meta property="og:image" content="https://gamesp.xyz/images/social-preview-2026.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1730">
     <meta property="og:image:height" content="909">
-    <meta property="og:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+    <meta property="og:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
     <meta property="og:description" content="Play the best free HTML5 browser games instantly — action, puzzle, racing, sports & AI-generated games. No downloads required.">
     <meta property="og:url" content="https://gamesp.xyz/">
-    
+
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Play 10,000+ Free HTML5 Browser Games Online">
     <meta name="twitter:description" content="Play the best free HTML5 browser games instantly — no downloads, no installs. 10,000+ games across all genres.">
     <meta name="twitter:image" content="https://gamesp.xyz/images/social-preview-2026.png">
-    <meta name="twitter:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
-    
+    <meta name="twitter:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+
     <link rel="apple-touch-icon" href="/images/favicon-rounded.png">
     <link rel="icon" type="image/png" href="/images/favicon-rounded.png">
     <link rel="manifest" href="/favicons/site.webmanifest">
-    <title>Play 10,000+ Free HTML5 Browser Games Online | alt games portal</title>
-    
+    <title>Play 10,000+ Free HTML5 Browser Games Online | Alt Games Portal</title>
+
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
@@ -38,7 +38,7 @@
           "@type": "WebSite",
           "@id": "https://gamesp.xyz/#website",
           "url": "https://gamesp.xyz/",
-          "name": "alt games portal",
+          "name": "Alt Games Portal",
           "description": "Play 10,000+ free HTML5 browser games online. Action, puzzle, racing, sports & AI-generated games — no downloads required.",
           "publisher": {
             "@id": "https://gamesp.xyz/#organization"
@@ -55,7 +55,7 @@
         {
           "@type": "Organization",
           "@id": "https://gamesp.xyz/#organization",
-          "name": "alt games portal",
+          "name": "Alt Games Portal",
           "url": "https://gamesp.xyz/",
           "logo": {
             "@type": "ImageObject",
@@ -95,7 +95,7 @@
         },
         {
           "@type": "SoftwareApplication",
-          "name": "alt games portal",
+          "name": "Alt Games Portal",
           "operatingSystem": "Android",
           "applicationCategory": "GameApplication",
           "offers": {
@@ -108,440 +108,118 @@
       ]
     }
     </script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    
-    <!-- Bootstrap -->
-    <link href="css/bootstrap-4.0.0.css" rel="stylesheet">
-    <link href="style.css?v=3.4" rel="stylesheet">
-    <link id="expressive-footer-styles" href="/css/expressive-footer.css?v=2" rel="stylesheet">
-    
-    <!-- Firebase (v10 Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
-    <script>
-        var config = {
-            apiKey: "AIzaSyCa21G1mEhrJKmoPLRZ8hbJikyI4lGdY5Y",
-            authDomain: "dif-instantgames.firebaseapp.com",
-            databaseURL: "https://dif-instantgames.firebaseio.com/",
-            projectId: "dif-instantgames",
-            storageBucket: "dif-instantgames.appspot.com",
-            appId: "1:555879374010:web:405a0d17f2b1b20e85b683"
-        };
-        firebase.initializeApp(config);
-    </script>
-    <script src="js/firestoreService.js"></script>
-    
-    <!-- Google Analytics: load only after the visitor accepts non-essential cookies. -->
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-
-        gtag('consent', 'default', {
-            'analytics_storage': 'denied',
-            'ad_storage': 'denied',
-            'ad_user_data': 'denied',
-            'ad_personalization': 'denied'
-        });
-
-        window.loadGoogleAnalytics = function () {
-            if (document.getElementById('googleAnalyticsScript')) return;
-
-            gtag('consent', 'update', {
-                'analytics_storage': 'granted',
-                'ad_storage': 'granted',
-                'ad_user_data': 'granted',
-                'ad_personalization': 'granted'
-            });
-
-            var analyticsScript = document.createElement('script');
-            analyticsScript.id = 'googleAnalyticsScript';
-            analyticsScript.async = true;
-            analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-LZJ70L7WQQ';
-            document.head.appendChild(analyticsScript);
-
-            gtag('js', new Date());
-            gtag('config', 'G-LZJ70L7WQQ');
-        };
-
-        if (localStorage.getItem('cookieConsent') === 'all') {
-            window.loadGoogleAnalytics();
-        }
-    </script>
+  <link rel="preload" as="font" href="/fonts/google-sans-flex/latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <script defer src="/js/logo.js"></script>
+  <link rel="preconnect" href="https://img.gamepix.com">
+  <script defer src="/js/analytics.js"></script>
+  <script defer src="/js/app-promo.js"></script>
+  <script defer src="/cookiePopUp.js"></script>
+  <script type="module" src="/js/discover.js"></script>
 </head>
-<body style="padding-top: 80px;">
-<main>
-
-
-
-    
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="/"><div class="sprite-logo"></div> <span class="brand-alt">alt</span> <span class="brand-games">games portal</span></a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain" aria-label="Toggle navigation">
-                <i class="material-icons text-white" style="font-size: 30px;">menu</i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarMain">
-                <div class="navbar-nav ml-auto align-items-lg-center">
-                    <form class="form-inline my-2 my-lg-0 mr-lg-3 d-none d-lg-block" onsubmit="event.preventDefault(); window.location.href='/library/?q='+encodeURIComponent(document.getElementById('gameSearch').value.trim());">
-                        <input id="gameSearch" class="form-control" type="search" placeholder="Search games..." aria-label="Search">
-                    </form>
-                    <a href="/library/" class="nav-link">Library</a>
-                    <a href="/ai-games/library/" class="nav-link">AI games</a>
-                    <a href="/bio/" class="nav-link">Get the app</a>
-                    <a href="/blog/" class="nav-link">Blog</a>
-                    <a href="/about" class="nav-link">About</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container">
-        <!-- Hero Section -->
-        <section class="hero-section expressive-hero mb-5 animate-in" aria-labelledby="hero-title">
-            <div class="hero-copy">
-                <span class="expressive-eyebrow"><span class="eyebrow-dot"></span> Your next play break starts here</span>
-                <h1 id="hero-title"><span class="hero-title-line">Jump into</span> <span class="hero-highlight">play.</span></h1>
-                <p class="hero-subtitle">Find a game and start playing in your browser. Have an idea of your own? Create it with Skyloop in the Android app.</p>
-                <div class="hero-actions">
-                    <a href="/library/" class="btn btn-primary btn-lg expressive-button hero-action hero-action-primary">Browse games</a>
-                    <a href="https://play.google.com/store/apps/details?id=dif.instantgames" class="btn expressive-button hero-action hero-action-create">Create with Skyloop</a>
-                </div>
-            </div>
-            <div class="hero-art">
-                <div class="hero-art-card">
-                    <img src="images/hero-play-world.jpg" alt="A playful game character jumping toward a glowing blue star" width="1200" height="800" fetchpriority="high">
-                </div>
-                <a class="hero-play-fab" href="/game/OgDy0wAsCHtFYvhLf6QW/" data-android-href="https://play.google.com/store/apps/details?id=dif.instantgames" aria-label="Play Road Fury now">
-                    <span class="hero-play-glyph" aria-hidden="true">
-                        <img class="hero-play-blue" src="images/brand_play_blue_layer.png" alt="">
-                        <img class="hero-play-red" src="images/brand_play_red_layer.png" alt="">
-                    </span>
-                    <span class="hero-play-caption">Play now</span>
-                </a>
-            </div>
-        </section>
-
-        <section class="play-now-section mb-5 animate-in" aria-labelledby="play-now-title">
-            <div class="section-heading-row">
-                <div><span class="section-kicker">INSTANT PLAY</span><h2 id="play-now-title">Play now</h2></div>
-                <a href="/library/" class="section-text-link">Explore the library <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="horizontal-scroll" id="playNowRow"></div>
-        </section>
-
-        <aside class="app-callout mb-5" data-app-promo hidden aria-label="Android app invitation"></aside>
-
-        <section class="skyloop-showcase my-5" aria-labelledby="skyloop-title">
-            <div class="skyloop-intro">
-                <div class="skyloop-stage">
-                    <div class="skyloop-orbit skyloop-orbit-one" aria-hidden="true"></div>
-                    <div class="skyloop-orbit skyloop-orbit-two" aria-hidden="true"></div>
-                    <img class="skyloop-avatar" src="images/skyloop/idle/3.webp" width="420" height="420" alt="Skyloop, the blue AI game creation mascot" loading="lazy">
-                    <span class="skyloop-speech">You dream it.<br>I build it.</span>
-                </div>
-                <div class="skyloop-copy">
-                    <span class="skyloop-kicker">CREATE IN THE APP</span>
-                    <h2 id="skyloop-title">Meet <span>Skyloop.</span></h2>
-                    <p>Choose a genre, describe your world, and turn an idea into a game you can play and share.</p>
-                    <div class="skyloop-actions">
-                        <a class="btn expressive-button skyloop-primary-action" href="https://play.google.com/store/apps/details?id=dif.instantgames"><i class="material-icons" aria-hidden="true">smartphone</i> <span data-app-label>Available on Android</span></a>
-                        <a class="skyloop-text-link" href="/ai-games/library/">See AI games <i class="material-icons" aria-hidden="true">arrow_forward</i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="skyloop-gallery">
-                <div class="section-heading-row">
-                    <div><span class="section-kicker">PLAY THE POSSIBILITIES</span><h3>Made with Skyloop</h3></div>
-                    <a href="/ai-games/library/" class="section-text-link">All AI games <span aria-hidden="true">→</span></a>
-                </div>
-                <div class="skyloop-preview-grid" id="aiGamesRow"></div>
-            </div>
-        </section>
-
-        <!-- Categories Section -->
-        <div id="mainLibrary" class="mt-5">
-            <div class="section-divider mb-4">
-                <span>Find your kind of game</span>
-            </div>
-            <div class="home-category-grid mb-4" id="categoriesTab" role="group" aria-label="Browse game categories"></div>
-        </div>
-
-        <!-- Loading Animation -->
-        <div id="loaderContainer">
-            <div class="loader-sprite"></div>
-        </div>
-
-        <!-- Games Grid -->
-        <div id="scrollView" class="row"></div>
-        
-    </div>
-
-    <!-- SEO: Crawlable noscript fallback with keyword-rich links -->
-    <noscript>
-    <div class="container my-5">
-        <h2>Play Free HTML5 Browser Games Online</h2>
-        <p>Welcome to alt games portal — the ultimate destination for free online games. Browse our collection of over 10,000 HTML5 games across every genre: <a href="/library/?cat=action">Action Games</a>, <a href="/library/?cat=puzzle">Puzzle Games</a>, <a href="/library/?cat=racing">Racing Games</a>, <a href="/library/?cat=sports">Sports Games</a>, <a href="/library/?cat=arcade">Arcade Games</a>, <a href="/library/?cat=brain">Brain Games</a>, <a href="/library/?cat=casual">Casual Games</a>, and <a href="/library/?cat=kids">Kids Games</a>. All games play instantly in your browser with no downloads or installations required.</p>
-        <p><a href="/library/">Browse the Full Game Library</a> | <a href="/blog/">Read Our Game Blog</a> | <a href="/ai-games/library/">Preview AI games</a></p>
-    </div>
-    </noscript>
-</main>
-
-    <a class="skyloop-dock-fab" id="skyloopDockFab" href="https://play.google.com/store/apps/details?id=dif.instantgames"
-       target="_blank" rel="noopener noreferrer" aria-label="Meet Skyloop" aria-haspopup="dialog" aria-controls="skyloopDockSheet" aria-expanded="false" hidden>
-        <img src="images/skyloop/idle/3.webp" width="68" height="68" alt="">
+<body data-page="classic">
+<a class="skip" href="#content">Skip to content</a>
+<header class="portal-header wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home" data-intro>
+      <span class="badge-art"><img src="/assets/brand/full-mark.webp" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
     </a>
-    <dialog class="skyloop-dock-sheet" id="skyloopDockSheet" aria-labelledby="skyloopDockTitle">
-        <div class="skyloop-dock-sheet-content">
-            <span class="skyloop-dock-handle" aria-hidden="true"></span>
-            <button class="skyloop-dock-close" type="button" aria-label="Close Skyloop panel">×</button>
-            <img src="images/skyloop/idle/3.webp" width="112" height="112" alt="">
-            <p class="skyloop-dock-eyebrow">YOUR GAME-MAKING SIDEKICK</p>
-            <h2 id="skyloopDockTitle">Meet Skyloop</h2>
-            <p>Turn your idea into a playable game in the Android app.</p>
-            <a class="skyloop-dock-app-button" href="https://play.google.com/store/apps/details?id=dif.instantgames"
-               target="_blank" rel="noopener noreferrer">Create with Skyloop <span aria-hidden="true">↗</span></a>
+  <nav aria-label="Primary">
+    <div class="destinations">
+      <a href="/" class="nav-classic" aria-current="page"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#classic"/></svg><span>Classics</span></a>
+      <a href="/library/" class="nav-explore"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#explore"/></svg><span>Explore</span></a>
+      <a href="/ai-games/library/" class="nav-ai"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#ai"/></svg><span>AI Games</span></a>
+      <a href="/bio/" class="nav-lab"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#lab"/></svg><span><span class="wide-only">Game </span>Lab</span></a>
+    </div>
+    <a class="find" href="/library/" aria-label="Search games"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg></a>
+  </nav>
+  <search class="nav-search">
+      <form action="/library/">
+        <label for="gameSearch"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><span class="sr">Search games</span></label>
+        <input type="search" id="gameSearch" name="q" placeholder="Search games" enterkeyhint="search">
+      </form>
+    </search>
+  <a class="install pill" href="https://play.google.com/store/apps/details?id=dif.instantgames" aria-label="Get app on Google Play"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>Get app</a>
+</header>
+<main id="content" class="wrap">
+  <h1 class="sr">Alt Games Portal Classics</h1>
+  <div class="highlights">
+    <div class="carousel">
+      <div id="featured">
+        <a class="feature" href="/game/OgDy0wAsCHtFYvhLf6QW/" aria-label="Play Road Fury">
+          <img class="cover" src="https://img.gamepix.com/games/road-fury/cover/road-fury.png?w=1200" width="1200" height="738" alt="" fetchpriority="high">
+          <span class="rating"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#star"/></svg>5.0</span>
+          <span class="feature-title"><small>Driving</small><strong>Road Fury</strong></span>
+          <span class="play"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg></span>
+        </a>
+      </div>
+      <div id="slides" class="slides" role="group" aria-label="Choose featured game"></div>
+    </div>
+    <div class="filter-row"><div id="genres" class="chips" role="group" aria-label="Filter by genre"></div><button class="surprise" id="surprise" type="button"><span>Surprise me<small>Play a random game</small></span><span class="dice"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#dice"/></svg></span></button></div>
+    <section class="chart">
+      <div class="bar"><h2><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#chart"/></svg>Top Charts</h2><a href="/library/?sort=top" class="text-link">See all <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div>
+      <ol id="ranked" role="list"></ol>
+    </section>
+  </div>
+  <section class="shelf" id="browse">
+    <div class="bar"><h2 id="shelfTitle">Pick up &amp; play</h2><a href="/library/?cat=all" class="text-link">See all <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div>
+    <div id="shelfStatus" role="status"></div>
+    <ul id="grid" class="games" role="list"></ul>
+  </section>
+  <aside class="app-callout" data-agp="studio" data-app-promo hidden aria-label="Android app invitation"></aside>
+  <section class="studio" data-agp="studio">
+    <div class="demo-slot">
+      <div class="sky-demo">
+        <div class="actor" aria-hidden="true">
+          <svg viewBox="0 0 1000 1000"><path/></svg>
+          <img src="/assets/skyloop/idle.webp" width="268" height="268" alt="" loading="lazy">
         </div>
-    </dialog>
-
-    <footer class="mt-5 py-5 text-center">
-        <div class="container">
-            <a class="footer-brand" href="/">
-                <span class="brand-alt">alt</span> <span class="brand-games">games portal</span>
-            </a>
-            
-            <div class="d-block mb-4">
-                <a href="https://play.google.com/store/apps/details?id=dif.instantgames" class="playstore-btn">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height: 48px;">
-                </a>
-            </div>
-
-            <p class="mb-4 opacity-7">Play instantly on the web. Create with Skyloop on Android.</p>
-            
-            <div class="d-flex justify-content-center flex-wrap footer-links">
-                <a href="/about" class="mx-3">About</a>
-                <a href="/contact" class="mx-3">Contact</a>
-                <a href="/privacy" class="mx-3">Privacy</a>
-                <a href="/terms" class="mx-3">Terms</a>
-            </div>
-            
-            <p class="mt-5 mb-0 small opacity-5">© 2026 alt games portal. All rights reserved.</p>
+        <div class="poses" role="group" aria-label="Skyloop poses"></div>
+        <div class="feedback"><span class="pose-status" role="status">Skyloop waves hello.</span>
+          <button class="replay circle" aria-label="Replay animation" hidden><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#replay"/></svg></button>
         </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="js/jquery-3.2.1.min.js"></script>
-    <script src="js/popper.min.js"></script> 
-    <script src="js/bootstrap-4.0.0.js"></script>
-    <script src="js/logo.js"></script>
-    <script src="js/footer.js?v=2"></script>
-    <script src="js/skyloop.js?v=4"></script>
-    <script src="js/app-promo.js"></script>
-    
-    <script>
-        // --- STATIC BASELINE DATA (Real Firestore Snapshots) ---
-        const STATIC_HOME_DATA = {
-            categories: ["ACTION", "ADVENTURE", "ARCADE", "RACING", "SPORTS", "SOCCER", "PUZZLE", "BRAIN", "CASUAL", "KIDS", "GDEVELOP"],
-            aiGames: [
-                { id: "i5FIRk63ywcPZiLCFJpA", title: "JLPT N3 Kanji Pop", category: "Word", imageUrl: "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775339152545_preview.jpg?alt=media", isAI: true },
-                { id: "S0uylwyxyowBgVFcnbZh", title: "Neon Beats: Fever Edition", category: "Music", imageUrl: "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775335590309_preview.jpg?alt=media", isAI: true },
-                { id: "YrXmxk5u7Bpr3IPWH4Cc", title: "Urban Blasted: Crate Chaos", category: "Arcade", imageUrl: "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775296947448_preview.jpg?alt=media", isAI: true }
-            ],
-            gamesPool: [
-                {"id":"fHg6eu5uGbEAjwdh6vil","title":"Battle Simulator - Police Prison","imageUrl":"https://img.gamepix.com/games/police-prison-battle-simulator/icon/police-prison-battle-simulator.png?w=105","category":["ACTION"]},
-                {"id":"KnatsOgd4DDAtoNSedPN","title":"World Z Defense - Zombie Defense","imageUrl":"https://img.gamepix.com/games/world-z-defense-zombie-defense/icon/world-z-defense-zombie-defense.png?w=105","category":["ACTION"]},
-                {"id":"YrJxSdJNtx9W44pSWmJi","title":"Geo-Metric Run","imageUrl":"https://img.gamepix.com/games/geometric-game/icon/geometric-game.png?w=105","category":["ACTION"]},
-                {"id":"MXSfy96q85tknBjRQurj","title":"Two Impostor Squid Challenge","imageUrl":"https://img.gamepix.com/games/two-impostor-squid-challenge/icon/two-impostor-squid-challenge.png?w=105","category":["ACTION"]},
-                {"id":"Dg0m3dBSA7YoRKSkhPox","title":"Tung Tung Sahur in Geometry Dash","imageUrl":"https://img.gamepix.com/games/tung-tung-sahur-in-geometry-dash/icon/tung-tung-sahur-in-geometry-dash.png?w=105","category":["ACTION"]},
-                {"id":"zrbgSc8y1FBavknfqy63","title":"Bubbles Clicker","imageUrl":"https://img.gamepix.com/games/bubbles-clicker/icon/bubbles-clicker.png?w=105","category":["ACTION"]},
-                {"id":"1meRZW4Nl2u8ngMPQ0Ac","title":"Doomsday Shooter","imageUrl":"https://img.gamepix.com/games/doomsday-shooter/icon/doomsday-shooter.png?w=105","category":["ACTION"]},
-                {"id":"SWROzZ1bjZnNx9GdQOhs","title":"Skibidi Toilet Squid Game Red Light","imageUrl":"https://img.gamepix.com/games/skibidi-toilet-squid-game-red-light/icon/skibidi-toilet-squid-game-red-light.png?w=105","category":["ACTION"]},
-                {"id":"IjSkvOvI40b1UKOK4d7W","title":"Steve and Alex Dragon Egg","imageUrl":"https://img.gamepix.com/games/steve-and-alex-dragon-egg/icon/steve-and-alex-dragon-egg.png?w=105","category":["ACTION"]},
-                {"id":"FZQXkjBLll0UWACZK8wb","title":"Wall Breaker","imageUrl":"https://img.gamepix.com/games/wall-breaker/icon/wall-breaker.png?w=105","category":["ACTION"]},
-                {"id":"c8ZiaEtZqZBBmFLXj3ES","title":"Tom Runner","imageUrl":"https://img.gamepix.com/games/tomrunner/icon/tomrunner.png?w=105","category":["ACTION"]},
-                {"id":"NMC63Y94ON9ZCimvtMX0","title":"The Dwarf Planet","imageUrl":"https://img.gamepix.com/games/the-dwarf-planet/icon/the-dwarf-planet.png?w=105","category":["ACTION"]},
-                {"id":"u9GL5Dcu5DK5AZ8VmYS7","title":"Noob's Chicken Farm Tycoon","imageUrl":"https://img.gamepix.com/games/noob-s-chicken-farm-tycoon/icon/noob-s-chicken-farm-tycoon.png?w=105","category":["ACTION"]},
-                {"id":"Jkra9qpK96vyOyKFyhT3","title":"Urban Sniper Multiplayer 2","imageUrl":"https://img.gamepix.com/games/urban-sniper-multiplayer-2/icon/urban-sniper-multiplayer-2.png?w=105","category":["ACTION"]},
-                {"id":"U22bEaXVeHhqO6zehocM","title":"Waterpark Slide Race","imageUrl":"https://img.gamepix.com/games/waterpark-slide-race/icon/waterpark-slide-race.png?w=105","category":["ACTION"]},
-                {"id":"GTrvgqgU3F1FEB6j3GWS","title":"Moto Fury","imageUrl":"https://img.gamepix.com/games/moto-fury/icon/moto-fury.png?w=105","category":["ACTION"]},
-                {"id":"370DozoopV6QzN8O3OZE","title":"Super Cloner 3D","imageUrl":"https://img.gamepix.com/games/super-cloner-3d/icon/super-cloner-3d.png?w=105","category":["ACTION"]},
-                {"id":"pD5jnvIDK15ijA7aJLNm","title":"Red Stickman vs Monster School 2","imageUrl":"https://img.gamepix.com/games/red-stickman-vs-monster-school-2/icon/red-stickman-vs-monster-school-2.png?w=105","category":["ACTION"]},
-                {"id":"5GNV6MEaonIgvQZPbpmK","title":"Catch Cats","imageUrl":"https://img.gamepix.com/games/catch-cats/icon/catch-cats.png?w=105","category":["ACTION"]},
-                {"id":"aIR6BqQB0MAfVQbHZYZp","title":"Huggy Wuggy Run","imageUrl":"https://img.gamepix.com/games/huggy-wuggy-run/icon/huggy-wuggy-run.png?w=105","category":["ACTION"]},
-                {"id":"02LwSIRGxisPq1Z8HloL","title":"Zoo Animals Coloring Book for Kids","imageUrl":"https://img.gamepix.com/games/zoo-animals-coloring-book-for-kids/icon/zoo-animals-coloring-book-for-kids.png?w=105","category":["KIDS"]},
-                {"id":"08nsijXAQJtLnxqCsoh6","title":"Tictoc Summer Fashion","imageUrl":"https://img.gamepix.com/games/tictoc-summer-fashion/icon/tictoc-summer-fashion.png?w=105","category":["KIDS"]},
-                {"id":"09Dd0oIoikLiAweVUEvo","title":"Monster Truck Coloring Pages For Kids","imageUrl":"https://img.gamepix.com/games/monster-truck-coloring-pages-for-kids/icon/monster-truck-coloring-pages-for-kids.png?w=105","category":["KIDS"]},
-                {"id":"0EqgIVjpGMCnCMX6ExOi","title":"Girl Dress Maker 2","imageUrl":"https://img.gamepix.com/games/girl-dress-maker-2/icon/girl-dress-maker-2.png?w=105","category":["KIDS"]},
-                {"id":"0GOVGLewfqJhinAopJCA","title":"Nail Salon Sim","imageUrl":"https://img.gamepix.com/games/nail-salon-sim/icon/nail-salon-sim.png?w=105","category":["KIDS"]},
-                {"id":"0HPXkLKzMWqFvOLEHukj","title":"Labubu Coloring Book for Kids","imageUrl":"https://img.gamepix.com/games/labubu-coloring-book-for-kids/icon/labubu-coloring-book-for-kids.png?w=105","category":["KIDS"]},
-                {"id":"0LLAgIY5aswT1OXpejDw","title":"Stervella in the Fashion World","imageUrl":"https://img.gamepix.com/games/stervella-in-the-fashion-world/icon/stervella-in-the-fashion-world.png?w=105","category":["KIDS"]},
-                {"id":"0StvLtV1UUmo2UArgEoC","title":"Rainbow Insta Girls","imageUrl":"https://img.gamepix.com/games/rainbow-insta-girls/icon/rainbow-insta-girls.png?w=105","category":["KIDS"]},
-                {"id":"0dmSCcGoqMTa98XDAQCg","title":"Tap the Buttons","imageUrl":"https://img.gamepix.com/games/tap-the-buttons/icon/tap-the-buttons.png?w=105","category":["KIDS"]},
-                {"id":"0mLl9Stdg6hUpZU4Yuxr","title":"Colorindo a Criaçao do Mundo","imageUrl":"https://img.gamepix.com/games/colorindo-a-criacao-do-mundo/icon/colorindo-a-criacao-do-mundo.png?w=105","category":["KIDS"]},
-                {"id":"0rQv8WKgANctUwHapRdb","title":"Anime Boys Coloring Pages","imageUrl":"https://img.gamepix.com/games/anime-boys-coloring-pages/icon/anime-boys-coloring-pages.png?w=105","category":["KIDS"]},
-                {"id":"0sGC9STw9dkfukPny2vb","title":"Superhero Violet Fashion Shoot","imageUrl":"https://img.gamepix.com/games/superhero-violet-fashion-shoot/icon/superhero-violet-fashion-shoot.png?w=105","category":["KIDS"]},
-                {"id":"0sSQ49IpAL9UZvJmfb6p","title":"Find Seven Differences","imageUrl":"https://img.gamepix.com/games/find-seven-differences/icon/find-seven-differences.png?w=105","category":["KIDS"]},
-                {"id":"0u7tnrwuc4V4KZsXY3Vj","title":"TimberMan","imageUrl":"https://img.gamepix.com/games/timberman/icon/timberman.png?w=105","category":["KIDS"]},
-                {"id":"0M8OVyqQXk5CA3JecA56","title":"Pilot Heroes","imageUrl":"https://img.gamepix.com/games/pilot-heroes/icon/pilot-heroes.png?w=105","category":["SPORTS"]},
-                {"id":"0PYdUeNF6fa7oGOjHPVf","title":"Super Ball Juggling","imageUrl":"https://img.gamepix.com/games/super-ball-juggling/icon/super-ball-juggling.png?w=105","category":["SPORTS"]},
-                {"id":"0SjcShJI2w8Cwl1mYqz0","title":"Penalty Rivals","imageUrl":"https://img.gamepix.com/games/penalty-rivals/icon/penalty-rivals.png?w=105","category":["SPORTS"]},
-                {"id":"0omiOFRS5txVxmYQdoe7","title":"Fish Rain","imageUrl":"https://img.gamepix.com/games/fish-rain/icon/fish-rain.png?w=105","category":["SPORTS"]},
-                {"id":"0xCaEGDPwGlr1qOeAJDp","title":"Bike Descent","imageUrl":"https://img.gamepix.com/games/bike-descent/icon/bike-descent.png?w=105","category":["SPORTS"]},
-                {"id":"1ClZxHskuOHuOtBAu1aB","title":"Knight Football","imageUrl":"https://img.gamepix.com/games/knight-football/icon/knight-football.png?w=105","category":["SPORTS"]},
-                {"id":"1D2U43t7WDVTzfW9j36a","title":"Let's go fishing","imageUrl":"https://img.gamepix.com/games/lets-go-fishing/icon/lets-go-fishing.png?w=105","category":["SPORTS"]},
-                {"id":"2XoLCHKoPINjn5N6smSU","title":"Choco Ball-Draw Line & Happy Girl","imageUrl":"https://img.gamepix.com/games/choco-ball-draw-line-and-happy-girl/icon/choco-ball-draw-line-and-happy-girl.png?w=105","category":["SPORTS"]},
-                {"id":"2aIHc6ebUotSEMgcVxeG","title":"Fiveheads Soccer","imageUrl":"https://img.gamepix.com/games/fiveheads-soccer/icon/fiveheads-soccer.png?w=105","category":["SPORTS"]},
-                {"id":"2bubs6pMq6oeLVZqGWmF","title":"Football Champ 3D","imageUrl":"https://img.gamepix.com/games/football-champ-3d/icon/football-champ-3d.png?w=105","category":["SPORTS"]},
-                {"id":"2c6hruF5guCbpphHtDBT","title":"Desert Racing","imageUrl":"https://img.gamepix.com/games/desert-racing/icon/desert-racing.png?w=105","category":["SPORTS"]},
-                {"id":"2vFV2oLGZIx8KP8E0pkd","title":"Mafia Billiard Tricks","imageUrl":"https://img.gamepix.com/games/mafia-billiard-tricks/icon/mafia-billiard-tricks.png?w=105","category":["SPORTS"]},
-                {"id":"39kpAmVYa2xdbxDqkQKN","title":"Russian Niva - HexagoN","imageUrl":"https://img.gamepix.com/games/russian-niva-hexagon/icon/russian-niva-hexagon.png?w=105","category":["SPORTS"]},
-                {"id":"3FclLskk4Q9hFCkFeeRr","title":"Bowling Hero Multiplayer","imageUrl":"https://img.gamepix.com/games/bowling-hero-multiplayer/icon/bowling-hero-multiplayer.png?w=105","category":["SPORTS"]},
-                {"id":"3NjxQQPTOLxjvJ3h1jDP","title":"Stickman Neon Motorcycle Racing","imageUrl":"https://img.gamepix.com/games/stickman-neon-motorcycle-racing/icon/stickman-neon-motorcycle-racing.png?w=105","category":["SPORTS"]},
-                {"id":"07ceBSO2yJWb4TiXLWxg","title":"Aerial Silk Artist Memory Match","imageUrl":"https://img.gamepix.com/games/aerial-silk-artist-memory-match/icon/aerial-silk-artist-memory-match.png?w=105","category":["BRAIN"]},
-                {"id":"0Cv8jqz5Tkwu7WhIRaUI","title":"Neural Predictor","imageUrl":"https://img.gamepix.com/games/neural-predictor/icon/neural-predictor.png?w=105","category":["BRAIN"]},
-                {"id":"0ODSKBdqXvZmBeRcng5I","title":"Liquid Sort","imageUrl":"https://img.gamepix.com/games/liquid-sort/icon/liquid-sort.png?w=105","category":["BRAIN"]},
-                {"id":"0QdrXYydVhTOm8vUpNfi","title":"Human Cannonball Memory Match","imageUrl":"https://img.gamepix.com/games/human-cannonball-memory-match/icon/human-cannonball-memory-match.png?w=105","category":["BRAIN"]},
-                {"id":"0UTDZfjmswilPScJO5YW","title":"Dots Mania","imageUrl":"https://img.gamepix.com/games/dots-mania/icon/dots-mania.png?w=105","category":["BRAIN"]},
-                {"id":"0mDPdb9QBYM3IuPsOihL","title":"Cubic Memory","imageUrl":"https://img.gamepix.com/games/cubic-memory/icon/cubic-memory.png?w=105","category":["BRAIN"]},
-                {"id":"1N34M0Pg8inGQhILwjte","title":"Smart Cup","imageUrl":"https://img.gamepix.com/games/smart-cup/icon/smart-cup.png?w=105","category":["BRAIN"]},
-                {"id":"1ep99xbhPeEzsfGB8PSv","title":"Guess the Number","imageUrl":"https://img.gamepix.com/games/guess-the-number/icon/guess-the-number.png?w=105","category":["BRAIN"]},
-                {"id":"1xXUoBHGpxjQC9hYPU66","title":"Wizards Memory Match","imageUrl":"https://img.gamepix.com/games/wizards-memory-match/icon/wizards-memory-match.png?w=105","category":["BRAIN"]},
-                {"id":"2pUXsFJCShFfG4VRwG4D","title":"3Sudoku","imageUrl":"https://img.gamepix.com/games/3sudoku/icon/3sudoku.png?w=105","category":["BRAIN"]},
-                {"id":"3LGFNpXefdRWd23w8HIF","title":"Slips","imageUrl":"https://img.gamepix.com/games/slips/icon/slips.png?w=105","category":["BRAIN"]},
-                {"id":"3aQZnklXZbuCH2sAfGZQ","title":"Cemeteries Slide Puzzle","imageUrl":"https://img.gamepix.com/games/cemeteries-slide-puzzle/icon/cemeteries-slide-puzzle.png?w=105","category":["BRAIN"]},
-                {"id":"4ANJCeEYzbycY4aGQ2C3","title":"Flowers Jigsaw Puzzle","imageUrl":"https://img.gamepix.com/games/square-jigsaw-puzzle-2-assemble-flowers/icon/square-jigsaw-puzzle-2-assemble-flowers.png?w=105","category":["BRAIN"]},
-                {"id":"4CuGIbd7TU8S4DVV51Sw","title":"Pocket Gintoki Scramble","imageUrl":"https://img.gamepix.com/games/pocket-gintoki-image-scramble/icon/pocket-gintoki-image-scramble.png?w=105","category":["BRAIN"]},
-                {"id":"4rv2FFbjXLVk24D6bpvF","title":"Minesweeper","imageUrl":"https://img.gamepix.com/games/minisweeper/icon/minisweeper.png?w=105","category":["BRAIN"]}
-            ]
-        };
-
-        let isFetching = false;
-
-        async function init() {
-            // 1. Fetch Complete Category List (using the optimized 72h cache)
-            const tab = document.getElementById('categoriesTab');
-            const allCats = await firestoreService.fetchCategories();
-            const availableCats = allCats.length ? allCats : STATIC_HOME_DATA.categories;
-            
-            const homeCategories = ['all', 'action', 'arcade', 'puzzle', 'racing', 'sports', 'casual', 'brain'];
-            availableCats.filter(cat => homeCategories.includes(cat.toLowerCase())).sort((a, b) =>
-                homeCategories.indexOf(a.toLowerCase()) - homeCategories.indexOf(b.toLowerCase())
-            ).forEach(cat => {
-                const chip = document.createElement('button');
-                chip.type = 'button';
-                chip.className = 'category-chip' + (cat.toLowerCase() === 'all' ? ' active' : '');
-                chip.setAttribute('aria-pressed', String(cat.toLowerCase() === 'all'));
-                // Capitalize for display
-                chip.textContent = cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
-                chip.onclick = () => window.location.href = '/library/?cat=' + encodeURIComponent(cat.toLowerCase());
-                tab.appendChild(chip);
-            });
-
-            // Curate across genres so the first row and library preview do not repeat.
-            const mixedGames = getMixedGames();
-            renderHorizontalRow('playNowRow', mixedGames.slice(0, 6));
-            renderHorizontalRow('aiGamesRow', STATIC_HOME_DATA.aiGames);
-            renderPreviewGrid(mixedGames.slice(6, 18));
-
-            // Background update check
-            try {
-                firebase.database().ref('/Game Collection/bio_update_timestamp').once('value');
-            } catch (e) {}
-        }
-
-        function getMixedGames() {
-            const pool = STATIC_HOME_DATA.gamesPool;
-            const groups = ['ACTION', 'KIDS', 'SPORTS', 'BRAIN'].map(category =>
-                pool.filter(game => game.category.some(value => value.toUpperCase() === category))
-            );
-            const mixed = [];
-            for (let index = 0; index < Math.max(...groups.map(group => group.length)); index++) {
-                groups.forEach(group => { if (group[index]) mixed.push(group[index]); });
-            }
-            return mixed;
-        }
-
-        function renderPreviewGrid(games) {
-            const container = document.getElementById('scrollView');
-            container.innerHTML = '';
-            games.forEach(game => {
-                const col = document.createElement('div');
-                col.className = 'col-6 col-md-4 col-lg-2 p-2 animate-in';
-                col.innerHTML = `
-                    <a class="game-card" href="/game/?id=${encodeURIComponent(game.id)}">
-                        <img src="${game.imageUrl}" alt="" loading="lazy" onerror="this.src='/images/cover.png'">
-                        <h6>${game.title || game.name}</h6>
-                        <span class="game-badge">${game.category && game.category[0] || 'Game'}</span>
-                    </a>
-                `;
-                container.appendChild(col);
-            });
-        }
-
-        function loadMainLibrary(category) {
-            console.log("Redirection triggered to Library for:", category);
-            // console.trace(); // Uncomment this in console if you need to see the stack trace
-            window.location.href = '/library/?cat=' + encodeURIComponent(category);
-        }
-        // Search Listener - Redirect to Library
-        const searchInput = document.getElementById('gameSearch');
-        if (searchInput) {
-            searchInput.onkeydown = function(e) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    const query = searchInput.value;
-                    if (query.length >= 2) {
-                        window.location.href = '/library/?q=' + encodeURIComponent(query);
-                    }
-                }
-            };
-        }
-
-        function renderHorizontalRow(id, games) {
-            const row = document.getElementById(id);
-            row.innerHTML = '';
-            if (games.length === 0) {
-                row.innerHTML = '<p class="text-muted p-3">No games found in this section.</p>';
-                return;
-            }
-            games.forEach(game => {
-                const card = document.createElement('a');
-                card.className = game.isAI ? 'horizontal-card ai-card-gradient' : 'horizontal-card';
-                card.href = game.isAI ? `/ai-games/library/?game=${encodeURIComponent(game.id)}` : `/game/?id=${encodeURIComponent(game.id)}`;
-                const img = document.createElement('img');
-                img.src = game.imageUrl || '/images/cover.png';
-                img.alt = '';
-                img.loading = 'lazy';
-                img.onerror = () => { img.onerror = null; img.src = '/images/cover.png'; };
-                const info = document.createElement('div');
-                info.className = 'h-card-info';
-                const title = document.createElement('h6');
-                title.textContent = game.name || game.title || 'Game';
-                info.appendChild(title);
-                if (game.isAI) {
-                    const action = document.createElement('span');
-                    action.className = 'card-action';
-                    action.textContent = 'Preview game →';
-                    info.appendChild(action);
-                }
-                card.append(img, info);
-                row.appendChild(card);
-            });
-        }
-
-        // Start initialization
-        init();
-
-    </script>
-    
-    <!-- Cookie Consent -->
-    <link href="cookiePopupStyle.css?v=2.4" rel="stylesheet">
-    <script src="cookiePopUp.js?v=2.4"></script>
+      </div>
+    </div>
+    <div class="intro">
+      <h2>Meet <span>Skyloop</span></h2>
+      <p>Describe your game, pick a style and play what Skyloop builds in Game Lab on Android.</p>
+      <a class="pill primary" href="https://play.google.com/store/apps/details?id=dif.instantgames"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>Get the Android app</a>
+      <a class="text-link" href="/ai-games/library/">Explore AI games <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+    </div>
+  </section>
+  <button id="skyloopDockFab" aria-label="Meet Skyloop" aria-haspopup="dialog" aria-controls="skyloopDockSheet" aria-expanded="false" hidden>
+    <img src="/assets/skyloop/idle.webp" width="60" height="60" loading="lazy" alt="">
+  </button>
+  <dialog id="skyloopDockSheet" class="sheet" data-agp="studio" aria-labelledby="skyloopDockTitle" closedby="any">
+    <form method="dialog"><button class="circle" aria-label="Close Skyloop panel" autofocus><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg></button></form>
+    <h1 id="skyloopDockTitle">Meet Skyloop</h1>
+    <div class="demo-slot"></div>
+    <p>Turn your idea into a game in the Android app.</p>
+    <a class="pill primary" href="https://play.google.com/store/apps/details?id=dif.instantgames">Create with Skyloop <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
+  </dialog>
+  <script type="module" src="/js/skyloop.js"></script>
+  <section data-agp="studio" class="shelf">
+    <div class="bar"><h2>Made with Skyloop</h2><a href="/ai-games/library/" class="text-link">See all <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div>
+    <ul id="aiGamesRow" class="games" role="list"></ul>
+  </section>
+  <section class="shelf">
+    <div class="bar"><h2>Explore genres</h2><a href="/library/" class="text-link">See all <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div>
+    <div class="tiles" id="homeGenres"></div>
+  </section>
+  <noscript><p>Browse <a href="/library/">all games</a>, <a href="/library/?cat=action">action</a>, <a href="/library/?cat=racing">racing</a> or <a href="/library/?cat=puzzle">puzzles</a>.</p></noscript>
+</main>
+<footer class="agp-footer wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Explore more">
+    <a href="/library/">Library</a><a href="/ai-games/library/">AI Games</a><a href="/bio/">Game Lab</a>
+    <a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+    <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+  </nav>
+  <small>© 2026 Alt Games Portal</small>
+</footer>
 </body>
 </html>
-

@@ -29,11 +29,10 @@
         slot.dataset.rendered = 'true';
         slot.hidden = false;
         slot.innerHTML = `
-            <img src="/images/skyloop/idle/3.webp" alt="" width="82" height="82" loading="lazy">
+            <img src="/assets/brand/full-mark.webp" alt="" width="56" height="56" loading="lazy">
             <div class="app-callout-copy">
-                <span class="app-callout-kicker">THE APP EXPERIENCE</span>
                 <strong>Build your own game with Skyloop</strong>
-                <p>Explore games here, then create, play, and share yours in the Android app.</p>
+                <p>Describe your idea in Game Lab on Android.</p>
             </div>
             <a class="app-callout-link" href="${STORE_URL}" target="_blank" rel="noopener noreferrer">Get the Android app <span aria-hidden="true">↗</span></a>
             <button class="app-callout-dismiss" type="button" aria-label="Dismiss app invitation">×</button>`;

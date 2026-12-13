@@ -1,33 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-agp="arcade">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Read the latest news, reviews, and insights about AI-generated HTML5 games and the future of browser gaming on alt games portal.">
+    <meta name="description" content="Read the latest news, reviews, and insights about AI-generated HTML5 games and the future of browser gaming on Alt Games Portal.">
     <link rel="canonical" href="https://gamesp.xyz/blog/">
-    
+
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="alt games portal">
-    <meta property="og:title" content="Game Blog — Reviews & AI Gaming Insights | alt games portal">
+    <meta property="og:site_name" content="Alt Games Portal">
+    <meta property="og:title" content="Game Blog — Reviews & AI Gaming Insights | Alt Games Portal">
     <meta property="og:description" content="Read the latest news, reviews, and insights about AI-generated HTML5 games and the future of browser gaming.">
     <meta property="og:image" content="https://gamesp.xyz/images/social-preview-2026.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1730">
     <meta property="og:image:height" content="909">
-    <meta property="og:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+    <meta property="og:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
     <meta property="og:url" content="https://gamesp.xyz/blog/">
-    
+
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Game Blog — Reviews & AI Gaming Insights">
     <meta name="twitter:description" content="Read the latest news, reviews, and insights about AI-generated HTML5 games.">
     <meta name="twitter:image" content="https://gamesp.xyz/images/social-preview-2026.png">
-    <meta name="twitter:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
-    
+    <meta name="twitter:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+
     <link rel="apple-touch-icon" href="/images/favicon-rounded.png">
     <link rel="icon" type="image/png" href="/images/favicon-rounded.png">
-    <title>Game Blog — Reviews & AI Gaming Insights | alt games portal</title>
-    
+    <title>Game Blog — Reviews & AI Gaming Insights | Alt Games Portal</title>
+
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
@@ -40,7 +40,7 @@
           "url": "https://gamesp.xyz/blog/",
           "publisher": {
             "@type": "Organization",
-            "name": "alt games portal",
+            "name": "Alt Games Portal",
             "url": "https://gamesp.xyz/"
           }
         },
@@ -54,18 +54,17 @@
       ]
     }
     </script>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    
+
     <!-- Bootstrap -->
     <link href="/css/bootstrap-4.0.0.css" rel="stylesheet">
-    <link href="/style.css?v=3.4" rel="stylesheet">
-    <link id="expressive-footer-styles" href="/css/expressive-footer.css?v=2" rel="stylesheet">
-    
+    <link href="/style.css?v=4" rel="stylesheet">
+
     <style>
         .blog-header {
             padding: 80px 0 40px;
@@ -98,7 +97,7 @@
             flex-direction: column;
         }
         .blog-card-title {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: var(--agp-font);
             font-weight: 800;
             font-size: 1.25rem;
             margin-bottom: 12px;
@@ -119,23 +118,33 @@
             display: block;
         }
     </style>
+    <script defer src="/js/logo.js"></script>
 </head>
-<body style="padding-top: 80px;">
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="/"><div class="sprite-logo"></div> <span class="brand-alt">alt</span> <span class="brand-games">games portal</span></a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain">
-                <i class="material-icons text-white" style="font-size: 30px;">menu</i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarMain">
-                <div class="navbar-nav ml-auto">
-                    <a href="/" class="nav-link">Home</a>
-                    <a href="/blog/" class="nav-link active">Blog</a>
-                    <a href="/library/" class="nav-link">Library</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+<body data-page="info">
+    <a class="skip" href="#content">Skip to content</a>
+<header class="portal-header wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Primary">
+    <div class="destinations">
+      <a href="/" class="nav-classic"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#classic"/></svg><span>Classics</span></a>
+      <a href="/library/" class="nav-explore"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#explore"/></svg><span>Explore</span></a>
+      <a href="/ai-games/library/" class="nav-ai"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#ai"/></svg><span>AI Games</span></a>
+      <a href="/bio/" class="nav-lab"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#lab"/></svg><span><span class="wide-only">Game </span>Lab</span></a>
+    </div>
+    <a class="find" href="/library/" aria-label="Search games"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg></a>
+  </nav>
+  <search class="nav-search">
+      <form action="/library/">
+        <label for="gameSearch"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><span class="sr">Search games</span></label>
+        <input type="search" id="gameSearch" name="q" placeholder="Search games" enterkeyhint="search">
+      </form>
+    </search>
+  <a class="install pill" href="https://play.google.com/store/apps/details?id=dif.instantgames" aria-label="Get app on Google Play"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>Get app</a>
+</header>
+    <main id="content">
 
     <div class="container">
         <header class="blog-header animate-in">
@@ -151,19 +160,22 @@
         </div>
     </div>
 
-    <footer class="mt-5 py-5 text-center">
-        <div class="container">
-            <a class="footer-brand" href="/">
-                <span class="brand-alt">alt</span> <span class="brand-games">games portal</span>
-            </a>
-            <p class="mt-4 mb-0 small opacity-5">© 2026 alt games portal. All rights reserved.</p>
-        </div>
-    </footer>
+    </main>
+    <footer class="agp-footer wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Explore more">
+    <a href="/library/">Library</a><a href="/ai-games/library/">AI Games</a><a href="/bio/">Game Lab</a>
+    <a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+    <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+  </nav>
+  <small>© 2026 Alt Games Portal</small>
+</footer>
 
     <script src="/js/jquery-3.2.1.min.js"></script>
     <script src="/js/bootstrap-4.0.0.js"></script>
-    <script src="/js/logo.js"></script>
-    <script src="/js/footer.js?v=2"></script>
 
     <script>
         async function loadBlogs() {
@@ -171,7 +183,7 @@
             try {
                 const response = await fetch('list.json');
                 const blogs = await response.json();
-                
+
                 grid.innerHTML = '';
                 if (blogs.length === 0) {
                     grid.innerHTML = '<div class="col-12 text-center"><p class="text-muted">No posts found. Stay tuned!</p></div>';

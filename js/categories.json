@@ -1,0 +1,743 @@
+{
+  "2048": [
+    "merge-royal",
+    "hex-2048",
+    "classic-2048-cubes"
+  ],
+  "match-3": [
+    "prism-match-3d",
+    "match-mystery",
+    "garden"
+  ],
+  "battle": [
+    "war-the-knights",
+    "hex-wars",
+    "space-spider-wars"
+  ],
+  "simulation": [
+    "body-drop-3d",
+    "bus-driver-simulator-3d",
+    "battle-simulator-sandbox"
+  ],
+  "memory": [
+    "three-cups-game",
+    "kobadoo-numbers",
+    "sprunki-memory-game"
+  ],
+  "arcade": [
+    "parmesan-partisan",
+    "gelatino",
+    "morphit"
+  ],
+  "drawing": [
+    "hoops-and-fruits",
+    "skibidi-toilet-draw-to-survive",
+    "home-dash-puzzle-draw-to-save-the-family"
+  ],
+  "ball": [
+    "cerkio",
+    "sokoballs",
+    "slope-racing-3d"
+  ],
+  "stickman": [
+    "turbo-dismounting",
+    "stickman-hunter",
+    "stickman-combat-clash"
+  ],
+  "kids": [
+    "kobadoo-emojis",
+    "royal-couple-halloween-party",
+    "yummy-toast"
+  ],
+  "sports": [
+    "penalty-kick-wiz",
+    "ultimate-flying-car",
+    "basketball-stars"
+  ],
+  "adventure": [
+    "merge-mine-idle-clicker",
+    "flamit",
+    "war-of-tanks-3d"
+  ],
+  "fighting": [
+    "stickman-warriors-1",
+    "stickman-street-fighting",
+    "merge-battle-tactics"
+  ],
+  "puzzle": [
+    "robot-band-find-the-differences",
+    "drop-it-puzzle",
+    "cubica"
+  ],
+  "block": [
+    "tentrix",
+    "spinning-oia-oia-cat-bricker",
+    "blokku"
+  ],
+  "animal": [
+    "going-right",
+    "cat-clicker",
+    "bouncing-bug"
+  ],
+  "fun": [
+    "canjump",
+    "red-impostor-vs-crew",
+    "rapid-pixie-puzzle-fun"
+  ],
+  "racing": [
+    "moto-x3m-spooky-land",
+    "demolition-derby-life",
+    "endless-car-chase"
+  ],
+  "shooter": [
+    "funny-shooter-2",
+    "star-wing",
+    "the-room"
+  ],
+  "educational": [
+    "my-100-first-words",
+    "strawberry-genius",
+    "world-of-alice-make-words"
+  ],
+  "basketball": [
+    "hoop-world",
+    "blocks-vs-pirates",
+    "bounce-dunk-basketball"
+  ],
+  "trivia": [
+    "kobadoo-shapes",
+    "kobadoo-flags",
+    "quick-quiz"
+  ],
+  "christmas": [
+    "santabalt",
+    "candy-ice-rush-game",
+    "happy-christmas-match3"
+  ],
+  "retro": [
+    "dotto-botto",
+    "boing-bang",
+    "flashball"
+  ],
+  "idle": [
+    "idle-craft-3d-1",
+    "idle-landmark-builder",
+    "slime-merge-evolution"
+  ],
+  "robots": [
+    "robo-butcher",
+    "space-tower-defense",
+    "dino-robot-fighting-war"
+  ],
+  "board": [
+    "battlebox",
+    "tic-tac-grid",
+    "straight-4-multiplayer"
+  ],
+  "strategy": [
+    "perimeter",
+    "ww1-battle-simulator",
+    "zombie-fortress-defense-empire"
+  ],
+  "first-person-shooter": [
+    "commando-force-2",
+    "battleops",
+    "poppy-strike-3"
+  ],
+  "snake": [
+    "worms-zone",
+    "italian-brainrot-tung-sahur-snake-io",
+    "snake-frenzy-color-clash"
+  ],
+  "platformer": [
+    "super-billy-boy",
+    "slime-jump",
+    "bald-boy-adventure"
+  ],
+  "runner": [
+    "spider-evolution-runner-game",
+    "energy-superman-3d",
+    "brick-rush-3d"
+  ],
+  "car": [
+    "val-d-agri-race",
+    "parking-solution",
+    "fighter-car-shooting"
+  ],
+  "monster": [
+    "magikmon",
+    "yeti-sensation",
+    "aneye-bot"
+  ],
+  "golf": [
+    "golf-orbit",
+    "golf-mini",
+    "little-golf"
+  ],
+  "clicker": [
+    "snail-clicker",
+    "minetap-merge-clicker",
+    "case-opener-case-clicking-simulator"
+  ],
+  "tap": [
+    "angry-flappy",
+    "jump-and-fly",
+    "rock-paper-scissors-by-ex"
+  ],
+  "driving": [
+    "road-fury",
+    "war-machine",
+    "furious-speed"
+  ],
+  "action": [
+    "skibidi-hop",
+    "dta-6",
+    "adventurer-s-run"
+  ],
+  "casual": [
+    "frozen-sam-1",
+    "cut-the-rope-2",
+    "cut-the-rope"
+  ],
+  "two-player": [
+    "racing-ball-3d",
+    "red-and-blue-adventure-2",
+    "shootout-2-players"
+  ],
+  "music": [
+    "jump-in-rhythm-to-the-hit-cat-disco",
+    "music-tools",
+    "musical-instruments"
+  ],
+  "horror": [
+    "the-malevolent-mansion-of-evil",
+    "tralalero-tralala-last-fight",
+    "chicken-jockey-at-tung-tung-sahur-backrooms"
+  ],
+  "parkour": [
+    "cubetopia-parkour",
+    "parkour3d",
+    "2d-obby-rainbow-parkour"
+  ],
+  "coloring": [
+    "zoo-animals-coloring-book-for-kids",
+    "labubu-coloring-book-for-kids",
+    "cats-coloring-book-for-kids"
+  ],
+  "hyper-casual": [
+    "break-brick",
+    "spinlock-challenge",
+    "rolly-ball"
+  ],
+  "hidden-object": [
+    "looking-for-aliens-collector-s-edition",
+    "skibidi-toilet-minecraft-find-cheese",
+    "dark-strokes-hidden-object"
+  ],
+  "dress-up": [
+    "black-pink-st-patricks-day-concert",
+    "blackpink-black-friday-fever",
+    "gloomy-princess-favorite-toy"
+  ],
+  "fishing": [
+    "russian-fishing-at-sea",
+    "noob-fun-fishing",
+    "fish-rain-2"
+  ],
+  "brain": [
+    "aerial-silk-artist-memory-match",
+    "neural-predictor",
+    "liquid-sort"
+  ],
+  "pixel": [
+    "blueguy-escape",
+    "blockworld-parkour",
+    "blockminer-run-two-player"
+  ],
+  "addictive": [
+    "brokeout",
+    "color-rings-3x3",
+    "puzzle-get-the-pattern"
+  ],
+  "gangster": [
+    "police-chase",
+    "russian-grand-city-auto",
+    "amaze-escape"
+  ],
+  "drifting": [
+    "oiia-oiia-cat-drift-master",
+    "tung-tung-sahur-gt-drift",
+    "yellow-master"
+  ],
+  "skill": [
+    "pumpkin-roll",
+    "exitball",
+    "power-wall"
+  ],
+  "classics": [
+    "cartoon-space",
+    "arkanoid-bricks",
+    "tetra-twist"
+  ],
+  "soccer": [
+    "hit-the-crossbar",
+    "head-soccer-2026",
+    "football-euro-2025"
+  ],
+  "tetris": [
+    "tengrid",
+    "grimace-shake-and-skibidi-tetris",
+    "farm-block-puzzle"
+  ],
+  "mahjong": [
+    "mahjong-at-home-scandinavian-edition",
+    "magic-mahjong",
+    "mahjong-classical"
+  ],
+  "scary": [
+    "road-of-the-dead",
+    "testimony",
+    "cursed-dreams"
+  ],
+  "checkers": [
+    "giveaway-checkers",
+    "pillar-checkers-duel",
+    "turkish-draughts"
+  ],
+  "games-for-girls": [
+    "girl-games-unblocked-mini-fun",
+    "diy-slime-simulator-asmr",
+    "alien-princess"
+  ],
+  "jumping": [
+    "amazing-jumper",
+    "jumping-cat-vs-dog-dash",
+    "stealth-sprint-ninja-run"
+  ],
+  "cats": [
+    "cat-cut",
+    "kitty-trails",
+    "my-kitties-catworld"
+  ],
+  "gdevelop": [
+    "bombavoid",
+    "reverse-fall"
+  ],
+  "io": [
+    "brainrot-world-hole-io",
+    "worm-hunt-snake-game-io-zone",
+    "giraffe-battle-io"
+  ],
+  "jigsaw-puzzles": [
+    "minecraft-animal-jigsaw-puzzles",
+    "finsemble",
+    "polygami"
+  ],
+  "spinner": [
+    "spinner-quest",
+    "fidget-spinner-mania",
+    "fidget-spinner-creator"
+  ],
+  "halloween": [
+    "spooky-merge",
+    "crazy-halloween-nail-doctor",
+    "halloween-run"
+  ],
+  "building": [
+    "idle-island-build-and-survive-1",
+    "little-hero-knight",
+    "fletearth-the-sendbox-game"
+  ],
+  "ninja": [
+    "ninja-poof",
+    "night-ninja",
+    "ghostblade-escape"
+  ],
+  "tanks": [
+    "world-of-military-tanks",
+    "super-tank-battle",
+    "multyarmy"
+  ],
+  "gun": [
+    "gun-rush-2",
+    "counter-craft-2",
+    "brainrot-soundboard-gun-sounds-game"
+  ],
+  "survival": [
+    "99-nights-in-the-forest",
+    "huggy-wuggy-squidgame-3d",
+    "animal-world"
+  ],
+  "bejeweled": [
+    "jewel-dash",
+    "jewel-pop",
+    "ocean-crash"
+  ],
+  "mining": [
+    "gem-deep-digger",
+    "noob-diamond-pickaxe",
+    "obby-mine-build-launch"
+  ],
+  "card": [
+    "klondike-solitaire-game",
+    "klondike-2024",
+    "spider-solitaire-game"
+  ],
+  "airplane": [
+    "sky-troops",
+    "2d-airplane-shooting",
+    "airplane-simulator-game"
+  ],
+  "escape": [
+    "the-wizard-green-skibidi-s-fury",
+    "jailbreak-prison-run",
+    "smart-thief-escape-game"
+  ],
+  "dinosaur": [
+    "dino-dash",
+    "the-jurassic-run",
+    "t-rex-run"
+  ],
+  "dirt-bike": [
+    "motocross-racing",
+    "motocross",
+    "biking-extreme-3d"
+  ],
+  "zombie": [
+    "zombie-strike-ops",
+    "survival-commando",
+    "city-of-the-dead-zombie-shooter"
+  ],
+  "truck": [
+    "draw-truck-endless",
+    "monster-truck-crush",
+    "monster-truck-mountain-car-stunts"
+  ],
+  "cooking": [
+    "cooking-madness",
+    "chrono-chef",
+    "taste-city"
+  ],
+  "jewel": [
+    "gemfit-frenzy",
+    "block-puzzle-jewel",
+    "jewel-legend-quest"
+  ],
+  "solitaire": [
+    "pyramid-solitaire",
+    "spider-solitaire-classic-ver",
+    "spider-solitaire-3"
+  ],
+  "war": [
+    "world-war-iii",
+    "soldiers-fury",
+    "war-groups"
+  ],
+  "word": [
+    "fun-word-search",
+    "word-cross",
+    "word-bubble-pop"
+  ],
+  "chess": [
+    "shogi-japanese-chess",
+    "master-chess-multiplayer",
+    "makruk-thai-chess"
+  ],
+  "sniper": [
+    "giant-wanted-1",
+    "sniper-shot",
+    "giant-wanted-monster"
+  ],
+  "fashion": [
+    "stacky-dash-nail",
+    "spring-nail-art",
+    "fashion-world-simulator"
+  ],
+  "granny": [
+    "horror-granny-room",
+    "horror-granny-playtime",
+    "fristailo-granny"
+  ],
+  "math": [
+    "flags-maniac",
+    "math-balls",
+    "math-kingdom-quest"
+  ],
+  "multiplayer": [
+    "run-guys-knockout-royale",
+    "ball-bounces",
+    "knight-coin-crew"
+  ],
+  "skibidi-toilet": [
+    "skibidi-toilet-five-difference-2",
+    "fnf-skibidi-toilet-dance-party",
+    "backrooms-skibidi-toilet-terrors-huggy-wuggy"
+  ],
+  "bubble-shooter": [
+    "bubble-shooter-classic-free-online-puzzle-game",
+    "bubble-quest",
+    "bubble-pop-fairyland"
+  ],
+  "skateboard": [
+    "skater-s-quest",
+    "snowboard-frenzy",
+    "snowboard-dash"
+  ],
+  "tycoon": [
+    "idle-bathroom-empire-tycoon",
+    "pc-building-tycoon",
+    "shipbuilding-tycoon"
+  ],
+  "mermaid": [
+    "from-nerds-to-beauties",
+    "undine-match-the-pic",
+    "coral-adventure"
+  ],
+  "flight": [
+    "space-shooter-alien",
+    "flappy-2048",
+    "sky-fighter"
+  ],
+  "management": [
+    "monkeymarket",
+    "funeral-master",
+    "dinosaur-world"
+  ],
+  "piano": [
+    "magic-piano-music",
+    "piano-kids-music-and-songs",
+    "mobile-piano"
+  ],
+  "bike": [
+    "street-legends",
+    "space-flash",
+    "skibidi-toilet-bike-riding"
+  ],
+  "farming": [
+    "tractor-simulator-farming-game",
+    "sheep-saga",
+    "craftsman-land"
+  ],
+  "archery": [
+    "plinko-ballon-archery-pop",
+    "royal-elite-archer-defense",
+    "huntingmaster"
+  ],
+  "restaurant": [
+    "hungry-noob-cafe-simulator",
+    "idle-restaurant",
+    "pizzaria"
+  ],
+  "parking": [
+    "car-park-simulator",
+    "gas-station-parking-simulator",
+    "park-master-multi-level-challenge"
+  ],
+  "minecraft": [
+    "the-mobs-farm-in-mineblock",
+    "entity-303-vs-herobrine",
+    "sprunki-vs-mccraft"
+  ],
+  "junior": [
+    "dress-up",
+    "piano",
+    "dinos-coloring-book"
+  ],
+  "police": [
+    "police-chase-2",
+    "catch-the-thief-police",
+    "evading-the-police"
+  ],
+  "hair-salon": [
+    "angelcore-princess",
+    "hair-saloon",
+    "barber-shop"
+  ],
+  "pool": [
+    "trz-pool",
+    "shooting-ball",
+    "8-ball-pool-free"
+  ],
+  "princess": [
+    "gemstone-glam",
+    "princess-memory-match",
+    "princess-makeover-salon"
+  ],
+  "boxing": [
+    "mini-boxing",
+    "punch-master",
+    "box-playground-punch-it"
+  ],
+  "makeup": [
+    "makeup-asmr-makeover-stylist",
+    "girls-fun-nail-salon",
+    "eye-art-perfect-makeup-artist"
+  ],
+  "dragons": [
+    "toothless-dragon-flap",
+    "dragon-transform-race-3d",
+    "ancient-dragons-princess"
+  ],
+  "rpg": [
+    "heroes-of-the-seas",
+    "tale-of-the-fiery-dragon",
+    "deathly-dungeons"
+  ],
+  "horse": [
+    "feed-the-deer",
+    "my-horse-is-amazing"
+  ],
+  "ninja-turtle": [
+    "flip-samurai",
+    "shinobi-slash",
+    "turtle-ninja"
+  ],
+  "anime": [
+    "cover-dance-party",
+    "anime-puzzle-quest",
+    "jirai-kei-aesthetics"
+  ],
+  "fire-and-water": [
+    "fire-and-water",
+    "fire-and-water-ball",
+    "huggybros-christmas"
+  ],
+  "bowling": [
+    "classic-bowling",
+    "bowling-stars",
+    "bowling-tilt"
+  ],
+  "naval": [
+    "blue-dive",
+    "naval-conquest",
+    "aqua-pursuit"
+  ],
+  "sharks": [
+    "shark-havoc",
+    "shark-tralalero-tralala",
+    "hungry-ocean-hunt"
+  ],
+  "world-cup": [
+    "find-the-flag-world-cup-2022"
+  ],
+  "money": [
+    "prison-business",
+    "money-run-atm-challenge",
+    "dentist-doctor-teeth-surgery-hospital"
+  ],
+  "flash": [
+    "whack-your-boss",
+    "whack-your-ex"
+  ],
+  "knight": [
+    "armored-knight-saga",
+    "terror-village",
+    "castle-scapes"
+  ],
+  "scrabble": [
+    "guess-word"
+  ],
+  "hunting": [
+    "wild-hunting-clash",
+    "lion-family-sim-online",
+    "bird-hunter-pro"
+  ],
+  "offroad": [
+    "crosscar",
+    "extreme-stunt-car-game",
+    "grand-theft-stunt"
+  ],
+  "baby": [
+    "baby-care-baby-games",
+    "guard-the-baby",
+    "my-baby-unicorn-pony-care"
+  ],
+  "sword": [
+    "king-arthur-magic-sword",
+    "word-league",
+    "axe-of-the-ancients-dwarven-fury"
+  ],
+  "pirates": [
+    "hidden-objects-pirate-treasure",
+    "sailor-chic-vs-pirate-charm",
+    "bunge-jungle"
+  ],
+  "cricket": [
+    "unlimited-cricket-night",
+    "cricket-craze",
+    "cricket-night-2"
+  ],
+  "surgery": [
+    "knee-case-simulator",
+    "little-dentist-for-kids-2",
+    "my-dentist"
+  ],
+  "crazy": [
+    "riding-horses",
+    "felonplay-ragdoll-sandbox",
+    "people-playground-ragdoll-arena"
+  ],
+  "baseball": [
+    "hotfoot-baseball",
+    "baseball-runner",
+    "baseball-master"
+  ],
+  "worm": [
+    "worm-apple-quest",
+    "snake-brawl",
+    "worms-game-online"
+  ],
+  "helicopter": [
+    "fly-your-copter",
+    "animal-helicopter-rescue-game"
+  ],
+  "cool": [
+    "jump-cube",
+    "mr-mood"
+  ],
+  "hockey": [
+    "table-hockey-hero",
+    "idle-hockey-challenge-3d-pro",
+    "sake-hockey"
+  ],
+  "city-building": [
+    "slime-farm",
+    "3d-tile-based-city-builder"
+  ],
+  "family": [
+    "family-tree"
+  ],
+  "coding": [
+    "soviet-codebreaker-v1-0",
+    "scratch-emulator"
+  ],
+  "mario": [
+    "super-pomnii-bros"
+  ],
+  "mmorpg": [
+    "neon-ghost",
+    "world-of-solaria",
+    "pvpz-io"
+  ],
+  "barbie": [
+    "blondie-reload",
+    "barbee-met-gala-transformation",
+    "blondie-in-the-real-world"
+  ],
+  "battle-royale": [
+    "the-quest-arena-multiplayer",
+    "mad-team-battle-royale",
+    "the-patriots-fight-and-freedom"
+  ],
+  "wrestling": [
+    "wrestling-royal-fight"
+  ],
+  "mobile": [
+    "alpha-guns",
+    "counter-stickman",
+    "rescue-hero"
+  ],
+  "open-world": [
+    "everyone-s-sky"
+  ]
+}

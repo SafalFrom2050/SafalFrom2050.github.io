@@ -1,80 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-agp="arcade">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Terms of Service for alt games portal. Review the rules and guidelines for playing and publishing free HTML5 browser games on our platform.">
+    <meta name="description" content="Terms of Service for Alt Games Portal. Review the rules and guidelines for playing and publishing free HTML5 browser games on our platform.">
     <link rel="canonical" href="https://gamesp.xyz/terms">
-    
+
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="alt games portal">
-    <meta property="og:title" content="Terms of Service | alt games portal">
-    <meta property="og:description" content="Terms of Service for alt games portal. Review the rules for playing and publishing games.">
+    <meta property="og:site_name" content="Alt Games Portal">
+    <meta property="og:title" content="Terms of Service | Alt Games Portal">
+    <meta property="og:description" content="Terms of Service for Alt Games Portal. Review the rules for playing and publishing games.">
     <meta property="og:image" content="https://gamesp.xyz/images/social-preview-2026.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1730">
     <meta property="og:image:height" content="909">
-    <meta property="og:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+    <meta property="og:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
     <meta property="og:url" content="https://gamesp.xyz/terms">
-    
+
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Terms of Service | alt games portal">
-    <meta name="twitter:description" content="Terms of Service for alt games portal. Review the rules for playing and publishing games.">
+    <meta name="twitter:title" content="Terms of Service | Alt Games Portal">
+    <meta name="twitter:description" content="Terms of Service for Alt Games Portal. Review the rules for playing and publishing games.">
     <meta name="twitter:image" content="https://gamesp.xyz/images/social-preview-2026.png">
-    <meta name="twitter:image:alt" content="alt games portal — Jump into play. Free browser games. Create with Skyloop on Android.">
-    
+    <meta name="twitter:image:alt" content="Alt Games Portal — Jump into play. Free browser games. Create with Skyloop on Android.">
+
     <link rel="apple-touch-icon" href="/images/favicon-rounded.png">
     <link rel="icon" type="image/png" href="/images/favicon-rounded.png">
     <link rel="manifest" href="/favicons/site.webmanifest">
-    <title>Terms of Service | alt games portal</title>
-    
+    <title>Terms of Service | Alt Games Portal</title>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    
+
     <!-- Bootstrap -->
     <link href="../css/bootstrap-4.0.0.css" rel="stylesheet">
-    <link href="../style.css?v=3.4" rel="stylesheet">
-    <link id="expressive-footer-styles" href="/css/expressive-footer.css?v=2" rel="stylesheet">
+    <link href="/style.css?v=4" rel="stylesheet">
+
+    <script defer src="/js/logo.js"></script>
 </head>
-<body style="padding-top: 80px;">
+<body data-page="info">
 
-
-
-    
     <!-- Navbar -->
-    <nav class="navbar fixed-top navbar-expand-lg navbar-dark card-glass">
-        <div class="container">
-            <a class="navbar-brand" href="/"><div class="sprite-logo"></div> <span class="brand-alt">alt</span> <span class="brand-games">games portal</span></a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMain" aria-label="Toggle navigation">
-                <i class="material-icons text-white" style="font-size: 30px;">menu</i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarMain">
-                <div class="navbar-nav ml-auto align-items-lg-center">
-                    <form class="form-inline my-2 my-lg-0 mr-lg-3" onsubmit="event.preventDefault(); window.location.href='/library/?q='+document.getElementById('gameSearch').value;">
-                        <input id="gameSearch" class="form-control" type="search" placeholder="Search games..." aria-label="Search">
-                    </form>
-                    <a href="/library/" class="nav-link">Library</a>
-                    <a href="/about" class="nav-link">About</a>
-                    <a href="/contact" class="nav-link">Contact</a>
-                    <a href="/privacy" class="nav-link">Privacy</a>
-                    <a href="/terms" class="nav-link">Terms</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <a class="skip" href="#content">Skip to content</a>
+<header class="portal-header wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Primary">
+    <div class="destinations">
+      <a href="/" class="nav-classic"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#classic"/></svg><span>Classics</span></a>
+      <a href="/library/" class="nav-explore"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#explore"/></svg><span>Explore</span></a>
+      <a href="/ai-games/library/" class="nav-ai"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#ai"/></svg><span>AI Games</span></a>
+      <a href="/bio/" class="nav-lab"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#lab"/></svg><span><span class="wide-only">Game </span>Lab</span></a>
+    </div>
+    <a class="find" href="/library/" aria-label="Search games"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg></a>
+  </nav>
+  <search class="nav-search">
+      <form action="/library/">
+        <label for="gameSearch"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#search"/></svg><span class="sr">Search games</span></label>
+        <input type="search" id="gameSearch" name="q" placeholder="Search games" enterkeyhint="search">
+      </form>
+    </search>
+  <a class="install pill" href="https://play.google.com/store/apps/details?id=dif.instantgames" aria-label="Get app on Google Play"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>Get app</a>
+</header>
+    <main id="content">
 
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-lg-10">
                 <div class="glass-container animate-in mb-5">
                     <h1 class="page-title">Terms of Service</h1>
-                    
+
                     <div style="font-weight: 500; line-height: 1.8; color: rgba(255,255,255,0.9);">
-                        <p>Welcome to <strong>alt games portal</strong>. By accessing or using our Service, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Service.</p>
+                        <p>Welcome to <strong>Alt Games Portal</strong>. By accessing or using our Service, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Service.</p>
 
                         <h4 class="mt-5 text-white">1. Generative AI Features</h4>
                         <p>The Service utilizes Generative AI (including Google's Gemini API) to assist in game creation and other features. By using these features, you acknowledge and agree that:</p>
@@ -86,10 +88,10 @@
 
                         <h4 class="mt-5 text-white">2. User-Generated Games & Content</h4>
                         <p>If you publish or share a game on our platform, the following rules apply:</p>
-                        
+
                         <div class="p-4 my-4" style="background: rgba(255,255,255,0.03); border-radius: 16px; border: 1px solid var(--border-glass);">
                             <p class="font-weight-bold mb-3 text-white">Platform Rights:</p>
-                            <p>By publishing content on <strong>alt games portal</strong>, you grant us a worldwide, non-exclusive, royalty-free license to host, store, use, display, reproduce, modify, adapt, publish, and distribute such content. We reserve the right to:</p>
+                            <p>By publishing content on <strong>Alt Games Portal</strong>, you grant us a worldwide, non-exclusive, royalty-free license to host, store, use, display, reproduce, modify, adapt, publish, and distribute such content. We reserve the right to:</p>
                             <ul class="mb-0">
                                 <li>Share your generated games with other users and on social media.</li>
                                 <li>Modify or remove any content at our sole discretion, without notice.</li>
@@ -119,7 +121,7 @@
                         <p>The Service is provided "as is" and "as available". We make no warranties, expressed or implied, regarding the accuracy, reliability, or availability of the Service or its AI-generated components.</p>
 
                         <h4 class="mt-5 text-white">6. Limitation of Liability</h4>
-                        <p>To the maximum extent permitted by law, Safal and <strong>alt games portal</strong> shall not be liable for any direct, indirect, incidental, or consequential damages resulting from your use of the Service.</p>
+                        <p>To the maximum extent permitted by law, Safal and <strong>Alt Games Portal</strong> shall not be liable for any direct, indirect, incidental, or consequential damages resulting from your use of the Service.</p>
 
                         <h4 class="mt-5 text-white">7. Changes to Terms</h4>
                         <p>We may update these Terms from time to time. Your continued use of the Service after changes are posted constitutes your acceptance of the new Terms.</p>
@@ -132,39 +134,24 @@
         </div>
     </div>
 
-    <footer class="mt-5 py-5 text-center">
-        <div class="container">
-            <a class="footer-brand" href="/">
-                <span class="brand-alt">alt</span> <span class="brand-games">games portal</span>
-            </a>
-            
-            <div class="d-block mb-4">
-                <a href="https://play.google.com/store/apps/details?id=dif.instantgames" class="playstore-btn">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" style="height: 48px;">
-                </a>
-            </div>
-
-            <p class="mb-4 opacity-7">Play instantly on the web. Create with Skyloop on Android.</p>
-            
-            <div class="d-flex justify-content-center flex-wrap footer-links">
-                <a href="/about" class="mx-3">About</a>
-                <a href="/contact" class="mx-3">Contact</a>
-                <a href="/privacy" class="mx-3">Privacy</a>
-                <a href="/terms" class="mx-3">Terms</a>
-            </div>
-            
-            <p class="mt-5 mb-0 small opacity-5">© 2026 alt games portal. All rights reserved.</p>
-        </div>
-    </footer>
+    </main>
+    <footer class="agp-footer wrap">
+  <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
+      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
+      <span>Alt <b>Games</b></span>
+    </a>
+  <nav aria-label="Explore more">
+    <a href="/library/">Library</a><a href="/ai-games/library/">AI Games</a><a href="/bio/">Game Lab</a>
+    <a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a>
+    <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
+  </nav>
+  <small>© 2026 Alt Games Portal</small>
+</footer>
 
     <!-- Scripts -->
     <script src="../js/jquery-3.2.1.min.js"></script>
-    <script src="../js/popper.min.js"></script> 
+    <script src="../js/popper.min.js"></script>
     <script src="../js/bootstrap-4.0.0.js"></script>
-    <script src="../js/logo.js"></script>
-    <script src="/js/footer.js?v=2"></script>
-
 
 </body>
 </html>
-

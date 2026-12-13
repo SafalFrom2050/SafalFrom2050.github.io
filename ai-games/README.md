@@ -33,8 +33,7 @@ Games that require camera access can use their reviewed Cloudflare release or
 the Android app.
 This browser player does not emulate Android bridge APIs.
 
-The share page reuses the site's sprite logo, fonts, Skyloop blue accent, and
-warm brand details. The Play Store download action appears only when the browser
+The share page reuses the static controller and Skyloop Studio palette. The Play Store download action appears only when the browser
 reports Android through User-Agent Client Hints or its user-agent string.
 
 `player-display.mjs` uses native fullscreen when available. Otherwise, or when

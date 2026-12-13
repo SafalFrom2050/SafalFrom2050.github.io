@@ -41,10 +41,9 @@ a:focus-visible { outline: 3px solid #82c7ff; outline-offset: 4px; }
     display: block;
     width: 96px;
     height: 96px;
-    background: url('/images/frames.png') 0 0 / 2600% 100% no-repeat;
-    animation: sprite-play 2.8s steps(25) 1 forwards;
+    background: black url('/assets/brand/full-mark.webp') center / contain no-repeat;
+    border-radius: 26%;
 }
-@keyframes sprite-play { to { background-position: 100% 0; } }
 h1 { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 0; line-height: 1.35; }
 .brand-alt { color: #80c7ff; font: 700 15px/1.4 'Press Start 2P', system-ui; letter-spacing: -.1em; }
 .brand-games { color: #fff; font-size: 25px; font-weight: 800; letter-spacing: -.065em; }
@@ -181,6 +180,5 @@ body #cookiePreferences { left: 18px; right: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    .sprite-icon { background-position: 100% 0; }
     .skyloop-fab img, .skyloop-fab:hover img, .skyloop-fab:focus-visible img, .skyloop-sheet[open] .sheet-mascot { animation: none; transform: none; }
 }

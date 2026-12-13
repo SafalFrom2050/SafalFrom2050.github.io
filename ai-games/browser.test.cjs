@@ -114,14 +114,28 @@ const server = createServer((req, res) => {
     assert.equal(edgeOpens, 2);
     assert.equal(storageRequests, beforeEdge);
     const library = await context.newPage();
+    library.on('pageerror', error => errors.push(error.message));
+    await library.emulateMedia({reducedMotion:'reduce'});
     await library.addInitScript(game => {
       // The library may have cached cards from before the migration.
       if (location.pathname !== '/ai-games/library/') return;
+      localStorage.setItem('cookieConsent','essential');
       localStorage.setItem('bio_games_cache', JSON.stringify({games:[game]}));
     }, { id:'edge', title:'Shared test game', storageBasePath:'ai_games_files/edge', fileManifest:[{name:'index.html'}] });
     await library.route('https://www.gstatic.com/firebasejs/**', route => route.fulfill({contentType:'text/javascript', body:
-      `window.firebase={initializeApp(){},database:()=>({ref:()=>({once:async()=>{throw Error('offline catalog')}})}),
-        firestore:()=>({collection:()=>({doc:()=>({get:async()=>({exists:true,data:()=>({title:'Shared test game',isPublished:true,publishStatus:'complete',releaseId:'current',playUrl:${JSON.stringify(deliveryUrl)}})})})})})};` }));
+      `(() => {
+        const data = () => ({title:'Shared test game',category:'Puzzle',isPublished:true,
+          publishStatus:'complete',releaseId:'current',playUrl:${JSON.stringify(deliveryUrl)}});
+        const query = {
+          where(){return this}, orderBy(){return this}, limit(){return this},
+          get:async () => [
+            {id:'edge',data},
+            {id:'draft',data:()=>({...data(),isPublished:false})}
+          ],
+          doc:()=>({get:async()=>({exists:true,data})})
+        };
+        window.firebase={initializeApp(){},firestore:()=>({collection:()=>query})};
+      })();` }));
     published = true;
     await library.goto(`${base}/ai-games/library/?game=edge`, {waitUntil:'domcontentloaded'});
     await library.locator('#modalPlayBtn').click();
@@ -130,6 +144,26 @@ const server = createServer((req, res) => {
     assert.equal(await library.locator('#modalPlayer iframe').count(), 0);
     assert.equal(edgeOpens, 3);
     assert.equal(storageRequests, beforeEdge);
+    await library.waitForURL('**/ai-games/library/');
+    await library.locator('#grid .tile').first().waitFor();
+    assert.equal(await library.locator('#grid .tile').count(), 1);
+    // Rendering a short page must not consume the pool of playable games.
+    await library.locator('[data-cat="puzzle"]').click();
+    await library.locator('#surprise').click();
+    await library.locator('#modalPlayBtn:enabled').waitFor();
+    assert.equal(new URL(library.url()).searchParams.get('game'), 'edge');
+    await library.goBack();
+    await library.locator('#appModal').waitFor({state:'hidden'});
+    assert.equal(new URL(library.url()).searchParams.get('cat'), 'puzzle');
+    await library.goForward();
+    await library.locator('#modalPlayBtn:enabled').waitFor();
+    await library.keyboard.press('Escape');
+    await library.waitForURL('**/library/?cat=puzzle');
+    await library.locator('#grid .tile').focus();
+    await library.keyboard.press('Enter');
+    await library.locator('#modalPlayBtn:enabled').waitFor();
+    await library.keyboard.press('Escape');
+    await library.waitForFunction(() => document.activeElement.matches('#grid .tile'));
     await library.close();
     // Model browsers without element fullscreen (including iPhone Safari).
     await page.addInitScript(() => {
@@ -177,6 +211,6 @@ const server = createServer((req, res) => {
     assert.equal(await androidPage.locator('#android-download').getAttribute('href'),'https://play.google.com/store/apps/details?id=dif.instantgames');
     await androidPage.close();
     assert.deepEqual(errors,[]);
-    console.log('PASS: share routes, player isolation, game resources, native fullscreen, fallback expansion, rotation, scroll restoration, Android CTA, errors, legacy HTML');
+    console.log('PASS: share routes, library filters and history, player isolation, game resources, native fullscreen, fallback expansion, rotation, scroll restoration, Android CTA, errors, legacy HTML');
   } finally { await browser?.close(); server.close(); }
 })().catch(error=>{console.error(error);server.close();process.exitCode=1;});
