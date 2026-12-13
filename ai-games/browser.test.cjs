@@ -141,10 +141,11 @@ const server = createServer((req, res) => {
     await library.locator('#modalPlayBtn').click();
     await library.frameLocator('#modalPlayer iframe').getByRole('heading', {name:'Edge game'}).waitFor();
     await library.getByRole('button', {name:'Close preview'}).click();
+    // The native dialog close event tears down the frame and clears the preview URL.
+    await library.waitForURL('**/ai-games/library/');
     assert.equal(await library.locator('#modalPlayer iframe').count(), 0);
     assert.equal(edgeOpens, 3);
     assert.equal(storageRequests, beforeEdge);
-    await library.waitForURL('**/ai-games/library/');
     await library.locator('#grid .tile').first().waitFor();
     assert.equal(await library.locator('#grid .tile').count(), 1);
     // Rendering a short page must not consume the pool of playable games.
