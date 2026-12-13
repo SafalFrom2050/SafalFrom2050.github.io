@@ -1,1 +1,14 @@
 include: [".well-known"]
+exclude:
+  - scripts
+  - tests
+  - scratch
+  - node_modules
+  - blog/posts
+  - blog/template.html
+  - ai-games/artifact.test.mjs
+  - ai-games/browser.test.cjs
+  - package.json
+  - package-lock.json
+  - README.md
+  - OPENSOURCE_GAMES.md

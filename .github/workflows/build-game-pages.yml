@@ -2,47 +2,49 @@ name: Build Game Pages
 
 on:
   schedule:
-    - cron: '0 3 * * 1'   # Weekly on Monday at 3 AM UTC (full fetch)
+    - cron: '0 3 * * 1'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Build mode'
-        required: false
-        default: 'auto'
+        description: 'Refresh from Firestore or rebuild from the checked-in snapshot'
+        required: true
+        default: 'full'
         type: choice
-        options:
-          - auto
-          - full
+        options: [full, cached]
+
+concurrency: build-game-pages
+permissions:
+  contents: write
+  pages: write
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run build script
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - name: Refresh complete public snapshot
+        if: github.event_name == 'schedule' || inputs.mode == 'full'
+        run: node scripts/sync-games.js
+      - run: npm run build
+      - name: Check links, metadata, sitemaps and players
+        run: npm test
+      - name: Publish only the verified output
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.mode }}" = "full" ]; then
-            echo "Running full build..."
-            npm run build:full
-          else
-            echo "Running incremental build..."
-            npm run build
-          fi
-
-      - name: Commit generated pages
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: 'chore: regenerate game pages and sitemaps'
-          file_pattern: |
-            game/*/index.html
-            sitemap*.xml
-            scripts/games-cache.json
-            scripts/build-meta.json
+          git add -A -- 'game/*/index.html' library/genres/ library/index.html index.html \
+            ai-games/library/index.html 'blog/*.html' blog/list.json js/genre-paths.json \
+            'sitemap*.xml' scripts/games-cache.json scripts/build-meta.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh playable games, genre listings and sitemaps'
+          git push origin HEAD:master
+          # A push made with GITHUB_TOKEN does not itself trigger a branch-based Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

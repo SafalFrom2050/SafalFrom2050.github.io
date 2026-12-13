@@ -3,6 +3,7 @@ title: "Alarm Smash: Final Hour - Digital Revenge on Your Alarm Clock"
 date: "2026-04-28"
 category: "Action"
 imageUrl: "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775581821865_preview.jpg?alt=media&token=3c44c7f1-c511-42f3-b6b2-ac899be1b02e"
+featuredGameId: "wbyDmRwVCvwcchwrYgCF"
 review: "The perfect stress reliever. It takes a universal frustration and turns it into a tightly designed, highly cathartic arcade shooter."
 ---
 

@@ -122,6 +122,7 @@ input::-webkit-search-cancel-button { cursor: pointer; }
 .card-text small { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: .875rem; color: var(--agp-secondary); }
 .filter-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.25rem; margin-block-start: .75rem; }
 .chips { position: relative; flex: 1; display: flex; gap: .625rem; overflow-x: auto; scrollbar-width: none; padding: .45rem; margin-inline: -.45rem; }
+.chips:empty { min-block-size: calc(var(--agp-touch-min) + .9rem); }
 .chips::-webkit-scrollbar { display:none; }
 .chip-row { flex: 1; display: flex; align-items: center; gap: .875rem; }
 .chip-row .circle { background: var(--agp-surface); }
@@ -156,6 +157,10 @@ input::-webkit-search-cancel-button { cursor: pointer; }
 
 /* Library shelves and fan-shaped category art */
 .shelf, .studio { margin-block-start: clamp(2rem,3.25vw,3.25rem); }
+.genre-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-block-start: 1.75rem; }
+.genre-links a { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-weight: 650; color: var(--agp-secondary); }
+.genre-links a:last-child { color: var(--agp-accent); }
+.genre-links a:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .25em; }
 .games, .tiles, .lab-links { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1.75rem 1.25rem; }
 .games > li { position: relative; }
 .tile { display: grid; inline-size: 100%; gap: .85rem; border-radius: 1.5rem; }

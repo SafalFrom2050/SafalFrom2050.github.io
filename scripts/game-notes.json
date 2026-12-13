@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "4rv2FFbjXLVk24D6bpvF": "Difficulty levels",
+    "4xA349PCSH45vmfh9WkU": "Matching exits",
+    "5x9Mm5sfyY2ahzQT4w69": "Sliding pictures",
+    "SCm9eetrqxMAGoBVNJxB": "Timed pairs",
+    "9wSlW7kqBwbC3R38q74K": "Traffic and power-ups",
+    "GR8BM7VaU19c8t6LUSLX": "Fruit stacking",
+    "JouOVm1RVKY86THOMrva": "Tap to dodge",
+    "y3Tpf1lYUXqVXvTBbq9e": "Drag and launch",
+    "xTIKEmDWA2kRtcriVh65": "Vegetable farm",
+    "oVML3CiZe3fI7M7jLBVm": "ASMR puzzles",
+    "W2hIP1dkDlvEL3Tjukyf": "Alien waves and power-ups",
+    "w4TPghQNZz9MZaWDNe2m": "Number grid",
+    "Z6rCWJcLxyBPylKZtgqG": "Matching cubes",
+    "cWyh0P1gbUKy2LJORARa": "Clear the rows"
+  },
+  "tips": {
+    "v4vLDSNJJDb9hFyviPV0": "Watch the next falling block while you finish a match. Once the pace picks up, keeping one clear lane gives you room to recover from a late swipe.",
+    "tzGxQVouEHS380kK5PxZ": "Start with pairs near the edges. Before you draw a line through the middle, check whether another pair needs to cross that same space.",
+    "00CbzUqexQXxzXwteJeO": "Use the boathouse as a landmark. If a puzzle stops you, retrace the route from your shelter and look for objects you passed on the first trip.",
+    "OgDy0wAsCHtFYvhLf6QW": "Look two cars ahead. A clear lane beside you is worth keeping open when traffic starts to bunch up.",
+    "K3QM7z0cxWuvizmqw9IP": "Line up with the next ice cube before you swing past a trap. A shorter route is only useful if you stay cool enough to finish it.",
+    "ckp0ivpcT2q8d2j83R2I": "When a crowd gathers around food, circle the edge and leave yourself a way out. As your worm grows, allow more room for each turn.",
+    "pqLAxBwTxveEIYXJODbl": "Trace a route through the level before making your first jump. A few seconds spent planning can save a long detour as the flame fades.",
+    "Ij6AUdo0NNbRMLRt99kt": "Rotate the cube before committing to a match. If two choices look equally good, take the one that uncovers more pieces.",
+    "qlJkdmbPvaPsLOJWvcxP": "Keep matching values within reach of each other. Reserve a spare column for a card that would otherwise cover your next merge.",
+    "cRhiA4ek1N6JKPTUMQdx": "Follow just the cup hiding the object. Say its position to yourself after each swap and ignore moves involving only the other two cups.",
+    "JOyuk5PMpHyWaGZhvmR8": "Follow the candy’s swing for a full arc before cutting. To send it sideways, release it as it moves toward the target.",
+    "HDIkxG8tW8Ep1yBhjjR4": "Check where the largest piece will fit before placing any of the smaller ones. Clearing a single line can open up space for the next set.",
+    "9PLtRv54T9AMQ2irbIYY": "Look for a number with exactly that many unrevealed neighbors. Mark those cells, then check adjacent numbers again for newly safe squares.",
+    "SCm9eetrqxMAGoBVNJxB": "Reveal cards in a fixed order and give each ghost a short nickname. When its twin appears, you only have to recall one position."
+  }
+}

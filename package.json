@@ -2,8 +2,9 @@
   "name": "gamesp-build",
   "private": true,
   "scripts": {
-    "build": "node scripts/generate-game-pages.js",
-    "build:full": "node scripts/generate-game-pages.js --full"
+    "build": "node scripts/build-blog.js && node scripts/generate-game-pages.js",
+    "test": "node --test tests/*.test.cjs ai-games/artifact.test.mjs",
+    "build:full": "node scripts/sync-games.js && npm run build"
   },
   "dependencies": {
     "firebase": "^10.8.1"

@@ -22,6 +22,7 @@ const preview = studio ? game => {
 const options = () => new URLSearchParams(location.search);
 const random = games => games[Math.floor(Math.random() * games.length)];
 let categoryMap = {};
+let genrePaths = {};
 let aiGames = [];
 let version = 0;
 let ready;
@@ -160,7 +161,7 @@ function categories() {
     .filter(cat => !term || cat.includes(term));
   const count = home ? 4 : term || $('allCategoriesBtn').getAttribute('aria-expanded') === 'true' ? list.length : 12;
   const children = list.slice(0, count).map(cat =>
-    stack(label(cat), categoryMap[cat], (studio ? '/ai-games' : '') + '/library/?cat=' + encodeURIComponent(cat)));
+    stack(label(cat), categoryMap[cat], (!studio && genrePaths[cat]) || (studio ? '/ai-games' : '') + '/library/?cat=' + encodeURIComponent(cat)));
   if (!home) {
     if (!term && !studio) children.unshift(stack('Top Classics', [picks[6],picks[9],picks[0],picks[1],picks[11]], '/library/?sort=top', true));
     $('allCategoriesBtn').hidden = Boolean(term) || list.length <= 12;
@@ -170,9 +171,12 @@ function categories() {
 }
 
 async function getCategories() {
-  const rows = await fetch('/js/categories.json').then(r => r.json()).catch(() => ({}));
+  const [rows, paths] = await Promise.all(['/js/categories.json', '/js/genre-paths.json'].map(path =>
+    fetch(path).then(r => r.json()).catch(() => ({}))));
+  genrePaths = paths;
   for (const [key, slugs] of Object.entries(rows)) categoryMap[key] = slugs.map(slug => ({slug}));
   categories();
+  if (home) $('browse').querySelector('a.text-link').href = genrePaths[options().get('cat')] || '/library/';
   if (!home) {
     try {
       const db = await database();
@@ -221,7 +225,7 @@ function wireSurprise(games) {
   $('surprise').onclick = () => {
     const choice = random(games);
     if (studio) preview(choice);
-    else location.assign(choice.generated === false ? '/game/?id=' + encodeURIComponent(choice.id) : classicUrl(choice.id));
+    else location.assign(classicUrl(choice.id));
   };
 }
 
@@ -236,7 +240,7 @@ async function classics(cat, q, top, revision) {
   async function fetchBatch(cursor) {
     const snapshot = await timed((cursor ? query.startAfter(cursor) : query).limit(limit).get());
     if (revision !== version) return;
-    const items = snapshot.docs.map(doc => ({...doc.data(), id:doc.id, generated:false}));
+    const items = snapshot.docs.map(doc => ({...doc.data(), id:doc.id}));
     queue = items;
     if (!cursor && q) {
       // Search keys are tokenized. Also recognize exact multi-word featured titles.
@@ -270,7 +274,7 @@ async function render() {
     $('resultsInfo').textContent = '';
     more.hidden = true;
   } else {
-    $('browse').querySelector('a.text-link').href = '/library/?cat=' + encodeURIComponent(cat);
+    $('browse').querySelector('a.text-link').href = genrePaths[cat] || '/library/';
   }
   nextPage = null;
   status.replaceChildren();
@@ -284,8 +288,9 @@ async function render() {
     showBatch();
     return;
   }
+  const keepInitial = !studio && !home && !q && cat === 'all' && !sort && grid.querySelector('.tile') && revision === 1;
   grid.setAttribute('aria-busy', 'true');
-  grid.replaceChildren(...Array.from({length:6}, () => node('li','skeleton')));
+  if (!keepInitial) grid.replaceChildren(...Array.from({length:6}, () => node('li','skeleton')));
   $('surprise').disabled = true;
   try {
     if (studio) {
@@ -323,7 +328,7 @@ async function render() {
   } catch {
     if (revision !== version) return;
     grid.removeAttribute('aria-busy');
-    grid.replaceChildren();
+    if (!keepInitial) grid.replaceChildren();
     failure(status, render);
   }
 }

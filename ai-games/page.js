@@ -9,6 +9,13 @@ let game;
 let visit = 0;
 const status = message => { $('status').textContent = message; };
 
+function excludeMissingGame() {
+  const meta = document.createElement('meta');
+  meta.name = 'robots';
+  meta.content = 'noindex';
+  document.head.append(meta);
+}
+
 const display = setupPlayerDisplay({
   player: $('player'), toggle: $('fullscreen'), close: $('stop'),
   background: [...document.querySelectorAll('.site-header, .game-heading, #status, #retry, #details')]
@@ -46,6 +53,7 @@ async function play() {
 async function load() {
   $('retry').hidden = true;
   if (!validId(id)) {
+    excludeMissingGame();
     $('title').textContent = 'Choose an AI game';
     status('This link is missing a valid game ID. Explore AI games to find something to play.');
     return;
@@ -60,6 +68,7 @@ async function load() {
     });
     game = await readPublishedGame(firebase.firestore(), id);
     if (!game) {
+      excludeMissingGame();
       $('title').textContent = 'Game unavailable';
       status('This game does not exist or is no longer published.');
       return;
@@ -68,6 +77,12 @@ async function load() {
     $('title').textContent = title;
     document.title = `${title} | Alt Games Portal`;
     $('description').textContent = typeof game.description === 'string' ? game.description : '';
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = 'https://gamesp.xyz/ai-games/?gameId=' + encodeURIComponent(id);
+    document.head.append(canonical);
+    document.querySelector('meta[name="description"]').content = $('description').textContent.trim()
+      || 'Play ' + title + ', a game made with Skyloop, in your browser.';
     $('category').textContent = typeof game.category === 'string' ? game.category : 'AI game';
     const preview = Array.isArray(game.screenshotUrls) && game.screenshotUrls.find(value => {
       try { return typeof value === 'string' && new URL(value).protocol === 'https:'; } catch { return false; }
@@ -77,7 +92,7 @@ async function load() {
       $('preview').src = preview;
     }
     harmonize($('details'), preview);
-    share($('share'), title, 'https://gamesp.xyz/ai-games/?gameId=' + encodeURIComponent(id));
+    share($('share'), title, canonical.href);
     const rating = score(game);
     if (rating) $('facts').append(rating);
     if (game.stats?.playCount != null) $('facts').append(node('span','',game.stats.playCount.toLocaleString() + ' plays'));
@@ -86,6 +101,7 @@ async function load() {
     status('');
   } catch (error) {
     const unavailable = error.code === 'permission-denied';
+    if (unavailable) excludeMissingGame();
     $('title').textContent = unavailable ? 'Game unavailable' : 'Could not open game';
     status(unavailable ? 'This game does not exist or is no longer published.' : 'Check your connection and try again.');
     $('retry').hidden = unavailable;

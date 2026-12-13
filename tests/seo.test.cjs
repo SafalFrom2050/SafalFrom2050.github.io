@@ -1,0 +1,111 @@
+const assert = require('node:assert/strict');
+const test = require('node:test');
+const { ORIGIN, read, clean, json, fill, escape } = require('../scripts/site');
+const {prepare} = require('../scripts/generate-game-pages');
+const {games} = prepare(JSON.parse(read('scripts/games-cache.json')));
+const {tips} = require('../scripts/game-notes.json');
+
+function locations(file) {
+    const xml = read(file);
+    assert.match(xml, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<(?:urlset|sitemapindex) xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
+    assert.doesNotMatch(xml, /<lastmod>|<priority>|<changefreq>/);
+    const paths = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), ([,loc]) => {
+        const url = new URL(loc);
+        assert.equal(url.origin + url.pathname, loc);
+        assert.equal(url.origin, ORIGIN);
+        return url.pathname;
+    });
+    assert.ok(paths.length > 0 && paths.length <= 50000);
+    assert.ok(Buffer.byteLength(xml) < 50 * 1024 * 1024);
+    assert.equal(new Set(paths).size, paths.length);
+    return paths;
+}
+
+function page(route) {
+    return read(route.slice(1) + (route.endsWith('/') ? 'index.html' : ''));
+}
+
+test('static links reach every game and every sitemap URL with consistent metadata', t => {
+    const children = locations('sitemap.xml');
+    const submitted = children.flatMap(child => locations(child.slice(1)));
+    const sitemap = new Set(submitted);
+    assert.equal(sitemap.size, submitted.length);
+    assert.match(read('robots.txt'), /Sitemap: https:\/\/gamesp\.xyz\/sitemap\.xml/);
+    assert.ok(sitemap.has('/blog/') && sitemap.has('/library/genres/'));
+    const publicPages = new Set(sitemap);
+    for (const game of games.values()) {
+        const route = '/game/' + game.id + '/';
+        assert.equal(sitemap.has(route), !!(clean(game.description) || Object.hasOwn(tips,game.id)), route);
+        publicPages.add(route);
+    }
+    const queue = new Map([['/',0]]);
+    const titles = new Map();
+    const played = new Set();
+    for (const [route, depth] of queue) {
+        const html = page(route);
+        const canonical = ORIGIN + route;
+        const tags = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
+        assert.deepEqual(tags.map(tag => tag[1]), [canonical], route);
+        const og = html.match(/property="og:url" content="([^"]+)"/);
+        if (og) assert.equal(og[1], canonical, route);
+        assert.doesNotMatch(html, /noindex|%%[A-Z_]+%%|{{(?:#if )?\w+}}|\/game\/?\?id=|\/gameView\?id=/i, route);
+        const title = html.match(/<title[^>]*>([^<]+)<\/title>/)?.[1].trim().toLowerCase();
+        assert.ok(title && !titles.has(title), `Duplicate/missing title at ${route} and ${titles.get(title)}`);
+        titles.set(title,route);
+        assert.ok(/<meta name="description"\s+content="[^"]+">/.test(html), 'Missing description ' + route);
+        const content = html.replace(/<(dialog|noscript|script|template)\b[^]*?<\/\1>/gi,'');
+        assert.equal((content.match(/<h1\b/g) || []).length, 1, route);
+        for (const block of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([^]*?)<\/script>/g)) {
+            const graph = JSON.parse(block[1]);
+            for (const item of graph['@graph'] || [graph]) {
+                if (item['@type'] === 'BreadcrumbList') {
+                    assert.equal(item.itemListElement.at(-1).item, canonical, route);
+                }
+                if (item['@type'] === 'VideoGame') {
+                    assert.equal(item.url, canonical, route);
+                    assert.ok(!item.author && !item.aggregateRating && !item.playMode);
+                }
+            }
+        }
+        if (route.startsWith('/game/')) {
+            const game = games.get(route.split('/')[2]);
+            assert.ok(game, route);
+            assert.ok(content.includes('id="gameFrame" src="' + escape(game.url) + '"'), route);
+            assert.ok(content.includes('id="description">' + escape(game.description)), route);
+            assert.doesNotMatch(content, /No description available|Game unavailable/);
+            played.add(game.id);
+        }
+        for (const [,href] of content.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+            const url = new URL(href, canonical);
+            if (url.origin !== ORIGIN || url.pathname === '/ai-games/' && url.searchParams.has('gameId')) continue;
+            assert.ok(publicPages.has(url.pathname), `Broken or noncanonical link ${route} -> ${href}`);
+            if (!queue.has(url.pathname)) queue.set(url.pathname, depth + 1);
+        }
+    }
+    assert.equal(played.size, games.size);
+    for (const route of publicPages) assert.ok(queue.has(route), 'Unlinked ' + route);
+    t.diagnostic(`${submitted.length} submitted, ${played.size} playable, ${queue.size} reachable in at most ${Math.max(...queue.values())} links`);
+});
+
+test('legacy links use a single destination and player-only shells stay out of search', () => {
+    assert.match(page('/game/'), /location\.replace\(path\)/);
+    for (const route of ['/gameView/', '/gameFullScreen/']) assert.match(page(route), /name="robots" content="noindex"/);
+    assert.doesNotMatch(read('js/discover.js') + read('js/catalog.js') + read('game/script.js'), /\/game\/?\?id=|\/gameView\?id=|document\.title\s*=/);
+    assert.match(read('game/script.js'), /share\(.+canonical\)/);
+    for (const post of JSON.parse(read('blog/list.json'))) {
+        if (post.featuredGameId) assert.ok(page(post.url).includes('/ai-games/?gameId=' + post.featuredGameId));
+    }
+});
+
+test('catalog rendering treats metadata as text and rejects malformed snapshots', () => {
+    const special = 'A & B </script> "$&" %%NAME%%';
+    assert.equal(JSON.parse(json(special)), special);
+    assert.ok(!json(special).includes('<'));
+    assert.equal(fill('%%TITLE%%', {TITLE:escape(special)}), 'A &amp; B &lt;/script&gt; &quot;$&amp;&quot; %%NAME%%');
+    const game = games.values().next().value;
+    const input = record => ({games:{[record.id]:record}, count:1});
+    assert.throws(() => prepare(input({...game, id:'../bad'})));
+    assert.throws(() => prepare(input({...game, url:'javascript:void(0)'})));
+    assert.throws(() => prepare({games:{},count:0}));
+    assert.throws(() => prepare({...input(game),count:2}));
+});

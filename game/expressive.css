@@ -1,5 +1,5 @@
 /* Classic detail and immediate player, including pre-rendered game URLs. */
-.classic .game-header, .classic .controls,.game-identity { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.game-header, .classic .controls,.game-identity { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
 .game-header { min-block-size: 5.75rem; }
 .game-header .nav-search { max-inline-size: 22rem; margin-inline-end: .5rem; }
 .play-layout { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(21rem,1fr); gap: 1.5rem; align-items: start; }
@@ -24,7 +24,7 @@
 #playbox:is(:fullscreen,.expanded) #host { flex: 1; min-block-size: 0; }
 body.player-expanded { position: fixed; top: var(--page-scroll-top); left: 0; right: 0; }
 @media(max-width: 56rem) {
-  .play-layout { grid-template-columns: 1fr; }
+  .play-layout { grid-template-columns: minmax(0,1fr); }
   .game-header { min-block-size: 4.5rem; }
   .game-header .nav-search { display: none; }
   .game-header .text-link { font-size: .85rem; }
@@ -35,3 +35,19 @@ body.player-expanded { position: fixed; top: var(--page-scroll-top); left: 0; ri
   .game-header .agp-brand { font-size: 1rem; }
   .game-identity img { inline-size: 3rem; }
 }
+.crumbs ol, .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; }
+.crumbs { margin-block: .25rem 1.25rem; color: var(--agp-secondary); font-size: .925rem; }
+.crumbs li + li::before { content: "›" / ""; margin-inline-end: .65rem; }
+.crumbs a { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; padding-block: .35rem; }
+.crumbs [aria-current], .pagination [aria-current] { color: var(--agp-ink); font-weight: 800; text-decoration: underline; }
+.crumbs a:is(:hover,:focus-visible), .game-identity small a, .genre-list a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.crumbs a:focus-visible { position: relative; z-index: 1; }
+.game-tip { font-size: 1.1rem; }
+#gameInfo .game-tip + p { margin-block-start: .5rem; }
+.catalog-list .range { margin-block: .75rem 1.5rem; color: var(--agp-secondary); }
+.genre-intro { max-inline-size: 65ch; line-height: 1.6; margin-block-start: 1rem; }
+.genre-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .65rem; margin-block-start: 1.5rem; }
+.genre-list a { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .85rem 1rem; border-radius: 1rem; background: var(--agp-low); font-weight: 700; overflow-wrap: anywhere; }
+.genre-list span { color: var(--agp-secondary); font-weight: 500; }
+.pagination { margin-block: 2.5rem; justify-content: center; }
+.pagination [aria-current] { background: var(--agp-high); }

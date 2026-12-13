@@ -186,7 +186,7 @@ function newCategory(c){
 
 function gameCardClicked(e){
 	var id=e.id;
-	window.open('/game/?id='+id, '_blank');
+	window.open('/game/'+encodeURIComponent(id)+'/', '_blank');
 }
 
 function categoryClicked(e){

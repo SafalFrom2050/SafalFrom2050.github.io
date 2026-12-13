@@ -1,80 +1,68 @@
 <!DOCTYPE html>
 <html lang="en" data-agp="arcade">
 <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title id="seo-title">%%TITLE_TAG%%</title>
-    <meta name="description" id="seo-description" content="%%META_DESCRIPTION%%">
-    <link rel="canonical" id="seo-canonical" href="%%CANONICAL_URL%%">
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Alt Games Portal">
-    <meta property="og:title" id="og-title" content="%%OG_TITLE%%">
-    <meta property="og:description" id="og-description" content="%%OG_DESCRIPTION%%">
-    <meta property="og:image" id="og-image" content="%%OG_IMAGE%%">
-    <meta property="og:url" id="og-url" content="%%OG_URL%%">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" id="tw-title" content="%%TW_TITLE%%">
-    <meta name="twitter:description" id="tw-description" content="%%TW_DESCRIPTION%%">
-    <meta name="twitter:image" id="tw-image" content="%%TW_IMAGE%%">
-
-    <!-- JSON-LD Structured Data -->
-    <script id="schema-block" type="application/ld+json">
-    %%SCHEMA_JSON%%
-    </script>
-
-    <link rel="apple-touch-icon" href="/images/favicon-rounded.png">
-    <link rel="icon" type="image/png" href="/images/favicon-rounded.png">
-    <link rel="manifest" href="/favicons/site.webmanifest">
-
-    <link rel="stylesheet" href="/style.css?v=4">
-    <!-- Firebase (v10 Compat) -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-database-compat.js"></script>
-    <script>
-        var config = {
-            apiKey: "AIzaSyCa21G1mEhrJKmoPLRZ8hbJikyI4lGdY5Y",
-            authDomain: "dif-instantgames.firebaseapp.com",
-            databaseURL: "https://dif-instantgames.firebaseio.com/",
-            projectId: "dif-instantgames",
-            storageBucket: "dif-instantgames.appspot.com",
-            appId: "1:555879374010:web:405a0d17f2b1b20e85b683"
-        };
-        firebase.initializeApp(config);
-    </script>
-    <script src="/js/firestoreService.js"></script>
-
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>%%TITLE%%</title>
+  <meta name="description" content="%%SNIPPET%%">
+  <link rel="canonical" href="%%CANONICAL%%">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alt Games Portal">
+  <meta property="og:title" content="%%TITLE%%">
+  <meta property="og:description" content="%%SNIPPET%%">
+  <meta property="og:image" content="%%IMAGE%%">
+  <meta property="og:url" content="%%CANONICAL%%">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="%%TITLE%%">
+  <meta name="twitter:description" content="%%SNIPPET%%">
+  <meta name="twitter:image" content="%%IMAGE%%">
+  <script type="application/ld+json">%%SCHEMA%%</script>
+  <link rel="icon" href="/images/favicon-rounded.png">
+  <link rel="apple-touch-icon" href="/images/favicon-rounded.png">
+  <link rel="manifest" href="/favicons/site.webmanifest">
+  <link rel="preconnect" href="https://img.gamepix.com">
+  <link rel="preload" as="font" href="/fonts/google-sans-flex/latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <link rel="stylesheet" href="/game/expressive.css">
+  <script defer src="/js/analytics.js"></script>
+  <script defer src="/js/app-promo.js"></script>
+  <script defer src="/cookiePopUp.js"></script>
+  <script type="module" src="/game/script.js?v=5"></script>
 </head>
 <body>
-
-<!-- Pre-rendered game data for client-side hydration -->
-<script id="prerendered-data" type="application/json">%%PRERENDER_JSON%%</script>
-
-<main>
-
-    <header class="site-header wrap">
-        <a class="agp-brand" href="/" aria-label="Alt Games Portal home">
-      <span class="badge-art"><img src="/assets/brand/brand-logo.png" alt="" width="44" height="44"></span>
-      <span>Alt <b>Games</b></span>
-    </a>
-        <a class="text-link" href="/library/">Explore games <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a>
-    </header>
-    <h1>%%GAME_TITLE%%</h1>
-    <noscript>
-        <div class="container mb-5">
-            <img src="%%GAME_IMAGE%%" alt="%%GAME_TITLE%%" style="max-width:min(400px,100%);">
-            <p>%%NOSCRIPT_DESCRIPTION%%</p>
-            <p>Category: %%GAME_CATEGORY%%</p>
-            <p><a href="/">Back to Alt Games Portal</a> | <a href="/library/">Browse All Games</a></p>
+  <a class="skip" href="#title">Skip to game details</a>
+  %%HEADER%%
+  <main class="wrap classic">
+    %%CRUMBS%%
+    <div class="play-layout">
+      <section id="playbox" aria-label="Game player">
+        <div class="controls">
+          <a id="backGame" href="%%GENRE_URL%%" class="pill">Back</a>
+          <button id="fullscreenBtn" class="pill" hidden>Full screen</button>
         </div>
-    </noscript>
-</main>
-<footer><a href="/library/">Library</a> <a href="/privacy/">Privacy</a></footer>
-<script src="/game/script.js"></script>
+        <div id="host" class="%%ORIENTATION%%">
+          <iframe id="gameFrame" src="%%PLAYER%%" title="Play %%NAME%%" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+        </div>
+      </section>
+      <section id="gameInfo">
+        <div class="game-identity">
+          <img class="icon" src="%%ICON%%" alt="" width="160" height="160">
+          <div><small><a href="%%GENRE_URL%%">%%GENRE%%</a></small><h1 id="title" tabindex="-1">%%NAME%%</h1></div>
+          <button id="share" class="circle" aria-label="Share game" hidden><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#share"/></svg></button>
+        </div>
+        <div id="facts" class="facts">%%FACTS%%</div>
+        <p id="description">%%DESCRIPTION%%</p>
+        %%TIP%%
+        <a class="pill primary" id="playFocus" href="#gameFrame"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg>Play game</a>
+      </section>
+    </div>
+    <aside data-agp="studio" data-app-promo class="app-callout" hidden aria-label="Android app invitation"></aside>
+    <section class="shelf" id="related">
+      <div class="bar"><h2>%%RELATED_HEADING%%</h2><a class="text-link" href="%%GENRE_URL%%">See all <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div>
+      <ul class="games" role="list">%%RELATED%%</ul>
+    </section>
+  </main>
+  %%FOOTER%%
 </body>
 </html>

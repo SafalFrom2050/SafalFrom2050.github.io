@@ -59,7 +59,7 @@ export function score(game) {
 function action(game, cls, onOpen) {
   const button = node(onOpen ? 'button' : 'a', cls);
   if (onOpen) button.addEventListener('click', () => onOpen(game));
-  else button.href = game.generated === false ? '/game/?id=' + encodeURIComponent(game.id) : classicUrl(game.id);
+  else button.href = classicUrl(game.id);
   return button;
 }
 
@@ -105,7 +105,11 @@ export function carousel(games, onOpen) {
   let current = 0;
   function show(index) {
     current = (index + games.length) % games.length;
-    $('featured').replaceChildren(feature(games[current], onOpen));
+    // Keep the preloaded hero visible until the visitor changes slides.
+    const hero = $('featured');
+    if (onOpen || hero.querySelector('a.feature')?.getAttribute('href') !== classicUrl(games[current].id)) {
+      hero.replaceChildren(feature(games[current], onOpen));
+    }
     Array.from(dots.children).forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current)));
   }
   dots.replaceChildren(...games.map((game, index) => {
