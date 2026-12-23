@@ -1,10 +1,11 @@
 import { brandedTitle, share, score, node, harmonize } from '../js/catalog.js';
 import { validId } from './artifact.mjs';
+import { sharePath } from './share-link.mjs';
 import { createGameFrame, readPublishedGame } from './published-player.mjs';
 import { setupPlayerDisplay } from './player-display.mjs';
 
 const $ = id => document.getElementById(id);
-const id = new URL(location.href).searchParams.get('gameId');
+const id = document.body.dataset.gameId || new URL(location.href).searchParams.get('gameId');
 let game;
 let visit = 0;
 const status = message => { $('status').textContent = message; };
@@ -16,15 +17,21 @@ function excludeMissingGame() {
   document.head.append(meta);
 }
 
-// The initial HTML is shared by all game IDs. Only describe a verified public game.
+// Refresh the static card in place. A legacy query URL only has a generic card.
 function setGameMetadata(title, description, preview) {
-  const canonical = document.createElement('link');
+  const path = sharePath(id);
+  const canonical = document.querySelector('link[rel="canonical"]') || document.createElement('link');
   canonical.rel = 'canonical';
-  canonical.href = 'https://gamesp.xyz/ai-games/?gameId=' + encodeURIComponent(id);
-  const socialUrl = document.createElement('meta');
+  canonical.href = 'https://gamesp.xyz' + path;
+  const socialUrl = document.querySelector('meta[property="og:url"]') || document.createElement('meta');
   socialUrl.setAttribute('property', 'og:url');
   socialUrl.content = canonical.href;
-  document.head.append(canonical, socialUrl);
+  if (!canonical.isConnected) document.head.append(canonical);
+  if (!socialUrl.isConnected) document.head.append(socialUrl);
+  if (!document.body.dataset.gameId && path.startsWith('/ai-games/play/')) {
+    // Copying the address bar after opening an older link should also share the rich card.
+    history.replaceState(history.state, '', path + location.hash);
+  }
 
   function social(field, value) {
     for (const meta of document.head.querySelectorAll(`[property="og:${field}"], [name="twitter:${field}"]`)) {
@@ -37,7 +44,9 @@ function setGameMetadata(title, description, preview) {
   document.querySelector('meta[name="description"]').content = snippet;
   social('description', snippet);
   if (preview) {
-    social('image', preview);
+    const image = new URL(preview);
+    if (image.hostname === 'firebasestorage.googleapis.com') image.searchParams.delete('token');
+    social('image', image.href);
     social('image:alt', 'Game preview for ' + title);
     // The dimensions and MIME type in the fallback card describe the site artwork.
     for (const field of ['width', 'height', 'type']) {

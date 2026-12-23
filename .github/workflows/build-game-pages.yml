@@ -3,6 +3,7 @@ name: Build Game Pages
 on:
   schedule:
     - cron: '0 3 * * 1'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -27,26 +28,40 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '24'
-      - run: npm ci --ignore-scripts
-      - name: Refresh complete public snapshot
+      - name: Refresh public AI game previews
         if: github.event_name == 'schedule' || inputs.mode == 'full'
+        run: node scripts/sync-ai-games.js
+      - name: Skip unchanged hourly catalogs
+        id: catalog
+        run: |
+          if [ "${{ github.event.schedule }}" = '17 * * * *' ] && git diff --quiet -- scripts/ai-games.json; then
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          fi
+      - run: npm ci --ignore-scripts
+        if: steps.catalog.outputs.unchanged != 'true'
+      - name: Refresh complete public snapshot
+        if: github.event.schedule == '0 3 * * 1' || inputs.mode == 'full'
         run: node scripts/sync-games.js
       - run: npm run build
+        if: steps.catalog.outputs.unchanged != 'true'
       - name: Check links, metadata, sitemaps and players
+        if: steps.catalog.outputs.unchanged != 'true'
         run: npm test
       - name: Publish only the verified output
+        if: steps.catalog.outputs.unchanged != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -A -- 'game/*/index.html' library/genres/ library/index.html index.html \
             ai-games/index.html ai-games/library/index.html bio/index.html about/index.html \
+            ai-games/play/ ai-games/share-ids.mjs scripts/ai-games.json \
             contact/index.html privacy/index.html terms/index.html delete-account/index.html \
             'blog/*.html' blog/list.json js/genre-paths.json \
             'sitemap*.xml' robots.txt scripts/games-cache.json scripts/build-meta.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh playable games, genre listings and sitemaps'
+          git commit -m 'Refresh playable games, share previews and sitemaps'
           git push origin HEAD:master
           # A push made with GITHUB_TOKEN does not itself trigger a branch-based Pages build.
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

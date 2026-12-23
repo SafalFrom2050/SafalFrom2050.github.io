@@ -16,7 +16,9 @@ ${urls.join('\n')}
 
 function staticSitemap() {
     const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'blog/list.json'), 'utf8'));
-    const list = [...Object.keys(pages), ...posts.map(post => post.url)];
+    const { shareIds } = require('../ai-games/share-ids.mjs');
+    const { sharePath } = require('../ai-games/share-link.mjs');
+    const list = [...Object.keys(pages), ...posts.map(post => post.url), ...Array.from(shareIds, sharePath)];
     sitemap('sitemap-static.xml', list);
 }
 

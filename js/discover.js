@@ -1,6 +1,8 @@
 import { $, label, name, card, carousel, stack, node, classicUrl, icon } from './catalog.js';
 import { picks } from './picks.js';
 import { openPreview } from './preview.js';
+import { sharePath } from '../ai-games/share-link.mjs';
+import { shareIds } from '../ai-games/share-ids.mjs';
 
 const page = document.body.dataset.page;
 const home = page === 'classic';
@@ -10,16 +12,21 @@ const grid = $('grid');
 const more = $('loadMoreBtn');
 const status = $('shelfStatus');
 const titles = ['all','arcade','puzzle','kids','adventure','action','racing','sports','casual','brain'];
+// Keep filters and dialog history local while exposing a copyable player address.
+const libraryUrl = () => new URL(history.state?.libraryPreview || location.href);
 const preview = studio ? game => {
   clearTimeout(filterTimer);
-  const url = new URL(location.href);
+  const url = libraryUrl();
   if (url.searchParams.get('game') !== game.id) {
     url.searchParams.set('game', game.id);
     history.pushState({preview:true}, '', url);
   }
+  if (shareIds.has(game.id) && !history.state?.libraryPreview) {
+    history.replaceState({...history.state, libraryPreview:url.href}, '', sharePath(game.id));
+  }
   openPreview(game, database());
 } : null;
-const options = () => new URLSearchParams(location.search);
+const options = () => libraryUrl().searchParams;
 const random = games => games[Math.floor(Math.random() * games.length)];
 let categoryMap = {};
 let genrePaths = {};
@@ -343,7 +350,7 @@ if (home) {
       const games = await listedAI(6);
       row.replaceChildren(...games.map(game => {
         const item = card(game);
-        item.firstChild.href = '/ai-games/library/?game=' + encodeURIComponent(game.id);
+        item.firstChild.href = sharePath(game.id);
         return item;
       }));
     } catch {
@@ -384,7 +391,7 @@ if (home) {
   if (studio) {
     $('sort').onchange = event => navigate({sort:event.target.value});
     $('appModal').addEventListener('close', () => {
-      const url = new URL(location.href);
+      const url = libraryUrl();
       if (!url.searchParams.has('game')) return;
       if (history.state?.preview) history.back();
       else {

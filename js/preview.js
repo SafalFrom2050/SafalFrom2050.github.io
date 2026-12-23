@@ -1,5 +1,6 @@
 import { $, image, artwork, name, node, genre, harmonize, share, score } from './catalog.js';
 import { validId } from '../ai-games/artifact.mjs';
+import { sharePath } from '../ai-games/share-link.mjs';
 import { createGameFrame, readPublishedGame } from '../ai-games/published-player.mjs';
 import { setupPlayerDisplay } from '../ai-games/player-display.mjs';
 
@@ -44,11 +45,11 @@ export async function openPreview(item, connection) {
   $('modalStats').replaceChildren();
   $('modalDesc').textContent = '';
   play.disabled = true;
+  $('share').disabled = true;
   message.textContent = 'Checking availability…';
   harmonize(sheet, null);
   sheet.showModal();
   document.dispatchEvent(new Event('app:modal-opened'));
-  share($('share'), name(item), 'https://gamesp.xyz/ai-games/?gameId=' + encodeURIComponent(id));
   let db, game;
   try {
     db = await connection;
@@ -78,7 +79,8 @@ export async function openPreview(item, connection) {
   if (rating) facts.append(rating);
   if (game.stats?.playCount != null) facts.append(node('span','',game.stats.playCount.toLocaleString() + ' plays'));
   if (game.isPortrait != null) facts.append(node('span','',game.isPortrait ? 'Portrait' : 'Landscape'));
-  share($('share'), name(game), 'https://gamesp.xyz/ai-games/?gameId=' + encodeURIComponent(id));
+  share($('share'), name(game), 'https://gamesp.xyz' + sharePath(id));
+  $('share').disabled = false;
   const restricted = /Instagram|FBAN|FBAV/i.test(navigator.userAgent) && /iPad|iPhone|iPod/.test(navigator.userAgent);
   play.disabled = restricted || !(game.playUrl || game.htmlContent || (game.storageBasePath && (game.fileManifest || game.files)));
   message.textContent = restricted ? 'Share this link and open it in Safari to play.' :

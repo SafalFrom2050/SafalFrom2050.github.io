@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
+const publishedId = require('../scripts/ai-games.json')[0].id;
 const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
   let file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
@@ -110,8 +111,24 @@ const server = createServer((req, res) => {
     }
     await page.goto(`${base}/ai-games/?gameId=legacy`);
     await play.click();
-    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://gamesp.xyz/images/social-preview-2026.png');
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://gamesp.xyz/images/alt-games-skyloop-v1.jpg');
     await page.frameLocator('iframe').getByText('Legacy game',{exact:true}).waitFor();
+    // An old Android link upgrades to a static, shareable URL. Reload that
+    // URL with a conflicting query and check that the path still wins.
+    const sharePath = '/ai-games/play/' + publishedId + '/';
+    const shareUrl = 'https://gamesp.xyz' + sharePath;
+    await page.goto(base + '/ai-games/?gameId=' + publishedId);
+    await play.waitFor();
+    assert.equal(page.url(), base + sharePath);
+    await page.goto(base + sharePath + '?gameId=missing');
+    await play.waitFor();
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), shareUrl);
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), shareUrl);
+    await page.evaluate(() => Object.defineProperty(navigator, 'share', {value: async data => { window.shared = data; }}));
+    await page.locator('#share').click();
+    assert.deepEqual(await page.evaluate(() => window.shared), {title, url: shareUrl});
+    await play.click();
+    await page.frameLocator('iframe').getByText('Game is running',{exact:true}).waitFor();
     const beforeEdge = storageRequests;
     await page.goto(`${base}/ai-games/?gameId=edge`);
     await play.click();
@@ -161,6 +178,13 @@ const server = createServer((req, res) => {
         window.firebase={initializeApp(){},firestore:()=>({collection:()=>query})};
       })();` }));
     published = true;
+    await library.goto(base + '/ai-games/library/?game=' + publishedId, {waitUntil:'domcontentloaded'});
+    await library.evaluate(() => Object.defineProperty(navigator, 'share', {value: async data => { window.shared = data; }}));
+    await library.locator('#share:enabled').click();
+    assert.deepEqual(await library.evaluate(() => window.shared), {title, url: shareUrl});
+    assert.equal(library.url(), base + sharePath);
+    await library.getByRole('button', {name:'Close preview'}).click();
+    await library.waitForURL('**/ai-games/library/');
     await library.goto(`${base}/ai-games/library/?game=edge`, {waitUntil:'domcontentloaded'});
     await library.locator('#modalPlayBtn').click();
     await library.frameLocator('#modalPlayer iframe').getByRole('heading', {name:'Edge game'}).waitFor();

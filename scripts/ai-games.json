@@ -1,0 +1,344 @@
+[
+  {
+    "id": "1FLI60XqhM0fB8aSxEtV",
+    "title": "Volt Coil",
+    "description": "A neon portrait snake game where you chain glowing combo orbs, dodge shifting dynamic walls, and collect phase orbs to speed-boost and break through one wall.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2F1FLI60XqhM0fB8aSxEtV%2FRTNRpYmNkqKgNPdFymZ2_cdcaa769-9a08-4f82-b47d-52ad6ce91ea2.png?alt=media"
+  },
+  {
+    "id": "1c7HpMcir4yoOsBGkJbT",
+    "title": "Hearthline",
+    "description": "Cut braided cords, swing a fire fox through gusts and catch gold sparks as you light nine hearths in a frozen mountainside village.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2F1c7HpMcir4yoOsBGkJbT%2Fcodex-wgp-06a2d12151a08d299a3298c975da71cd46ee693b25a27309da066725c5ad0b10-relea_721162bd-b190-486f-9282-870b8b3abb52.png?alt=media"
+  },
+  {
+    "id": "6nN5Ls9VwuN4kJYQEd11",
+    "title": "Dune Rush",
+    "description": "Race an orange dune buggy across endless desert dunes, jump over rocks, collect lightning bolts and unleash turbo boosts to survive increasingly fast terrain.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2F6nN5Ls9VwuN4kJYQEd11%2Farcade_dune_1_78803e3ee1dd370f2377a97260_d6d84910-2b96-4e87-8b7e-880824aae576.png?alt=media"
+  },
+  {
+    "id": "86V1fWfGpdWL0Hj2xIIN",
+    "title": "Subscription Boss Fight",
+    "description": "Your subscriptions are coming for your wallet! Drag to dodge bills, grab blue tokens to freeze them, and catch three stars to take down the ¥12,840 boss at 0:45. How much can you save in 60 seconds?",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2F86V1fWfGpdWL0Hj2xIIN%2Freel_8536832712d9d4332597858_5fb9d6f1-fd3b-44fd-beb3-b71cabcfbf07.png?alt=media"
+  },
+  {
+    "id": "8YjJdzu1BEBatQaFddZr",
+    "title": "Belfry Birds",
+    "description": "Perch a choir of owls on a swinging beam, balance the iron weights and strike six bells to bring daylight back to the city.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2F8YjJdzu1BEBatQaFddZr%2Fcodex-wgp-a1bb1cb6e5cd1f58b30ef026348932d9e65c970603674148e530ec73e590a3c9-relea_bbc037c6-cc6c-4968-afa0-a1327a24e808.png?alt=media"
+  },
+  {
+    "id": "9EUR4aLEZGbZn8gWWUg7",
+    "title": "Briarshot",
+    "description": "Draw a gilded bow and read the crosswind to shatter fifteen scarlet locks on four clockwork guardians and bring a sleeping forest back to life.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2F9EUR4aLEZGbZn8gWWUg7%2Fcodex-wgp-fafe86ef6ef4f406fba9656618d76e0db5aa94ced4a93ae684ba51a6b3df233b-relea_41f68cbc-92fb-4538-ac3c-fa338eccf423.png?alt=media"
+  },
+  {
+    "id": "A8ptmXyoR5r6Btx0toNM",
+    "title": "Morrow Kite",
+    "description": "Switch wind lanes with one tap to catch seeds, dodge kiln cinders, and replant three gardens in a city above the clouds.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FA8ptmXyoR5r6Btx0toNM%2Fcodex-wgp-9c883fc3b5d9219c50c98ecac6a82406bb300d4c9cca28d3f802a8a2bc94267f-relea_a4eef954-fd42-4a18-95ea-32a73a3c794d.png?alt=media"
+  },
+  {
+    "id": "CofWBo4IjIPSzu2k91NW",
+    "title": "Pearlbreak",
+    "description": "Glide a manta through a drowned palace, bank glowing pearls and time your smashes to break the jeweled chains on four sea guardians.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FCofWBo4IjIPSzu2k91NW%2Fcodex-wgp-cbe7e9062262d9d4bd44c218f93318775b2e5eb6b72c5cff76e9e9db95946032-relea_f0fa0858-16d6-4ef0-b6e7-fa5ced2e6827.png?alt=media"
+  },
+  {
+    "id": "DHD4u5h12OJahmFhWqsg",
+    "title": "Equations Lovelihood",
+    "description": "Act as an algebraic matchmaker by dragging mathematical terms across an equals barrier to invert signs, balance the mechanical scale, and isolate variables.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FDHD4u5h12OJahmFhWqsg%2Fpreview.png?alt=media"
+  },
+  {
+    "id": "DXgNTjfK34aXG8jhGa1q",
+    "title": "Aftervolt",
+    "description": "Survive five minutes of neon twin-stick combat, turn destroyed enemies into explosive traps, and face the colossal Dynamo in a shattered orbital foundry.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FDXgNTjfK34aXG8jhGa1q%2FjkQtfi6LPfQspS3aZAKw_e3b31ebf-9480-43f7-8940-8524a56ca37c.png?alt=media"
+  },
+  {
+    "id": "F39I4zYWq4Tl0X4XxzsP",
+    "title": "VIBE-STITCH",
+    "description": "A kinetic arcade game where you weave through orbital nodes as a sentient thread of light, creating geometric patterns to harvest energy.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1786818182183_preview.jpg?alt=media"
+  },
+  {
+    "id": "FBFs7goLIN1ks3TPUhZo",
+    "title": "Orbital Aegis",
+    "description": "Defend Earth's upper orbital perimeter from alien dreadnoughts and a multi-phase mothership with branching destructible subsystems and dynamic tempo-escalating boss themes.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1787060594355_preview.jpg?alt=media"
+  },
+  {
+    "id": "Hl9bt7xclKQ3CpFA0Rnf",
+    "title": "LoopRush: The Sky Circuit",
+    "description": "Race a hovercraft through a floating city. Dodge gates, collect glowing rings, and thread portals for bonus points. Swipe or tap to steer; hold Boost for a burst of speed. How far can you rush?",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FHl9bt7xclKQ3CpFA0Rnf%2FdsT8fUNVh5h2j8LoBuzX_d2921767-37b7-4347-bacc-12b54812998a.png?alt=media"
+  },
+  {
+    "id": "I9PqWzNHoEW1HCWuLbxB",
+    "title": "Pond Patrol",
+    "description": "Protect a picnic tart from four waves of ants. Plant daisies and poppies on lily pads, compare their reach and save nectar for a higher score.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FI9PqWzNHoEW1HCWuLbxB%2Ffield_a87f2f15fbe4b2127836e889_e3c3aae7-7825-4d2b-a3cf-022bff911b82.png?alt=media"
+  },
+  {
+    "id": "Im2eWmDgtAfkgFzaEgvE",
+    "title": "Rooftop Survival: Simplified Edition",
+    "description": "A streamlined zombie survival experience with touch-to-move controls and automatic firing for more accessible action.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775243216934_preview.jpg?alt=media"
+  },
+  {
+    "id": "JZBfvU9XztG9qun8QLap",
+    "title": "Vitreous Keys AR",
+    "description": "An immersive AR piano tiles game where you strike falling crystal tiles using hand tracking over your real-world camera feed.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1777204142173_preview.jpg?alt=media"
+  },
+  {
+    "id": "JkuV54wa8UykGFD7fw3L",
+    "title": "Titan Ring Rampage: Deadman vs 3:16",
+    "description": "Televised arcade vehicular showdown where Stone Cold's 3:16 monster truck faces Undertaker's gothic hearse inside an elastic steel ring.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FJkuV54wa8UykGFD7fw3L%2Fedit_nsBFGKPWUFxPtIPZmz1o.png?alt=media"
+  },
+  {
+    "id": "KaKxxRJ6RTHpQFNoZOWB",
+    "title": "Tumble Atlas",
+    "description": "Bank a brass survey wheel through four canyon sectors, carry momentum across broken viaducts, and restore the meridian engine.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FKaKxxRJ6RTHpQFNoZOWB%2Fcodex-wgp-e31130e925a8519b14b960dd6be6f5730150717ab7c03e871bdf97cf90f1d542-relea_0e08d5cc-0974-4c59-a4e8-07c43b638788.png?alt=media"
+  },
+  {
+    "id": "MbNyaTpqwoSqUGeSjXTb",
+    "title": "Cloudpost",
+    "description": "Guide a flying squirrel on an Alpine mail run. Hold to climb, release to glide, and collect as many letters as you can in 32 seconds. Dodge storm clouds to keep your three lives!",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FMbNyaTpqwoSqUGeSjXTb%2Fcloudpost_858ce71a0c211ae13bbba74189bc8cc8_8bc3f838-feca-4ac5-bd5a-72d822e15f3b.png?alt=media"
+  },
+  {
+    "id": "Nd45FwPjTarHydH55Knv",
+    "title": "A Bell Below",
+    "description": "Guide a copper bathysphere through four submerged chambers, trim ballast against changing currents, and tune the resonators that wake the harbor's lost tide bell.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FNd45FwPjTarHydH55Knv%2Fcodex-wgp-b2e945d4a6af473066dd7af623509ac8df4c390f11778bdb82ebc25852e334ed-relea_ce4e108d-1965-4314-8122-985d5a59368b.png?alt=media"
+  },
+  {
+    "id": "ObPSnrBwp2J79yhZM7vq",
+    "title": "Overdrive Meridian",
+    "description": "Race through four atmospheric highway environments, weave through traffic, chain near misses and unleash nitro to unlock faster cars.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FObPSnrBwp2J79yhZM7vq%2F7VCJ3l5px0GxVTlzMDA5_0e929967-e43c-4112-9c5c-752a2fa3c8ae.png?alt=media"
+  },
+  {
+    "id": "OlvFhsD1sFMClENhfQal",
+    "title": "Stained Dispatch",
+    "description": "Rotate mirrors and splitters to relight four stained-glass signal panels and send the last train out into the rain.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FOlvFhsD1sFMClENhfQal%2Fcodex-wgp-eb9a5df980cf039c3e37a09a7863639dcfcc7fcf7ec2f08514aeb7ba1003b275-relea_58c0ebc6-5871-45bc-8a93-9bc0b2b8791f.png?alt=media"
+  },
+  {
+    "id": "OxIFtEUug29wDYPDN9lI",
+    "title": "Scarab Solstice",
+    "description": "Tilt four floating temples, bank a sun marble past spinning vanes and light twelve seals to wake the winged scarab.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FOxIFtEUug29wDYPDN9lI%2Fcodex-wgp-c16cee8fa98ef53a502e75b1741e4d4a5ce0bc22b9c908ac7815b6d8b0334cb3-relea_68fed974-848d-4073-b0d2-d841dcde5779.png?alt=media"
+  },
+  {
+    "id": "S0uylwyxyowBgVFcnbZh",
+    "title": "Neon Beats: Fever Edition",
+    "description": "A high-octane rhythm game featuring a dynamic Fever Mode that intensifies visuals, score, and particle effects at high combos.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775335590309_preview.jpg?alt=media"
+  },
+  {
+    "id": "S6Ruv9bf1BAkWZjbPZzy",
+    "title": "Petal Pulse",
+    "description": "Follow 24 falling buds to the beat of a lantern festival. Tap the matching flower drum right on the line. Extra taps cost points.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FS6Ruv9bf1BAkWZjbPZzy%2Ffield_c63613afb41356ff0a79773c_69ecc9d2-9368-4de6-bc42-ef2c36b1bc4f.png?alt=media"
+  },
+  {
+    "id": "TjqNC9btn21pPInNveq1",
+    "title": "2048 with Screen Shake",
+    "description": "The classic 2048 puzzle game enhanced with particle effects and dynamic screen shake for high-value tile merges.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775245352225_preview.jpg?alt=media"
+  },
+  {
+    "id": "TrHWOqYu5XMVOTfNTVyJ",
+    "title": "Porcelain Tide",
+    "description": "Pull spinning clay into four moonlit vessels, trace flowing seams in gold and spin the final vase to free the koi that bring back the tide.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FTrHWOqYu5XMVOTfNTVyJ%2Fcodex-wgp-041b7bad2d55fb3170ae654b5083d64659f1a0f26f5f36aec9cf8534ead0876a-relea_cf161d56-d2cb-4485-b0f4-5a3169539fbf.png?alt=media"
+  },
+  {
+    "id": "UPgt39ynsfW2YHQSdJFh",
+    "title": "Claude Just Killed: Everyone",
+    "description": "An action-packed shooter featuring permanent progression through a Neural Network upgrade tree and role-labeled enemies.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1776779135540_preview.jpg?alt=media"
+  },
+  {
+    "id": "V86qkbAd53IIMpNqxb00",
+    "title": "Puck Parade",
+    "description": "Swipe, bank a blazing star puck and catch returns with Mint the toy cat to beat four arcade rivals and lead the midnight parade.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FV86qkbAd53IIMpNqxb00%2Fcodex-wgp-be99918c31751310696458c3d911202b336c3ddfe0bb6ea1eb0a28fe5da925a8-relea_d8098404-7cb6-4f94-9f62-407c94ac6561.png?alt=media"
+  },
+  {
+    "id": "YK8ygRpxXOh71tqwqftQ",
+    "title": "Marmalade Moto",
+    "description": "Race Pip across twelve rooftop jumps to the seaside parade, squeezing the scooter springs and firing a soda jet to catch all 36 oranges.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FYK8ygRpxXOh71tqwqftQ%2Fcodex-wgp-d162f7f145209dcbc67ad5796a0fa00b9905e96b1a80957cb48783243be60003-relea_8d894f1e-b217-431e-aec1-5991859da669.png?alt=media"
+  },
+  {
+    "id": "YrXmxk5u7Bpr3IPWH4Cc",
+    "title": "Urban Blasted: Crate Chaos",
+    "description": "A fast-paced urban twin-stick shooter where you blast through waves of enemies and break graffiti-covered crates for health and power-ups.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775296947448_preview.jpg?alt=media"
+  },
+  {
+    "id": "ZdDy5Lom0vpAENOpvqb4",
+    "title": "Glintworks",
+    "description": "Sweep through crystals and chain reactions in an endless foundry. Blast triangles, send strikes across rows, and crack square vaults. Buy a wider beam and automatic strikes, then see how many bays you can clear. Play with touch, mouse, or keyboard.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FZdDy5Lom0vpAENOpvqb4%2Fartwork_cover_049c7ad395bc8681.png?alt=media"
+  },
+  {
+    "id": "aILfqogdp6xQEkpNx5Vn",
+    "title": "Sunward Relay",
+    "description": "Drive a gantry crane, reel and brake a swinging sunseed, and light four hand-built 3D sites across the salt flats.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FaILfqogdp6xQEkpNx5Vn%2Fcodex-wgp-f7c76eee42104d87e5f23a9f8d19b3590163cf71a065d1a87b841d66459e5ab3-relea_cd49661e-cb4c-465b-b270-70838b65b8b8.png?alt=media"
+  },
+  {
+    "id": "ahWykcdoijWGFiTGxzne",
+    "title": "Canopy Rig",
+    "description": "Swing fragile glass from an overhead crane, clear the trellis and moving ferry, and rebuild a storm-damaged seed bank across four small 3D rigging sites.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FahWykcdoijWGFiTGxzne%2Fcodex-wgp-6807850a85b877e8a03ee1b00ba300edafad90647ef1e84dcf67596e613db8ce-relea_d8464f15-bcf2-4338-a46e-7577151bcd17.png?alt=media"
+  },
+  {
+    "id": "fNe5u7Il5aDCDr3Sx1gZ",
+    "title": "Mitten Peak",
+    "description": "Swing Kip hand over hand above the glaciers, sweep up bolts, dodge live sparks and restart four alpine relays to bring the last cable car home.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FfNe5u7Il5aDCDr3Sx1gZ%2Fcodex-wgp-e2c05482b7dcfc0c5628fd8c46dc586d67fd05cdaaf9853f18e82e7967ccb097-relea_87a8730c-fff0-4508-a9d6-79541686094e.png?alt=media"
+  },
+  {
+    "id": "fffoS02bQzSMa7MMJJTx",
+    "title": "Night Post",
+    "description": "Cross a flooded harbor in a lantern-lit mail skiff, timing each stroke with the changing tide to deliver three letters before dawn.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FfffoS02bQzSMa7MMJJTx%2Fcodex-night-post-2026-12-08-release_db1a31b9-c8ef-453c-994f-7c974d7051f9.png?alt=media"
+  },
+  {
+    "id": "gbIX9sjIZjewJL3K7Vbi",
+    "title": "Pulse Coil",
+    "description": "Swipe through a retro neon grid, collect glowing golden orbs, build up to an 8× combo, and dodge shifting walls as your snake grows faster.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FgbIX9sjIZjewJL3K7Vbi%2FgFKDEX2cOjFFQl4drC1E_be1bd8a1-2fb7-4675-a655-5d100afda68a.png?alt=media"
+  },
+  {
+    "id": "h5stbIDC5eZptJNC2tIY",
+    "title": "Apex Ridge: Sky Rings",
+    "description": "Pilot a nimble low-poly glider through 20 glowing sky rings across a procedural alpine mountain range while riding thermals and managing boost.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2Fh5stbIDC5eZptJNC2tIY%2FovYxwhUlComdvegIZ7oD_4e8e4aa9-9ce8-4006-bfb4-7ac8383cbb1b.png?alt=media"
+  },
+  {
+    "id": "i5FIRk63ywcPZiLCFJpA",
+    "title": "JLPT N3 Kanji Pop",
+    "description": "Master JLPT N3 vocabulary by matching Kanji with their correct readings and meanings in this fast-paced word bubble game.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775339152545_preview.jpg?alt=media"
+  },
+  {
+    "id": "kLmOmwSBZXqQAk29DGqP",
+    "title": "Shinobi Ascent: Spirit Spire",
+    "description": "Ascend a perilous 25-floor pagoda using wall jumps and air dashes to outrun the rising void shadow.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FkLmOmwSBZXqQAk29DGqP%2Fpreview.png?alt=media"
+  },
+  {
+    "id": "kORdZ3zh3yapbeEqTZ59",
+    "title": "Cinderline",
+    "description": "Race a hoverboard through a volcanic refinery in this 3D downhill time trial. Jump broken track, dodge moving barriers, and grab mint charge cells to boost. Finish all three sectors to earn medals and race your personal-best ghost.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FkORdZ3zh3yapbeEqTZ59%2Fcinderline_cover_f20f65d1b1d0daa8.png?alt=media"
+  },
+  {
+    "id": "oVXfHVxRFo55saZAqoKj",
+    "title": "Catch The Food - Streak Edition",
+    "description": "Catch snacks with your mouth to build streaks, multiply your score, and evolve the background music in real-time.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1777144818424_preview.jpg?alt=media"
+  },
+  {
+    "id": "pSqXPqWecsbTsfiAKCp8",
+    "title": "Jedi Potato Run - Force Push Edition",
+    "description": "An endless runner where a Jedi potato uses the Force to push aside stormtroopers and obstacles while escaping through the Tatooine desert.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775244370037_preview.jpg?alt=media"
+  },
+  {
+    "id": "pTm0wsECyO0Oiusm0KYg",
+    "title": "Lumina Mosaic",
+    "description": "A meditative stained-glass restoration puzzle where players slide fragmented illuminated tiles to reform intricate geometric artworks.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1787417464758_preview.jpg?alt=media"
+  },
+  {
+    "id": "qsIJ5ejNndWyYFW4AWcp",
+    "title": "Parcel Nova",
+    "description": "Pilot Pippa’s mail rocket across four planets, catch golden stamps and feather your thrusters to land eight parcels on drifting docks.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FqsIJ5ejNndWyYFW4AWcp%2Fcodex-wgp-d780a47bc0d1b9c3075ed43cdac51b95e8c2b41720658eecc272beeff63871e6-relea_de381308-d7e8-4670-be05-8ffbe111ce09.png?alt=media"
+  },
+  {
+    "id": "qsNkiGYLhpt3bD1nnBvy",
+    "title": "Eclipse Loom",
+    "description": "Slingshot the Needle through five orbital chambers, thread their moving rings and time a single brake pulse to reopen the Nacre Observatory.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FqsNkiGYLhpt3bD1nnBvy%2Fcodex-wgp-109ca09a8a1aa31fc527aeae9fdb4cb9ec254130328baad83817d629dc6f90d4-relea_1f42d387-5fc0-4354-8a05-eedf63d6b911.png?alt=media"
+  },
+  {
+    "id": "rI2SbERoY0vTiMh8tOTS",
+    "title": "Lissitzky Levels",
+    "description": "An avant-garde Constructivist physics puzzle suite faithfully recreating the four hand-drawn sketchbook compositions of El Lissitzky.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FrI2SbERoY0vTiMh8tOTS%2Fpreview.png?alt=media"
+  },
+  {
+    "id": "sLdwyokDMAbVG8tqGbTs",
+    "title": "Revolution Ring 3D",
+    "description": "High-impact 3D arcade arena wrestling featuring strikes, grapples, top-rope frog splashes, and dynamic pinfall battles.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FsLdwyokDMAbVG8tqGbTs%2Fpreview.png?alt=media"
+  },
+  {
+    "id": "sY9v6wNlwgJr5eXz78ti",
+    "title": "Pavement Cup",
+    "description": "Bring the club key home in a four-court street-bowls tournament. Aim, curve and brake your coral bowls, bank off rails and planters, and answer the champions’ final roll. Score by landing closest to the jack, then replay for a gold cup.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FsY9v6wNlwgJr5eXz78ti%2Fcodex-wgp-a93ce5957219fed8b5cda34d2b9f44f2368072d9502e4afdf0c14264d4be7689-relea_157997a5-9ab7-4c7b-8853-b178789a174a.png?alt=media"
+  },
+  {
+    "id": "uychf1kEXUqMTLOy53T8",
+    "title": "Lantern Flock",
+    "description": "Steer a scarf-wearing duck through four festival canals, gather golden chicks and brake against the current to guide your whole flock through moving lantern arches before the Moon Palace fireworks.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2Fuychf1kEXUqMTLOy53T8%2Fcodex-wgp-1bf9bf82001c1c66c79696a7c4c6949f613bf9ec2fd41142310819c0922a0a5f-relea_46bd467f-e1fa-4aee-bf57-a10166179dec.png?alt=media"
+  },
+  {
+    "id": "vEFTT67FxUTLe5fAXNMe",
+    "title": "Frostline Rally",
+    "description": "Steer a dog sled across a frozen fjord in 25 seconds. Collect bells, dodge fallen pines and bring every heart across the finish.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FvEFTT67FxUTLe5fAXNMe%2Ffield_9a1b64966bdcb673db4d44ab_a8b80143-5e10-46c4-95ab-177253468704.png?alt=media"
+  },
+  {
+    "id": "vugKthluwffqYeaTcDUO",
+    "title": "Comet Curling",
+    "description": "Pull back and release a glowing comet. Land near the star in five changing rings and bank off the rails for bonus points.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FvugKthluwffqYeaTcDUO%2Ffield_3c111215b3f8c0d900227069_de75fa6e-5c8b-4af1-9446-3ae9b7d392ea.png?alt=media"
+  },
+  {
+    "id": "w2HfdAbuZzs7QQ6sW6Cl",
+    "title": "Velocity Vestige: AR Rhythm",
+    "description": "A high-performance AR rhythm game using hand tracking to synchronize kinetic energy with the network pulse.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1777158546779_preview.jpg?alt=media"
+  },
+  {
+    "id": "w5LC6kHc6d0INy5SmttL",
+    "title": "TOUGE · Midnight Descent",
+    "description": "Drift through rain on a moonlit mountain pass, chain blue gates and race the last train to Hoshikawa.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2Fw5LC6kHc6d0INy5SmttL%2Ftouge-v2-b10a72bfa845e2c9bf794edd61f0b04fc12aaed3ae19bfe1445c265b46fd3280_cc0cc928-3790-4272-895e-4166a9bd1a6e.png?alt=media"
+  },
+  {
+    "id": "wbyDmRwVCvwcchwrYgCF",
+    "title": "Alarm Smash: Final Hour",
+    "description": "An intense boss-rush shooter where you must defeat a relentless alarm clock through escalating phases of rhythmic patterns and chaotic waves.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775581821865_preview.jpg?alt=media"
+  },
+  {
+    "id": "yp2BbMpb7gXu4Z249skB",
+    "title": "Blue Hour Diner",
+    "description": "Split heat between two pans, ring out paired orders, and serve Ada’s signature breakfast across four turn-based shifts.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2Fyp2BbMpb7gXu4Z249skB%2Fcodex-wgp-c354c9fb4c3d6e87b097dd973cd14ce8a7cd44ede2e57b4a47c42651e9e18153-relea_bd4858fc-51af-4863-a121-305eebdf4886.png?alt=media"
+  },
+  {
+    "id": "zJFJAbyKQSgHTSXrW4PQ",
+    "title": "Copper Coast GP",
+    "description": "Drift, draft, and boost past five rivals in a three-heat coastal racing cup that ends under the rain-soaked harbour lights.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FzJFJAbyKQSgHTSXrW4PQ%2Fcodex-wgp-6cbc8348ea99b3035d6e69e1b453c2be3d30472c1a7a25b51a9aadb8fe998a27-relea_fef1a912-164a-4141-8be3-ae6ba74ca5d9.png?alt=media"
+  }
+]

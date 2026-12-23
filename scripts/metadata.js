@@ -3,8 +3,12 @@ const { ORIGIN, read, write, insert, escape, json, breadcrumbs } = require('./si
 const app = JSON.parse(read('favicons/site.webmanifest'));
 const brand = app.name;
 const brandedTitle = name => name.includes(brand) ? name : name + ' | ' + brand;
-const cover = ORIGIN + '/images/social-preview-2026.png';
-const coverAlt = brand + ' — Jump into play. Free browser games. Create with Skyloop on Android.';
+const cover = ORIGIN + '/images/alt-games-arcade-v1.jpg';
+const skyloop = ORIGIN + '/images/alt-games-skyloop-v1.jpg';
+const coverAlts = new Map([
+    [cover, 'Alt Games Portal — Play free games. A red rally car jumps through a glowing blue portal.'],
+    [skyloop, 'Alt Games Portal — AI games by Skyloop. Skyloop builds a floating island with a star gate.']
+]);
 const website = { '@id': ORIGIN + '/#website' };
 const publisher = {
     '@type': 'Organization', '@id': ORIGIN + '/#organization',
@@ -57,8 +61,9 @@ const pages = {
     }
 };
 
-function metadata({ title, description, url, studio, image = cover, imageAlt, published }) {
-    const alt = image === cover ? coverAlt : imageAlt;
+function metadata({ title, description, url, studio, image = studio ? skyloop : cover, imageAlt, published }) {
+    const alt = coverAlts.get(image) || imageAlt;
+    const banner = coverAlts.has(image);
     const tags = [
         `<title>${escape(title)}</title>`,
         `<meta name="description" content="${escape(description)}">`,
@@ -72,9 +77,9 @@ function metadata({ title, description, url, studio, image = cover, imageAlt, pu
         `<meta property="og:description" content="${escape(description)}">`,
         url && `<meta property="og:url" content="${escape(url)}">`,
         `<meta property="og:image" content="${escape(image)}">`,
-        image === cover && '<meta property="og:image:type" content="image/png">',
-        image === cover && '<meta property="og:image:width" content="1730">',
-        image === cover && '<meta property="og:image:height" content="909">',
+        banner && '<meta property="og:image:type" content="image/jpeg">',
+        banner && '<meta property="og:image:width" content="1200">',
+        banner && '<meta property="og:image:height" content="630">',
         `<meta property="og:image:alt" content="${escape(alt)}">`,
         published && `<meta property="article:published_time" content="${escape(published)}">`,
         '<meta name="twitter:card" content="summary_large_image">',
@@ -116,7 +121,7 @@ function build() {
         const schema = { '@context': 'https://schema.org', '@graph': landingSchema(route, page) };
         write(file, insert(read(file), 'metadata', tags + '\n  <script type="application/ld+json">' + json(schema) + '</script>'));
     }
-    // Each gameId has its own URL. Only the player can set it after checking publication.
+    // Legacy query links have no game-specific URL until the player verifies the ID.
     const player = 'ai-games/index.html';
     write(player, insert(read(player), 'metadata', metadata({
         title: brandedTitle('Play an AI Game'), studio: true,

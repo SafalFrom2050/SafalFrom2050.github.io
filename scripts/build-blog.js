@@ -3,6 +3,7 @@ const path = require('node:path');
 const { ROOT, ORIGIN, read, write, insert, escape, json, snippet, breadcrumbs } = require('./site');
 const { brandedTitle, cover, metadata, publisher } = require('./metadata');
 const { staticSitemap } = require('./generate_sitemap');
+const { sharePath } = require('../ai-games/share-link.mjs');
 
 function parseFrontmatter(text) {
     const match = text.match(/^---\n([^]*?)\n---\n/);
@@ -64,7 +65,9 @@ function build() {
             ]
         };
         const fields = {...Object.fromEntries(Object.entries(post).map(([key,value]) => [key,escape(value)])),
-            metadata:metadata({title:brandedTitle(title), description, url:ORIGIN + url, published:data.date,
+            playPath:post.featuredGameId ? sharePath(post.featuredGameId) : '',
+            metadata:metadata({title:brandedTitle(data.featuredGameId ? title + ' – Review' : title),
+                description, url:ORIGIN + url, published:data.date,
                 image:imageUrl, imageAlt:data.imageAlt || (data.featuredGameId ? 'Game preview for ' + title : title)}),
             schema:json(schema), content:markdown(content)};
         const html = template.replace(/{{#if (\w+)}}([^]*?){{\/if}}/g, (_, key, block) => post[key] ? block : '')

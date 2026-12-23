@@ -1,9 +1,24 @@
 # Shared AI games
 
-`/ai-games/index.html` handles the Android app's existing
-`/ai-games?gameId=<public-id>` links. GitHub Pages redirects the directory URL
-to `/ai-games/`, preserving the query. No app URL change or server rewrite is
-required. Publish this directory with the existing GitHub Pages deployment.
+Share `https://gamesp.xyz/ai-games/play/<public-id>/`. Each published game has
+an HTML page with the title, description and screenshot embedded before any
+JavaScript runs. Use `sharePath(id)` from `share-link.mjs` to select a working
+link. The library, player and reviews use this helper.
+
+The old Android links at `/ai-games?gameId=<public-id>` still open the player.
+The browser switches to the game-specific address once it verifies the game
+and the page exists in the published index. An unfurler that receives the old
+link directly can only see the generic Skyloop artwork. New games use this
+fallback until the next successful refresh and deployment.
+
+The hourly Build Game Pages workflow projects only titles, descriptions,
+screenshot references and publication flags from the public Firestore query.
+`scripts/sync-ai-games.js` saves the preview fields without download tokens.
+`scripts/build-ai-games.js` renders `play/<id>/index.html` from the shared
+player shell, refreshes the share ID list and removes withdrawn pages.
+Use the full workflow dispatch for an immediate refresh. A withdrawn preview
+may remain visible until the next build or in a social platform's cache.
+The player always rechecks publication before making the game playable.
 
 The page reads the public `ai_games` document and displays complete,
 published games. The share page and library open the exact versioned `playUrl`

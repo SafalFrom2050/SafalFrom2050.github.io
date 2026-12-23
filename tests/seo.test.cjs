@@ -4,6 +4,7 @@ const { ORIGIN, read, clean, json, fill, escape } = require('../scripts/site');
 const {prepare} = require('../scripts/generate-game-pages');
 const {games} = prepare(JSON.parse(read('scripts/games-cache.json')));
 const {tips} = require('../scripts/game-notes.json');
+const {sharePath} = require('../ai-games/share-link.mjs');
 const app = JSON.parse(read('favicons/site.webmanifest'));
 
 function locations(file) {
@@ -105,7 +106,8 @@ test('static links reach every game and every sitemap URL with consistent metada
         const title = pageTitle.trim().toLowerCase();
         assert.ok(title && !titles.has(title), `Duplicate/missing title at ${route} and ${titles.get(title)}`);
         titles.set(title,route);
-        const content = html.replace(/<(dialog|noscript|script|template)\b[^]*?<\/\1>/gi,'');
+        // Include links available to non-scripted readers in the AI library.
+        const content = html.replace(/<(dialog|script|template)\b[^]*?<\/\1>/gi,'');
         assert.equal((content.match(/<h1\b/g) || []).length, 1, route);
         for (const block of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([^]*?)<\/script>/g)) {
             const graph = JSON.parse(block[1]);
@@ -150,7 +152,7 @@ test('legacy links use a single destination and player-only shells stay out of s
     assert.doesNotMatch(read('js/discover.js') + read('js/catalog.js') + read('game/script.js'), /\/game\/?\?id=|\/gameView\?id=|document\.title\s*=/);
     assert.match(read('game/script.js'), /share\(.+canonical\)/);
     for (const post of JSON.parse(read('blog/list.json'))) {
-        if (post.featuredGameId) assert.ok(page(post.url).includes('/ai-games/?gameId=' + post.featuredGameId));
+        if (post.featuredGameId) assert.ok(page(post.url).includes(sharePath(post.featuredGameId)));
     }
 });
 
