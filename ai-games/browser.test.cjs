@@ -27,6 +27,10 @@ const server = createServer((req, res) => {
     const context = await browser.newContext();
     const page = await context.newPage();
     const errors = [];
+    const screenshot = 'https://example.test/game-preview.svg';
+    await context.route(screenshot, route => route.fulfill({
+      contentType:'image/svg+xml', body:'<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"/>'
+    }));
     const deliveryUrl = 'https://skyloop-play-pilot.skyloop-shared-game-assets.workers.dev/play/edge/current/index.html';
     let published = true;
     let edgeOpens = 0;
@@ -47,7 +51,9 @@ const server = createServer((req, res) => {
     await context.route('https://www.gstatic.com/firebasejs/**', route => route.fulfill({ contentType:'text/javascript', body: `window.firebase={apps:[],initializeApp(){},firestore(){return {collection(){return {doc(id){return {async get(){
       if(id==='private')throw {code:'permission-denied'};
       if(id==='network')throw {code:'unavailable'};
-      return {exists:id!=='missing',data:()=>({title:'Shared test game',description:'A multi-file game',isPublished:true,publishStatus:'complete',...(id==='edge'?{releaseId:'current',playUrl:${JSON.stringify(deliveryUrl)}}:{}),...(id==='legacy'?{htmlContent:'<h1>Legacy game</h1>'}:{fileManifest:${JSON.stringify(Object.keys(files).map(name => ({name})))}})})};
+      return {exists:id!=='missing',data:()=>({title:'Shared test game',description:'A multi-file game',isPublished:true,publishStatus:'complete',
+        screenshotUrls:id==='fixture'?[${JSON.stringify(screenshot)}]:[],
+        ...(id==='edge'?{releaseId:'current',playUrl:${JSON.stringify(deliveryUrl)}}:{}),...(id==='legacy'?{htmlContent:'<h1>Legacy game</h1>'}:{fileManifest:${JSON.stringify(Object.keys(files).map(name => ({name})))}})})};
     }}}}}}}};` }));
     await context.route('https://firebasestorage.googleapis.com/**', route => {
       storageRequests++;
@@ -58,6 +64,22 @@ const server = createServer((req, res) => {
     const play = page.getByRole('button', {name:'Play game',exact:true});
     await play.waitFor();
     assert.match(page.url(), /ai-games\/\?gameId=fixture$/);
+    const url = 'https://gamesp.xyz/ai-games/?gameId=fixture';
+    const title = 'Shared test game | Alt Games Portal';
+    assert.equal(await page.title(), title);
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), url);
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), url);
+    for (const [prefix, attribute] of [['og','property'], ['twitter','name']]) {
+      const meta = key => page.locator(`meta[${attribute}="${prefix}:${key}"]`).getAttribute('content');
+      assert.equal(await meta('title'), title);
+      assert.equal(await meta('description'), 'A multi-file game');
+      assert.equal(await meta('image'), screenshot);
+      assert.equal(await meta('image:alt'), 'Game preview for Shared test game');
+    }
+    assert.equal(await page.locator('meta[property="og:image:width"]').count(), 0);
+    await page.evaluate(() => Object.defineProperty(navigator, 'share', {value: async data => { window.shared = data; }}));
+    await page.locator('#share').click();
+    assert.deepEqual(await page.evaluate(() => window.shared), {title, url});
     assert.equal(await page.locator('#android-download').isVisible(), false);
     await play.click();
     await page.frameLocator('iframe').getByText('Game is running',{exact:true}).waitFor();
@@ -84,9 +106,11 @@ const server = createServer((req, res) => {
       await page.goto(`${base}/ai-games/?gameId=${id}`);
       await page.getByRole('heading',{name:title,exact:true}).waitFor();
       assert.equal(await page.getByRole('button',{name:'Try again'}).isVisible(),retry);
+      assert.equal(await page.locator('link[rel="canonical"], meta[property="og:url"]').count(), 0);
     }
     await page.goto(`${base}/ai-games/?gameId=legacy`);
     await play.click();
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://gamesp.xyz/images/social-preview-2026.png');
     await page.frameLocator('iframe').getByText('Legacy game',{exact:true}).waitFor();
     const beforeEdge = storageRequests;
     await page.goto(`${base}/ai-games/?gameId=edge`);

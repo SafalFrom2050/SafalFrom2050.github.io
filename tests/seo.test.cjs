@@ -4,6 +4,7 @@ const { ORIGIN, read, clean, json, fill, escape } = require('../scripts/site');
 const {prepare} = require('../scripts/generate-game-pages');
 const {games} = prepare(JSON.parse(read('scripts/games-cache.json')));
 const {tips} = require('../scripts/game-notes.json');
+const app = JSON.parse(read('favicons/site.webmanifest'));
 
 function locations(file) {
     const xml = read(file);
@@ -24,6 +25,57 @@ function locations(file) {
 function page(route) {
     return read(route.slice(1) + (route.endsWith('/') ? 'index.html' : ''));
 }
+
+function checkMetadata(html, route) {
+    const head = html.slice(0, html.indexOf('</head>'));
+    const titles = Array.from(head.matchAll(/<title>([^<]+)<\/title>/g), m => m[1]);
+    assert.equal(titles.length, 1, route);
+    const [title] = titles;
+    assert.equal(title.split(app.name).length, 2, route + ' should contain the brand once');
+    const meta = new Map();
+    for (const [,key,value] of head.matchAll(/<meta (?:property|name)="([^"]+)"\s+content="([^"]*)">/g)) {
+        assert.ok(!meta.has(key), 'Duplicate ' + key + ' at ' + route);
+        meta.set(key, value);
+    }
+    assert.ok(meta.get('description'), route);
+    assert.equal(meta.get('og:site_name'), app.name, route);
+    assert.match(meta.get('og:image'), /^https:\/\//, route);
+    for (const prefix of ['og', 'twitter']) {
+        assert.equal(meta.get(prefix + ':title'), title, route);
+        assert.equal(meta.get(prefix + ':description'), meta.get('description'), route);
+        assert.equal(meta.get(prefix + ':image'), meta.get('og:image'), route);
+    }
+    const game = route.startsWith('/game/');
+    assert.equal(meta.get('twitter:card'), game ? 'summary' : 'summary_large_image', route);
+    if (!game) {
+        assert.equal(meta.get('application-name'), app.name, route);
+        assert.ok(meta.get('og:image:alt'), route);
+        assert.equal(meta.get('twitter:image:alt'), meta.get('og:image:alt'), route);
+    }
+    assert.match(head, /<link rel="manifest" href="\/favicons\/site.webmanifest">/, route);
+    return {title, meta};
+}
+
+test('homepage, search identity and installed app share one brand', () => {
+    const html = page('/');
+    const {title, meta} = checkMetadata(html, '/');
+    assert.equal(title, 'Alt Games Portal | Play Free Online Games');
+    assert.equal(app.name, 'Alt Games Portal');
+    assert.equal(app.short_name, 'Alt Games');
+    assert.equal(meta.get('apple-mobile-web-app-title'), app.short_name);
+    assert.equal(meta.get('theme-color'), app.theme_color);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1])['@graph'];
+    const site = graph.find(item => item['@type'] === 'WebSite');
+    const org = graph.find(item => item['@type'] === 'Organization');
+    assert.equal(site.name, app.name);
+    assert.equal(site.alternateName, app.short_name);
+    assert.equal(escape(site.description), meta.get('description'));
+    assert.equal(org.name, app.name);
+    assert.equal(site.publisher['@id'], org['@id']);
+    const player = page('/ai-games/');
+    assert.ok(!checkMetadata(player, '/ai-games/').meta.has('og:url'));
+    assert.doesNotMatch(player, /rel="canonical"/);
+});
 
 test('static links reach every game and every sitemap URL with consistent metadata', t => {
     const children = locations('sitemap.xml');
@@ -47,13 +99,12 @@ test('static links reach every game and every sitemap URL with consistent metada
         const canonical = ORIGIN + route;
         const tags = [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)];
         assert.deepEqual(tags.map(tag => tag[1]), [canonical], route);
-        const og = html.match(/property="og:url" content="([^"]+)"/);
-        if (og) assert.equal(og[1], canonical, route);
+        const {title:pageTitle, meta} = checkMetadata(html, route);
+        assert.equal(meta.get('og:url'), canonical, route);
         assert.doesNotMatch(html, /noindex|%%[A-Z_]+%%|{{(?:#if )?\w+}}|\/game\/?\?id=|\/gameView\?id=/i, route);
-        const title = html.match(/<title[^>]*>([^<]+)<\/title>/)?.[1].trim().toLowerCase();
+        const title = pageTitle.trim().toLowerCase();
         assert.ok(title && !titles.has(title), `Duplicate/missing title at ${route} and ${titles.get(title)}`);
         titles.set(title,route);
-        assert.ok(/<meta name="description"\s+content="[^"]+">/.test(html), 'Missing description ' + route);
         const content = html.replace(/<(dialog|noscript|script|template)\b[^]*?<\/\1>/gi,'');
         assert.equal((content.match(/<h1\b/g) || []).length, 1, route);
         for (const block of html.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([^]*?)<\/script>/g)) {
@@ -61,6 +112,11 @@ test('static links reach every game and every sitemap URL with consistent metada
             for (const item of graph['@graph'] || [graph]) {
                 if (item['@type'] === 'BreadcrumbList') {
                     assert.equal(item.itemListElement.at(-1).item, canonical, route);
+                }
+                if (item['@type'] === 'BlogPosting') {
+                    assert.equal(meta.get('og:type'), 'article', route);
+                    assert.equal(meta.get('article:published_time'), item.datePublished, route);
+                    assert.equal(meta.get('og:image'), escape(item.image), route);
                 }
                 if (item['@type'] === 'VideoGame') {
                     assert.equal(item.url, canonical, route);

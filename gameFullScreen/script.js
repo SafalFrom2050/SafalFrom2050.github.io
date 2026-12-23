@@ -21,7 +21,8 @@ async function startGame() {
     if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Invalid URL');
     const frame = document.createElement('iframe');
     frame.src = url.href;
-    frame.title = document.title = game.name || 'Alt Games Portal';
+    frame.title = game.name || 'Classic game';
+    document.title = frame.title + ' | Alt Games Portal';
     frame.allowFullscreen = true;
     frame.id = 'gameFrame';
     document.getElementById('gameView').append(frame);

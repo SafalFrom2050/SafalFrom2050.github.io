@@ -149,10 +149,15 @@ export function stack(text, games, href, top = false) {
   return tile;
 }
 
+export function brandedTitle(title) {
+  const brand = document.querySelector('meta[property="og:site_name"]')?.content || 'Alt Games Portal';
+  return String(title).includes(brand) ? title : title + ' | ' + brand;
+}
+
 export function share(button, title, url) {
   button.onclick = async () => {
     try {
-      if (navigator.share) return await navigator.share({ title, url });
+      if (navigator.share) return await navigator.share({ title: brandedTitle(title), url });
       await navigator.clipboard.writeText(url);
       const notice = node('span', 'copied', 'Link copied');
       notice.setAttribute('role', 'status');

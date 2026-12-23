@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ROOT, ORIGIN, read, write, insert, escape, json, snippet, breadcrumbs } = require('./site');
+const { brandedTitle, cover, metadata, publisher } = require('./metadata');
 const { staticSitemap } = require('./generate_sitemap');
 
 function parseFrontmatter(text) {
@@ -43,7 +44,6 @@ function markdown(text) {
 function build() {
     const template = read('blog/template.html');
     const posts = [];
-    const publisher = {'@type':'Organization', name:'Alt Games Portal', url:ORIGIN + '/'};
     for (const file of fs.readdirSync(path.join(ROOT, 'blog/posts')).filter(file => file.endsWith('.md')).sort()) {
         const {data, content} = parseFrontmatter(read('blog/posts/' + file));
         const id = file.slice(0,-3);
@@ -53,16 +53,19 @@ function build() {
             throw new Error('Invalid blog metadata for ' + file);
         }
         const description = snippet(data.review || title);
-        const imageUrl = new URL(data.imageUrl || '/images/social-preview-2026.png', ORIGIN).href;
+        const imageUrl = new URL(data.imageUrl || cover, ORIGIN).href;
         const post = {id, ...data, url, imageUrl, description, snippet:description};
         const schema = {
             '@context':'https://schema.org', '@graph':[
                 {'@type':'BlogPosting', headline:title, description, image:imageUrl,
-                    datePublished:data.date, author:publisher, publisher, mainEntityOfPage:ORIGIN + url},
+                    datePublished:data.date, author:{'@id':publisher['@id']}, publisher, mainEntityOfPage:ORIGIN + url,
+                    isPartOf:{'@type':'Blog', url:ORIGIN + '/blog/'}},
                 breadcrumbs([['Home','/'],['Blog','/blog/'],[title,url]]).schema
             ]
         };
         const fields = {...Object.fromEntries(Object.entries(post).map(([key,value]) => [key,escape(value)])),
+            metadata:metadata({title:brandedTitle(title), description, url:ORIGIN + url, published:data.date,
+                image:imageUrl, imageAlt:data.imageAlt || (data.featuredGameId ? 'Game preview for ' + title : title)}),
             schema:json(schema), content:markdown(content)};
         const html = template.replace(/{{#if (\w+)}}([^]*?){{\/if}}/g, (_, key, block) => post[key] ? block : '')
             .replace(/{{(\w+)}}/g, (_, key) => fields[key] ?? '');

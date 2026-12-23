@@ -40,7 +40,8 @@ test('known URL creates iframe immediately, without SDK downloads or splash time
     const name = 'Jump & Run + Fun';
     const result = run('?' + new URLSearchParams({ id: 'game-1', url, name }));
     assert.equal(result.nodes.get('gameFrame').src, url);
-    assert.equal(result.context.document.title, name);
+    assert.equal(result.context.document.title, name + ' | Alt Games Portal');
+    assert.equal(result.nodes.get('gameFrame').title, name);
     assert.equal(result.nodes.get('loaderContainer').style.display, 'none');
     assert.equal(result.nodes.get('floatingControls').style.display, 'block');
     assert.deepEqual(result.scripts, []);

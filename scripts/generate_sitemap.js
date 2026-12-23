@@ -1,6 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { ROOT, ORIGIN, escape, read, write } = require('./site');
+const { pages } = require('./metadata');
 
 const chunkSize = 5000;
 function sitemap(file, paths, index = false) {
@@ -15,8 +16,7 @@ ${urls.join('\n')}
 
 function staticSitemap() {
     const posts = JSON.parse(fs.readFileSync(path.join(ROOT, 'blog/list.json'), 'utf8'));
-    const list = ['/', '/library/', '/ai-games/library/', '/bio/', '/about/', '/contact/', '/privacy/', '/terms/',
-        '/delete-account/', '/blog/', ...posts.map(post => post.url)];
+    const list = [...Object.keys(pages), ...posts.map(post => post.url)];
     sitemap('sitemap-static.xml', list);
 }
 

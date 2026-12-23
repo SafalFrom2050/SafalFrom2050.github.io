@@ -1,4 +1,4 @@
-import { share, score, node, harmonize } from '../js/catalog.js';
+import { brandedTitle, share, score, node, harmonize } from '../js/catalog.js';
 import { validId } from './artifact.mjs';
 import { createGameFrame, readPublishedGame } from './published-player.mjs';
 import { setupPlayerDisplay } from './player-display.mjs';
@@ -14,6 +14,37 @@ function excludeMissingGame() {
   meta.name = 'robots';
   meta.content = 'noindex';
   document.head.append(meta);
+}
+
+// The initial HTML is shared by all game IDs. Only describe a verified public game.
+function setGameMetadata(title, description, preview) {
+  const canonical = document.createElement('link');
+  canonical.rel = 'canonical';
+  canonical.href = 'https://gamesp.xyz/ai-games/?gameId=' + encodeURIComponent(id);
+  const socialUrl = document.createElement('meta');
+  socialUrl.setAttribute('property', 'og:url');
+  socialUrl.content = canonical.href;
+  document.head.append(canonical, socialUrl);
+
+  function social(field, value) {
+    for (const meta of document.head.querySelectorAll(`[property="og:${field}"], [name="twitter:${field}"]`)) {
+      meta.content = value;
+    }
+  }
+  document.title = brandedTitle(title);
+  social('title', document.title);
+  const snippet = description.trim().replace(/\s+/g, ' ') || `Play ${title}, a game made with Skyloop, in your browser.`;
+  document.querySelector('meta[name="description"]').content = snippet;
+  social('description', snippet);
+  if (preview) {
+    social('image', preview);
+    social('image:alt', 'Game preview for ' + title);
+    // The dimensions and MIME type in the fallback card describe the site artwork.
+    for (const field of ['width', 'height', 'type']) {
+      document.head.querySelector(`[property="og:image:${field}"]`)?.remove();
+    }
+  }
+  return canonical.href;
 }
 
 const display = setupPlayerDisplay({
@@ -73,16 +104,9 @@ async function load() {
       status('This game does not exist or is no longer published.');
       return;
     }
-    const title = typeof game.title === 'string' ? game.title : 'Untitled AI game';
+    const title = (typeof game.title === 'string' && game.title.trim()) || 'Untitled AI game';
     $('title').textContent = title;
-    document.title = `${title} | Alt Games Portal`;
     $('description').textContent = typeof game.description === 'string' ? game.description : '';
-    const canonical = document.createElement('link');
-    canonical.rel = 'canonical';
-    canonical.href = 'https://gamesp.xyz/ai-games/?gameId=' + encodeURIComponent(id);
-    document.head.append(canonical);
-    document.querySelector('meta[name="description"]').content = $('description').textContent.trim()
-      || 'Play ' + title + ', a game made with Skyloop, in your browser.';
     $('category').textContent = typeof game.category === 'string' ? game.category : 'AI game';
     const preview = Array.isArray(game.screenshotUrls) && game.screenshotUrls.find(value => {
       try { return typeof value === 'string' && new URL(value).protocol === 'https:'; } catch { return false; }
@@ -92,7 +116,8 @@ async function load() {
       $('preview').src = preview;
     }
     harmonize($('details'), preview);
-    share($('share'), title, canonical.href);
+    const url = setGameMetadata(title, $('description').textContent, preview);
+    share($('share'), title, url);
     const rating = score(game);
     if (rating) $('facts').append(rating);
     if (game.stats?.playCount != null) $('facts').append(node('span','',game.stats.playCount.toLocaleString() + ' plays'));

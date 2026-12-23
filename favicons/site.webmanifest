@@ -1,11 +1,14 @@
 {
-  "name": "alt games portal — Free HTML5 Browser Games",
-  "short_name": "alt games",
-  "description": "Play 10,000+ free HTML5 browser games online. Action, puzzle, racing, sports & AI-generated games — no downloads required.",
+  "name": "Alt Games Portal",
+  "short_name": "Alt Games",
+  "description": "Play 10,000+ free games in your browser with no downloads. Try arcade classics and games made with Skyloop, or create your own on Android.",
+  "lang": "en",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#050505",
-  "background_color": "#050505",
+  "theme_color": "#0D0F14",
+  "background_color": "#0D0F14",
   "categories": [
     "games",
     "entertainment"

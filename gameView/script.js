@@ -37,10 +37,10 @@ function showError() {
 function gameView(value, name) {
     const url = playableUrl(value);
     if (!url) throw new Error('Unsupported game URL');
-    document.title = name || 'Classic game';
     const frame = document.createElement('iframe');
     frame.id = 'gameFrame';
     frame.title = name || 'Classic game';
+    document.title = frame.title + ' | Alt Games Portal';
     frame.allowFullscreen = true;
     frame.setAttribute('allow', 'fullscreen; autoplay; gamepad');
     frame.src = url;

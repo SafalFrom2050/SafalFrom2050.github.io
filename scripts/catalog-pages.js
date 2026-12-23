@@ -1,4 +1,5 @@
 const { ORIGIN, read, write, escape, json, snippet, insert, fill, breadcrumbs } = require('./site');
+const { brand, brandedTitle, metadata, website } = require('./metadata');
 const { variants, tips } = require('./game-notes.json');
 const { picks } = require('../js/picks.js');
 const template = read('scripts/game-page-template.html');
@@ -71,9 +72,9 @@ function buildGame(game, group, index) {
         related.push(card(group[(index + offset + group.length) % group.length]));
     }
     const tip = tips[game.id];
-    const title = game.sameName ? `${game.label} – ${category} | Alt Games Portal` : `Play ${game.name} Online | Alt Games Portal`;
+    const title = brandedTitle(game.sameName ? `${game.label} – ${category}` : `Play ${game.name} Online`);
     const html = fill(template, {
-        TITLE:escape(title), SNIPPET:escape(snippet(description)), CANONICAL:url,
+        BRAND:escape(brand), TITLE:escape(title), SNIPPET:escape(snippet(description)), CANONICAL:url,
         IMAGE:escape(image), SCHEMA:json(schema), HEADER:header, FOOTER:footer, CRUMBS:trail.html,
         PLAYER:escape(game.url), ICON:escape(icon(game, 160)), NAME:escape(game.label),
         GENRE:escape(category), GENRE_URL:categoryPath, FACTS:facts(game),
@@ -99,23 +100,15 @@ const introductions = {
 function collectionPage(href, title, description, trail, content) {
     const url = ORIGIN + href;
     const schema = {'@context':'https://schema.org','@graph':[
-        {'@type':'CollectionPage', name:title, url, description, isPartOf:{'@id':ORIGIN + '/#website'}}, trail.schema
+        {'@type':'CollectionPage', name:title, url, description, isPartOf:website}, trail.schema
     ]};
     write(href.slice(1) + 'index.html', `<!DOCTYPE html>
 <html lang="en" data-agp="arcade">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>${escape(title)} | Alt Games Portal</title>
-  <meta name="description" content="${escape(description)}">
-  <link rel="canonical" href="${url}">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="${escape(title)}">
-  <meta property="og:description" content="${escape(description)}">
-  <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${ORIGIN}/images/social-preview-2026.png">
+${metadata({title:brandedTitle(title), description, url})}
   <script type="application/ld+json">${json(schema)}</script>
-  <link rel="icon" href="/images/favicon-rounded.png">
   <link rel="preload" as="font" href="/fonts/google-sans-flex/latin.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/portal.css">
