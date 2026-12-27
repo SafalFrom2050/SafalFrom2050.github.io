@@ -43,7 +43,34 @@ validated in-memory files. Acorn 8.18.0 is vendored with its MIT license to
 rewrite JavaScript imports using syntax locations. Closing either player
 destroys its frame and resources.
 
-The Firebase player offers temporary in-frame storage for game preferences.
+## Progress in this browser
+
+Skywake, Pocket Kaiju, Blackwater, Gravity Rushdown and Tiny World keep
+their checkpoints, unlocks, records and preferences in this browser profile
+on `gamesp.xyz`. The library and direct links use the same save for a game.
+Closing the browser or updating a game preserves that save. Clearing site
+data removes it. A shared browser profile also shares the save. Private
+browsing or blocked storage can limit it to the current session.
+
+The portal never uploads this progress or associates it with a user account.
+Submitting a guest score is a separate, optional action.
+
+`browser-save.mjs` binds a storage slot to the public ID of a validated
+release frame. Only the five listed titles can request a slot. Their entry
+modules transfer a MessagePort to the portal before reading game state.
+The portal checks the exact sandbox window, including the single nested game
+inside the score player. A game can read only its own initial record and
+send bounded JSON snapshots. The host chooses the storage key. No game
+can enumerate, read or clear the portal's other storage through the port.
+An older tab stops saving if another tab changed or cleared its copy.
+
+Progress is sent at game checkpoints. Closing the player gives it a final
+opportunity to save. Reloads and browser exits rely on the latest checkpoint.
+Other games and the legacy Firebase fallback retain temporary in-frame storage.
+Neither camera access nor the sandbox permissions change.
+
+## Display and device support
+
 Games that require camera access can use their reviewed Cloudflare release or
 the Android app.
 This browser player does not emulate Android bridge APIs.
@@ -78,6 +105,8 @@ is not installed. Tests start an ephemeral local server and use public-data
 fixtures; they do not write to Firebase. They cover redirect/query retention,
 reloads, scripts and dynamic imports, styles, relative JSON reads, sandbox and
 storage isolation, closing the player, mobile overflow, legacy games, and errors.
+The suite also runs `browser-save.test.cjs` for reloads, new releases,
+leaderboard frames, save isolation, quota errors, denied access and two tabs.
 It also covers native fullscreen, simulated unsupported/rejected fullscreen,
 viewport rotation, scroll restoration, and Android-only download visibility.
 

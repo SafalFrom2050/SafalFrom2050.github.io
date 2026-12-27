@@ -1,4 +1,5 @@
 import { loadArtifact, validId } from './artifact.mjs';
+import { offerBrowserSave } from './browser-save.mjs';
 
 const playOrigin = 'https://skyloop-play-pilot.skyloop-shared-game-assets.workers.dev';
 
@@ -44,6 +45,7 @@ export async function createGameFrame(game, id, db) {
   frame.setAttribute('allow', `fullscreen; camera ${cameraOrigin || "'none'"}; microphone 'none'`);
   if (playUrl) {
     frame.src = playUrl;
+    if (!cameraOrigin) offerBrowserSave(frame, id, Boolean(game.guestScoreBoard));
   } else {
     const { playerDocument } = await import('./memory-player.mjs');
     const files = await loadArtifact(game, id, path => fetch(

@@ -3,6 +3,7 @@ import { validId } from '../ai-games/artifact.mjs';
 import { sharePath } from '../ai-games/share-link.mjs';
 import { createGameFrame, readPublishedGame } from '../ai-games/published-player.mjs';
 import { setupPlayerDisplay } from '../ai-games/player-display.mjs';
+import { flushBrowserSave } from '../ai-games/browser-save.mjs';
 
 const sheet = $('appModal');
 const player = $('modalPlayer');
@@ -16,7 +17,17 @@ if (sheet) {
   display = setupPlayerDisplay({
     player, toggle:$('expandPlayer'), close:$('exitPlayer'), background:[details, close]
   });
-  $('exitPlayer').onclick = () => sheet.close();
+  async function exitGame() {
+    const current = revision;
+    await flushBrowserSave(player.querySelector('iframe'));
+    if (current === revision && sheet.open) sheet.close();
+  }
+  $('exitPlayer').onclick = exitGame;
+  sheet.addEventListener('cancel', event => {
+    if (player.hidden) return;
+    event.preventDefault();
+    void exitGame();
+  });
   sheet.addEventListener('close', () => {
     revision++;
     void display.exit();
