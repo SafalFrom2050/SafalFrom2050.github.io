@@ -3,6 +3,7 @@ import { validId } from './artifact.mjs';
 import { sharePath } from './share-link.mjs';
 import { createGameFrame, readPublishedGame } from './published-player.mjs';
 import { setupPlayerDisplay } from './player-display.mjs';
+import { flushBrowserSave } from './browser-save.mjs';
 
 const $ = id => document.getElementById(id);
 const id = document.body.dataset.gameId || new URL(location.href).searchParams.get('gameId');
@@ -64,6 +65,7 @@ const platform = navigator.userAgentData?.platform || navigator.userAgent;
 $('android-download').hidden = !/android/i.test(platform);
 
 async function closePlayer() {
+  await flushBrowserSave($('frame-host').querySelector('iframe'));
   await display.exit();
   $('frame-host').replaceChildren();
   $('player').hidden = true;

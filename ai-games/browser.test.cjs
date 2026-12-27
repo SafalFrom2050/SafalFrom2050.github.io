@@ -260,6 +260,7 @@ const server = createServer((req, res) => {
     assert.equal(await androidPage.locator('#android-download').getAttribute('href'),'https://play.google.com/store/apps/details?id=dif.instantgames');
     await androidPage.close();
     assert.deepEqual(errors,[]);
+    await require('./browser-save.test.cjs')(browser, base);
     console.log('PASS: share routes, library filters and history, player isolation, game resources, native fullscreen, fallback expansion, rotation, scroll restoration, Android CTA, errors, legacy HTML');
   } finally { await browser?.close(); server.close(); }
 })().catch(error=>{console.error(error);server.close();process.exitCode=1;});
