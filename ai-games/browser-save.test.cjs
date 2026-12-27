@@ -6,6 +6,7 @@ module.exports = async function testBrowserSaves(browser, base) {
   const context = await browser.newContext();
   const first = 'gw7TEG3FwHeL9UfPDfOt';
   const second = 'VAIiWJDXlnauOyoJEDf1';
+  const racing = 'OWwfxDdB9THjaTaM8hXG';
   const slot = id => 'alt-games:progress:v1:' + id;
   const origin = 'https://skyloop-play-pilot.skyloop-shared-game-assets.workers.dev';
   const errors = [];
@@ -57,7 +58,7 @@ module.exports = async function testBrowserSaves(browser, base) {
     const frame = page.frames().find(f => f.url().includes('/play/') &&
       (releaseId !== 'scored' || f.url().endsWith('?skyloop=game')));
     assert(frame);
-    if (register && [first, second].includes(id)) {
+    if (register && [first, second, racing].includes(id)) {
       await frame.waitForFunction(() => window.responses[0]?.type === 'ready');
     }
     return frame;
@@ -109,6 +110,20 @@ module.exports = async function testBrowserSaves(browser, base) {
     assert.equal(await read(a, first), newer);
     assert.equal(await read(a, second), '{"gold":91}');
     assert.equal((await ready(await play(a, second, 'scored'))).value, '{"gold":91}');
+    const drive = await play(a, racing, 'scored');
+    const fresh = await ready(drive);
+    assert.equal(fresh.value, null);
+    assert.equal(fresh.limit, 524288);
+    const album = JSON.stringify({ stamps: 255, cards: Array(11).fill('X'.repeat(30000)) });
+    await write(drive, album);
+    await checkpoint(a);
+    assert.equal(await read(a, racing), album);
+    await write(drive, JSON.stringify({ cards: ['Y'.repeat(fresh.limit)] }));
+    await checkpoint(a);
+    await a.reload();
+    assert.equal((await ready(await play(a, racing, 'scored'))).value, album);
+    assert.equal(await read(a, first), newer);
+    assert.equal(await read(a, second), '{"gold":91}');
     await a.evaluate(() => document.getElementById('host').replaceChildren());
     assert.equal(await a.locator('.browser-save').count(), 0);
     for (const [id, registered] of [['other', true], [first, false]]) {
