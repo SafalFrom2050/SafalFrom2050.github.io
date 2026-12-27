@@ -1,4 +1,4 @@
-// Only the five games with a reviewed save format can request a slot.
+// Only games with a reviewed save format can request a slot.
 // The shell chooses both the slot and the quota. Nothing here is an account ID.
 const limits = new Map([
   ['gw7TEG3FwHeL9UfPDfOt', 65536],   // Skywake
@@ -6,6 +6,7 @@ const limits = new Map([
   ['VAIiWJDXlnauOyoJEDf1', 65536],   // Blackwater
   ['kB8vPhk1m5VxkAyQlzQH', 1048576], // Gravity Rushdown, including replay ghosts
   ['lDbCE44NU8flA1BEWp30', 65536],   // Tiny World
+  ['OWwfxDdB9THjaTaM8hXG', 524288],  // Sundial GT, including up to 11 postcard thumbnails
 ]);
 const sessions = new WeakMap();
 const request = 'alt-games:progress:v1';
