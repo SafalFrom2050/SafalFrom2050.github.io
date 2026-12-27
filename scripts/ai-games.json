@@ -192,6 +192,12 @@
     "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FV86qkbAd53IIMpNqxb00%2Fcodex-wgp-be99918c31751310696458c3d911202b336c3ddfe0bb6ea1eb0a28fe5da925a8-relea_d8098404-7cb6-4f94-9f62-407c94ac6561.png?alt=media"
   },
   {
+    "id": "VAIiWJDXlnauOyoJEDf1",
+    "title": "Blackwater",
+    "description": "Sail from Marigold into four seas and chart 30 islands. Trade cargo, dive for treasure and turn a small boat into a warship. Find the Three Keys and face the Kraken, or take a Powder Run contract to race through gates and fire broadsides for points. Your voyage lasts until you close the web player.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FVAIiWJDXlnauOyoJEDf1%2Farcade-blackwater-5dd62302abce80edf6360d696b60015c69c1-update_839f878e-560d-4a81-9b74-f6ec364ced94.png?alt=media"
+  },
+  {
     "id": "YK8ygRpxXOh71tqwqftQ",
     "title": "Marmalade Moto",
     "description": "Race Pip across twelve rooftop jumps to the seaside parade, squeezing the scooter springs and firing a soda jet to catch all 36 oranges.",
@@ -246,16 +252,34 @@
     "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FgbIX9sjIZjewJL3K7Vbi%2FgFKDEX2cOjFFQl4drC1E_be1bd8a1-2fb7-4675-a655-5d100afda68a.png?alt=media"
   },
   {
+    "id": "gw7TEG3FwHeL9UfPDfOt",
+    "title": "Skywake",
+    "description": "Skim the river on dragon wings, dive under stone bridges and climb to Haven, a village on a migrating sky whale. Rescue hatchlings, discover five dragon breeds and challenge three guardians. Race Kite through 12 rings in River Rush for a high score. Your flight progress lasts until you close the web player.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2Fgw7TEG3FwHeL9UfPDfOt%2Farcade-skywake-b6d89c2246fc166c8017ed18611e98efd805-update_cd6a01d9-8ee6-41ac-a46a-cb45c388a68e.png?alt=media"
+  },
+  {
     "id": "h5stbIDC5eZptJNC2tIY",
     "title": "Apex Ridge: Sky Rings",
     "description": "Pilot a nimble low-poly glider through 20 glowing sky rings across a procedural alpine mountain range while riding thermals and managing boost.",
     "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2Fh5stbIDC5eZptJNC2tIY%2FovYxwhUlComdvegIZ7oD_4e8e4aa9-9ce8-4006-bfb4-7ac8383cbb1b.png?alt=media"
   },
   {
+    "id": "hcutqrYYDhJDmCvGlgLU",
+    "title": "Pocket Kaiju",
+    "description": "Start smaller than a scooter and grow into a 76-metre monster. Drag on Stomp to steer Mochi through nine cities, crack bridges and send towers tumbling into each other. Take on the city guardians, hunt for souvenirs or chase a high score in 75s Rush. Your collection resets when you close the web player.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FhcutqrYYDhJDmCvGlgLU%2Farcade-pocket-kaiju-0a634e6bd22ca629a66ea277af8fc4a9ef52-update_0f5a288f-eb7c-491f-bdc7-28d755d53eb9.png?alt=media"
+  },
+  {
     "id": "i5FIRk63ywcPZiLCFJpA",
     "title": "JLPT N3 Kanji Pop",
     "description": "Master JLPT N3 vocabulary by matching Kanji with their correct readings and meanings in this fast-paced word bubble game.",
     "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_games%2FU4XFFYb6LtSI4MVdzNDxFOp5oO73%2F1775339152545_preview.jpg?alt=media"
+  },
+  {
+    "id": "kB8vPhk1m5VxkAyQlzQH",
+    "title": "Gravity Rushdown",
+    "description": "Ride eight mountains with 143 jumps and 24 hidden trails. Hold Pump on the approach, release at the arrows and tap Flip at takeoff. Race your ghost, earn 25 medals or link tricks and clean landings in Air Jam on Wolfspine. Medals and ghosts last until you close the web player.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FkB8vPhk1m5VxkAyQlzQH%2Farcade-gravity-rushdown-62edb31d069e0ccbae70200827d3f1bdd716-update_5f8daa02-317d-47c3-ba40-cfb959ba76ae.png?alt=media"
   },
   {
     "id": "kLmOmwSBZXqQAk29DGqP",
@@ -268,6 +292,12 @@
     "title": "Cinderline",
     "description": "Race a hoverboard through a volcanic refinery in this 3D downhill time trial. Jump broken track, dodge moving barriers, and grab mint charge cells to boost. Finish all three sectors to earn medals and race your personal-best ghost.",
     "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FkORdZ3zh3yapbeEqTZ59%2Fcinderline_cover_f20f65d1b1d0daa8.png?alt=media"
+  },
+  {
+    "id": "lDbCE44NU8flA1BEWp30",
+    "title": "Tiny World",
+    "description": "You’re Moss, a centimetre-tall explorer. Follow a ladybird’s mysterious letter through the clover, build a shelter and ride a beetle. Ring the Sunbell to unlock a second chapter, or steer a dragonfly through Ring Rush for a high score. Story progress lasts until you close the web player.",
+    "image": "https://firebasestorage.googleapis.com/v0/b/dif-instantgames.appspot.com/o/ai_game_media%2FlDbCE44NU8flA1BEWp30%2Farcade-tiny-world-37ef4dc330bd9d015bef7a973d5ddfa04eb0-update_3f1c1de1-3179-42ca-856e-af4382b2ee11.png?alt=media"
   },
   {
     "id": "oVXfHVxRFo55saZAqoKj",
