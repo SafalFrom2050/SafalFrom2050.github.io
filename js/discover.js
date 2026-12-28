@@ -3,6 +3,7 @@ import { picks } from './picks.js';
 import { openPreview } from './preview.js';
 import { sharePath } from '../ai-games/share-link.mjs';
 import { shareIds } from '../ai-games/share-ids.mjs';
+import { validId } from '../ai-games/artifact.mjs';
 
 const page = document.body.dataset.page;
 const home = page === 'classic';
@@ -24,13 +25,13 @@ const preview = studio ? game => {
   if (shareIds.has(game.id) && !history.state?.libraryPreview) {
     history.replaceState({...history.state, libraryPreview:url.href}, '', sharePath(game.id));
   }
-  openPreview(game, database());
+  openPreview(game, database(), () => library?.withdraw(game.id));
 } : null;
 const options = () => libraryUrl().searchParams;
 const random = games => games[Math.floor(Math.random() * games.length)];
 let categoryMap = {};
 let genrePaths = {};
-let aiGames = [];
+let library;
 let version = 0;
 let ready;
 let queue = [];
@@ -82,7 +83,7 @@ async function listedAI(limit) {
   const games = [];
   result.forEach(doc => {
     const data = doc.data();
-    if (data.isPublished === true && data.publishStatus === 'complete') {
+    if (validId(doc.id) && data.isPublished === true && data.publishStatus === 'complete') {
       games.push({id:doc.id, title:data.title, category:data.category, stats:data.stats,
         imageUrl:data.screenshotUrls?.[0], isPortrait:data.isPortrait});
     }
@@ -136,18 +137,21 @@ function genreRail(list) {
 }
 const updateRail = genreRail($('genres'));
 
-function chips(active) {
+function chips(active, aiGames = []) {
   const list = $('genres');
   const cats = studio ? ['all', ...new Set(aiGames.map(g => g.category?.toLowerCase()).filter(Boolean))] : [...titles];
   if (active && !cats.includes(active)) cats.push(active);
   if (list.dataset.cats !== cats.join('|')) {
     list.dataset.cats = cats.join('|');
     list.replaceChildren(...cats.map((cat, i) => {
-      const btn = node('button', 'chip', label(cat));
+      const btn = node('button', 'chip', label(cat).replace(/\b3d\b/ig, '3D'));
       const emblem = node('span', 'emblem shape-' + (i % 6));
       btn.prepend(emblem);
       btn.dataset.cat = cat;
-      btn.addEventListener('click', () => navigate({cat: cat === 'all' && (home || studio) ? null : cat, q:null, sort:studio ? options().get('sort') : null}));
+      btn.addEventListener('click', () => navigate({
+        cat: cat === 'all' && (home || studio) ? null : cat,
+        q:studio ? search.value.trim() : null, sort:studio ? options().get('sort') : null
+      }));
       return btn;
     }));
   }
@@ -229,11 +233,19 @@ function ranking(games) {
 
 function wireSurprise(games) {
   $('surprise').disabled = !games.length;
-  $('surprise').onclick = () => {
-    const choice = random(games);
-    if (studio) preview(choice);
-    else location.assign(classicUrl(choice.id));
-  };
+  $('surprise').onclick = () => location.assign(classicUrl(random(games).id));
+}
+
+function aiGenres(games, cat) {
+  chips(cat, games);
+  if ($('catalog').hidden) return;
+  categoryMap = Object.create(null);
+  for (const game of games) {
+    if (game.imageUrl && game.category) (categoryMap[game.category.toLowerCase()] ??= []).push(game);
+  }
+  for (const key of Object.keys(categoryMap)) if (categoryMap[key].length < 3) delete categoryMap[key];
+  $('catalog').hidden = !Object.keys(categoryMap).length;
+  if (!$('catalog').hidden) categories();
 }
 
 async function classics(cat, q, top, revision) {
@@ -274,10 +286,15 @@ async function render() {
   const cat = params.get('cat')?.toLowerCase() || 'all';
   const q = params.get('q')?.trim() || '';
   const sort = params.get('sort');
+  if (studio) {
+    search.value = q;
+    library.render({cat,q,sort});
+    return;
+  }
   chips(cat);
   if (!home) {
     search.value = q;
-    $('catalog').hidden = Boolean(q || params.has('cat') || (!studio && sort));
+    $('catalog').hidden = Boolean(q || params.has('cat') || sort);
     $('resultsInfo').textContent = '';
     more.hidden = true;
   } else {
@@ -295,43 +312,12 @@ async function render() {
     showBatch();
     return;
   }
-  const keepInitial = !studio && !home && !q && cat === 'all' && !sort && grid.querySelector('.tile') && revision === 1;
+  const keepInitial = !home && !q && cat === 'all' && !sort && grid.querySelector('.tile') && revision === 1;
   grid.setAttribute('aria-busy', 'true');
   if (!keepInitial) grid.replaceChildren(...Array.from({length:6}, () => node('li','skeleton')));
   $('surprise').disabled = true;
   try {
-    if (studio) {
-      if (!aiGames.length) aiGames = await listedAI(100);
-      if (revision !== version) return;
-      chips(cat);
-      const order = ['latest','rating'].includes(sort) ? sort : 'popular';
-      $('sort').value = order;
-      const games = aiGames.filter(g => (cat === 'all' || g.category?.toLowerCase() === cat) &&
-        [name(g), g.category].join(' ').toLowerCase().includes(q.toLowerCase()));
-      const popular = (a,b) => (b.stats?.playCount || 0) - (a.stats?.playCount || 0);
-      if (order === 'popular') games.sort(popular);
-      if (order === 'rating') games.sort((a,b) => (b.stats?.averageRating || 0) - (a.stats?.averageRating || 0));
-      const discovery = !q && cat === 'all' && games.length > 6;
-      $('spotlight').hidden = !discovery;
-      if (discovery) {
-        const highlights = games.filter(g => g.imageUrl).slice(0,6);
-        carousel(highlights, preview);
-        ranking([...games].sort(popular).filter(g => g !== highlights[0]));
-        title.textContent = {popular:'Popular games', latest:'New releases', rating:'Top rated'}[order];
-        if (!Object.keys(categoryMap).length) {
-          for (const cat of new Set(aiGames.map(g => g.category?.toLowerCase()).filter(Boolean))) {
-            const group = aiGames.filter(g => g.imageUrl && g.category?.toLowerCase() === cat);
-            if (group.length >= 3) categoryMap[cat] = group;
-          }
-        }
-        categories();
-      }
-      wireSurprise(games);
-      queue = games.slice();
-      showBatch();
-    } else {
-      await classics(cat, q, sort === 'top', revision);
-    }
+    await classics(cat, q, sort === 'top', revision);
   } catch {
     if (revision !== version) return;
     grid.removeAttribute('aria-busy');
@@ -363,7 +349,7 @@ if (home) {
     if (entry.isIntersecting) { observer.disconnect(); loadAI(); }
   }, {rootMargin:'480px'}).observe(row.parentElement);
 } else {
-  more.addEventListener('click', async () => {
+  if (!studio) more.addEventListener('click', async () => {
     if (queue.length) return showBatch(true);
     more.disabled = true;
     more.textContent = 'Loading…';
@@ -375,7 +361,7 @@ if (home) {
       status.textContent = 'The next games couldn’t load.';
     }
   });
-  const find = () => navigate({q:search.value.trim(), cat:null, sort:null});
+  const find = () => navigate(studio ? {q:search.value.trim()} : {q:search.value.trim(), cat:null, sort:null});
   search.form.addEventListener('submit', event => { event.preventDefault(); find(); });
   search.addEventListener('input', () => {
     clearTimeout(filterTimer);
@@ -389,8 +375,11 @@ if (home) {
     categories();
   });
   if (studio) {
-    $('sort').onchange = event => navigate({sort:event.target.value});
+    const { createLibrary } = await import('../ai-games/library/page.mjs');
+    library = createLibrary({preview, navigate, genres:aiGenres, fallback:() => listedAI(100)});
+    $('sort').onchange = event => navigate({sort:event.target.value, q:search.value.trim()});
     $('appModal').addEventListener('close', () => {
+      if ($('appModal').open) return;
       const url = libraryUrl();
       if (!url.searchParams.has('game')) return;
       if (history.state?.preview) history.back();

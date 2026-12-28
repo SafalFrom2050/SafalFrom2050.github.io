@@ -46,7 +46,7 @@ if (sheet) {
   window.addEventListener('pagehide', () => sheet.close());
 }
 
-export async function openPreview(item, connection) {
+export async function openPreview(item, connection, unavailable) {
   const current = ++revision;
   const id = item.id;
   const banner = details.querySelector('.banner');
@@ -76,6 +76,7 @@ export async function openPreview(item, connection) {
   }
   if (revision !== current) return;
   if (!game) {
+    unavailable?.();
     $('modalTitle').textContent = 'Game unavailable';
     message.textContent = 'This game is missing or no longer published.';
     return;
@@ -93,7 +94,9 @@ export async function openPreview(item, connection) {
   share($('share'), name(game), 'https://gamesp.xyz' + sharePath(id));
   $('share').disabled = false;
   const restricted = /Instagram|FBAN|FBAV/i.test(navigator.userAgent) && /iPad|iPhone|iPod/.test(navigator.userAgent);
-  play.disabled = restricted || !(game.playUrl || game.htmlContent || (game.storageBasePath && (game.fileManifest || game.files)));
+  const playable = game.playUrl || game.htmlContent || (game.storageBasePath && (game.fileManifest || game.files));
+  if (!playable) unavailable?.();
+  play.disabled = restricted || !playable;
   message.textContent = restricted ? 'Share this link and open it in Safari to play.' :
     play.disabled ? 'This game isn’t available to play here.' : '';
   play.onclick = async () => {

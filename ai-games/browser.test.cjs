@@ -156,6 +156,8 @@ const server = createServer((req, res) => {
     assert.equal(storageRequests, beforeEdge);
     const library = await context.newPage();
     library.on('pageerror', error => errors.push(error.message));
+    // Exercise the published Firestore fallback with the discovery service offline.
+    await library.route('https://*.cloudfunctions.net/**', route => route.abort());
     await library.emulateMedia({reducedMotion:'reduce'});
     await library.addInitScript(game => {
       // The library may have cached cards from before the migration.
@@ -194,8 +196,9 @@ const server = createServer((req, res) => {
     assert.equal(await library.locator('#modalPlayer iframe').count(), 0);
     assert.equal(edgeOpens, 3);
     assert.equal(storageRequests, beforeEdge);
-    await library.locator('#grid .tile').first().waitFor();
-    assert.equal(await library.locator('#grid .tile').count(), 1);
+    await library.locator('#justBuilt .tile').first().waitFor();
+    assert.equal(await library.locator('#justBuilt .tile').count(), 1);
+    assert.equal(await library.locator('#grid .tile').count(), 0);
     // Rendering a short page must not consume the pool of playable games.
     await library.locator('[data-cat="puzzle"]').click();
     await library.locator('#surprise').click();
@@ -260,6 +263,7 @@ const server = createServer((req, res) => {
     assert.equal(await androidPage.locator('#android-download').getAttribute('href'),'https://play.google.com/store/apps/details?id=dif.instantgames');
     await androidPage.close();
     assert.deepEqual(errors,[]);
+    await require('./library/browser.test.cjs')(browser, base);
     await require('./browser-save.test.cjs')(browser, base);
     console.log('PASS: share routes, library filters and history, player isolation, game resources, native fullscreen, fallback expansion, rotation, scroll restoration, Android CTA, errors, legacy HTML');
   } finally { await browser?.close(); server.close(); }

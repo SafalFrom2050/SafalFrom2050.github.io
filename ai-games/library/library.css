@@ -1,0 +1,71 @@
+/* Keep the library independent of the two-column Classics chart. */
+.ai-spot .bar { margin-block-end: .75rem; }
+#collections {
+  display: flex;
+  padding: .25rem;
+  border-radius: 2rem;
+  background: var(--agp-surface);
+}
+#collections .pill { color: var(--agp-secondary); background: transparent; }
+#collections .pill[aria-pressed=true] { color: white; background: var(--agp-action); font-weight: 800; }
+#rotation { margin-inline-start: auto; }
+:is(.ai-spot, .library-actions) .circle { background: var(--agp-surface); color: var(--agp-secondary); }
+:is(.ai-spot, .library-actions) .circle:hover, #collections .pill[aria-pressed=false]:hover { background: var(--agp-highest); color: white; }
+#featured {
+  display: flex;
+  position: relative;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: var(--agp-hero-radius);
+}
+.ai-slide { flex: 0 0 100%; scroll-snap-align: start; }
+.ai-spot .feature {
+  min-block-size: clamp(14rem, 35cqi, 25rem);
+  height: 100%;
+  touch-action: manipulation;
+  padding: clamp(1.25rem, 4cqi, 3rem);
+}
+.ai-spot .feature:focus-visible { outline-offset: -5px; }
+.ai-spot .feature .cover { object-position: center 38%; }
+.ai-spot .feature::after { background: linear-gradient(0deg, #050b1df5, #050b1d80 42%, transparent 90%); }
+.ai-spot .feature-title strong { max-inline-size: 26ch; font-size: clamp(1.4rem, 4.6cqi, 3.25rem); }
+.library-actions { display: flex; align-items: center; gap: 1rem; margin-block-start: 1rem; }
+#slideControls { display: flex; align-items: center; gap: .5rem; }
+#previousSlide .glyph { transform: rotate(180deg); }
+#slides .dot { inline-size: clamp(1.5rem, 4.4vw, 2.75rem); min-inline-size: 1.5rem; }
+#slides .dot::before { background: var(--agp-muted); }
+#slides .dot[aria-pressed=true]::before { inline-size: 78%; background: var(--agp-accent); }
+#surprise { margin-inline-start: auto; border-radius: 2rem; }
+#justBuilt { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .875rem; }
+#justBuilt .tile {
+  display: flex;
+  align-items: center;
+  padding: .75rem;
+  height: 100%;
+  background: var(--agp-surface);
+}
+#justBuilt .icon { inline-size: clamp(3.75rem, 7vw, 5.5rem); flex: none; }
+.shelf h2 .glyph { color: var(--agp-accent); }
+#shelfStatus:empty { display: none; }
+
+@media (max-width: 32rem) {
+  #collections .pill { padding-inline: .8rem; font-size: .87rem; }
+  :is(.ai-spot, .library-actions) .circle { inline-size: 2.5rem; min-block-size: 2.5rem; }
+  #slides { flex-wrap: wrap; }
+  #slideControls { gap: .25rem; }
+}
+@media (max-width: 49rem) {
+  #justBuilt { grid-template-columns: 1fr; gap: .625rem; }
+  #justBuilt .tile { padding: .625rem .8rem; }
+  .library-actions { flex-direction: column; margin-block-start: .5rem; }
+  #surprise { inline-size: 100%; border-radius: 1.5rem; }
+}
+@media (max-width: 37.49rem) {
+  .library-head h1 { font-size: clamp(1.4rem, 7vw, 2rem); }
+  .sort select { padding-inline: .75rem .25rem; font-size: .85rem; }
+}
+@media (max-width: 23.5rem) {
+  #collections .pill { padding-inline: .55rem; font-size: .78rem; }
+}

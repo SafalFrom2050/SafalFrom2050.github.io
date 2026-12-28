@@ -8,6 +8,7 @@ exclude:
   - blog/template.html
   - ai-games/artifact.test.mjs
   - ai-games/browser.test.cjs
+  - ai-games/library/browser.test.cjs
   - package.json
   - package-lock.json
   - README.md

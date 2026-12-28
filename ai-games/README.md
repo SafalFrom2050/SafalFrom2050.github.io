@@ -20,6 +20,23 @@ Use the full workflow dispatch for an immediate refresh. A withdrawn preview
 may remain visible until the next build or in a social platform's cache.
 The player always rechecks publication before making the game playable.
 
+## Browsing the library
+
+The library opens in Fresh order. The public `listAiGames` feed provides
+ordered pages for Fresh and Most Played, plus a separate relevance ranking
+for Popular Now. The existing `?sort=popular`, `?sort=latest` and
+`?sort=rating` links still work with `q` and `cat`. On an initial connection
+failure the library can use the published Firestore listing. Later pages
+retry the same cursor.
+
+The public `getAiGameShowcase` selections take priority over Just Built,
+Popular Now and the remaining Fresh results. The library shows recent games
+under New while Featured is empty or unavailable. A slow response never
+blocks browsing. The carousel supports swiping, arrow keys and a pause
+button. Automatic rotation is off when reduced motion is requested.
+
+## Playing a game
+
 The page reads the public `ai_games` document and displays complete,
 published games. The share page and library open the exact versioned `playUrl`
 advertised for each game. Ordinary games run in an opaque sandbox. Vitreous

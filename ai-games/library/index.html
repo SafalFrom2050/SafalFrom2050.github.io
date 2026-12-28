@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="/css/portal.css">
   <script defer src="/js/logo.js"></script>
   <link rel="stylesheet" href="/ai-games/style.css">
+  <link rel="stylesheet" href="/ai-games/library/library.css">
   <script defer src="/js/analytics.js"></script>
   <script defer src="/js/app-promo.js"></script>
   <script defer src="/cookiePopUp.js"></script>
@@ -68,23 +69,39 @@
         <input type="search" id="gameSearch" name="q" placeholder="Search AI games" enterkeyhint="search">
       </form>
     </search>
-    <label class="sort"><span class="sr">Sort AI games</span><select id="sort"><option value="popular">Popular</option><option value="latest">Newest</option><option value="rating">Top rated</option></select></label>
+    <label class="sort"><span class="sr">Sort AI games</span><select id="sort"><option value="fresh">Fresh</option><option value="popular">Most Played</option><option value="latest">Newest</option><option value="rating">Top rated</option></select></label>
   </div>
-  <div class="filter-row"><div id="genres" class="chips" role="group" aria-label="Filter by genre"></div><button class="surprise" id="surprise" type="button"><span>Surprise me<small>Play a random game</small></span><span class="dice"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#dice"/></svg></span></button></div>
-  <div id="spotlight" class="highlights ai-spot" hidden>
-    <div class="carousel">
-      <div id="featured">
-
+  <div class="filter-row"><div id="genres" class="chips" role="group" aria-label="Filter by genre"></div></div>
+  <section id="spotlight" class="carousel ai-spot" aria-roledescription="carousel" aria-label="AI game highlights" hidden>
+    <div class="bar">
+      <h2 id="collectionTitle"></h2>
+      <div id="collections" role="group" aria-label="Choose collection" hidden>
+        <button type="button" class="pill" id="primaryView" aria-controls="featured">Featured</button>
+        <button type="button" class="pill" id="editorsView" aria-controls="featured">Editor’s Picks</button>
       </div>
-      <div id="slides" class="slides" role="group" aria-label="Choose featured game"></div>
+      <button type="button" id="rotation" class="circle" aria-label="Pause slideshow" hidden></button>
     </div>
-    <section class="chart">
-      <div class="bar"><h2><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#chart"/></svg>Top AI games</h2></div>
-      <ol id="ranked" role="list"></ol>
-    </section>
+    <div id="featured"></div>
+    <span class="sr" id="slideStatus" role="status"></span>
+  </section>
+  <div class="library-actions">
+    <div id="slideControls" role="group" aria-label="Slideshow controls" hidden>
+      <button type="button" class="circle" id="previousSlide" aria-label="Previous game" aria-controls="featured"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#next"/></svg></button>
+      <div id="slides" class="slides" role="group" aria-label="Choose game"></div>
+      <button type="button" class="circle" id="nextSlide" aria-label="Next game" aria-controls="featured"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#next"/></svg></button>
+    </div>
+    <button class="surprise" id="surprise" type="button" disabled><span>Surprise Me<small>Play a random game</small></span><span class="dice"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#dice"/></svg></span></button>
   </div>
+  <section class="shelf" hidden>
+    <div class="bar"><h2>Just Built</h2></div>
+    <ul class="games" id="justBuilt" role="list"></ul>
+  </section>
+  <section class="shelf" hidden>
+    <div class="bar"><h2><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#chart"/></svg>Popular Now</h2></div>
+    <ol class="games" id="popularNow" role="list"></ol>
+  </section>
   <section id="results" class="shelf">
-    <div class="bar"><h2 id="shelfTitle">All games</h2><span id="resultsInfo" role="status"></span></div>
+    <div class="bar"><h2 id="shelfTitle">More Fresh Games</h2><span id="resultsInfo" role="status"></span></div>
     <div id="shelfStatus" role="status"></div>
     <ul id="grid" class="games" role="list"></ul>
     <noscript><ul class="genre-list">

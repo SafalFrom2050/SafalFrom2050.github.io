@@ -82,17 +82,18 @@ export function card(game, onOpen, rank = 0) {
   return item;
 }
 
-export function feature(game, onOpen) {
+export function feature(game, onOpen, eager = true) {
   const button = action(game, 'feature', onOpen);
   button.setAttribute('aria-label', (onOpen ? 'Preview ' : 'Play ') + name(game));
   const title = node('span', 'feature-title');
   const facts = [genre(game)];
-  if (game.stats?.playCount) facts.push(game.stats.playCount.toLocaleString() + ' plays');
+  const plays = game.stats?.playCount;
+  if (plays) facts.push(plays.toLocaleString() + (plays === 1 ? ' play' : ' plays'));
   title.append(node('small', '', facts.join(' · ')), node('strong', '', name(game)));
   const play = node('span', 'play');
   play.innerHTML = icon('play');
-  const art = image(game, 'cover', 1200, true);
-  art.fetchPriority = 'high';
+  const art = image(game, 'cover', 1200, eager);
+  if (eager) art.fetchPriority = 'high';
   button.append(art, title, play);
   const rating = score(game);
   if (rating) button.append(rating);
