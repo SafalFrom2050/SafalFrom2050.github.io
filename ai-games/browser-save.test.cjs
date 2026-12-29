@@ -13,6 +13,7 @@ module.exports = async function testBrowserSaves(browser, base) {
     ['DvULMItGteWqvFp2pHXw', 65536], // Ironbloom
     ['fOlIpulVvK24N2oDJXdY', 65536], // Emberwild
     ['tbjUILYp0Ds0f44yITHQ', 65536], // Orbit Blitz
+    ['GUSB3w7nySYECmc7au5P', 262144], // Stormback, campaign and Quick Ride
   ]);
   const slot = id => 'alt-games:progress:v1:' + id;
   const origin = 'https://skyloop-play-pilot.skyloop-shared-game-assets.workers.dev';
