@@ -20,7 +20,7 @@ module.exports = async function testBrowserSaves(browser, base) {
   context.setDefaultTimeout(5000);
   await context.route(base + '/progress-test', route => route.fulfill({
     contentType: 'text/html',
-    body: '<div class="controls"><button>Close</button><button>Expand</button></div><div id="host"></div>'
+    body: '<link rel="stylesheet" href="/ai-games/style.css"><div class="controls"><button>Close</button><button>Expand</button></div><div id="host"></div>'
   }));
   await context.route(origin + '/play/**', route => {
     const url = route.request().url();
@@ -153,6 +153,78 @@ module.exports = async function testBrowserSaves(browser, base) {
     for (const [id, value] of records) {
       assert.equal((await ready(await play(a, id, 'v2'))).value, value);
     }
+    // A forced Android process stop can leave an empty slot or the older
+    // JSON from before the last few successful localStorage writes.
+    for (const [id, original] of records) {
+      const frame = await play(a, id, 'v2');
+      const recent = JSON.stringify({ id, round: 2 });
+      const latest = JSON.stringify({ id, round: 3 });
+      await write(frame, recent);
+      await write(frame, latest);
+      await checkpoint(a);
+      await a.evaluate(key => localStorage.removeItem(key), slot(id));
+      await a.reload();
+      assert.equal((await ready(await play(a, id, 'v3'))).value, latest);
+      assert.equal(await read(a, id), latest);
+      await a.evaluate(([key, old]) => localStorage.setItem(key, old), [slot(id), original]);
+      await a.reload();
+      assert.equal((await ready(await play(a, id, 'v3'))).value, latest);
+      assert.equal(await read(a, id), latest);
+      if (collection.get(id) === 1048576) {
+        await a.evaluate(([key, old]) => {
+          localStorage.setItem(key, old);
+          Storage.prototype.setItem = () => { throw new DOMException('Quota', 'QuotaExceededError'); };
+        }, [slot(id), recent]);
+        const readOnly = await ready(await play(a, id, 'v3'));
+        assert.equal(readOnly.value, latest);
+        assert.equal(readOnly.writable, false);
+        assert.equal(await a.locator('.browser-save[data-warning]').textContent(), 'Storage full');
+        assert.equal(await read(a, id), recent);
+        await a.reload();
+        assert.equal((await ready(await play(a, id, 'v3'))).value, latest);
+      }
+      // A save from a different writer is authoritative.
+      const external = JSON.stringify({ id, round: 5 });
+      await a.evaluate(([key, text]) => localStorage.setItem(key, text), [slot(id), external]);
+      await a.reload();
+      assert.equal((await ready(await play(a, id, 'v4'))).value, external);
+      assert.equal(await read(a, id), external);
+    }
+    const blocked = await tab();
+    await blocked.setViewportSize({ width: 340, height: 660 });
+    await blocked.evaluate(() => {
+      Object.defineProperty(window, 'indexedDB', { get: () => { throw new DOMException('Denied', 'SecurityError'); } });
+    });
+    const currentId = collection.keys().next().value;
+    const ordinary = await play(blocked, currentId);
+    assert.equal((await ready(ordinary)).writable, true);
+    await write(ordinary, '{"round":6}');
+    await checkpoint(blocked);
+    assert.equal(await read(blocked, currentId), '{"round":6}');
+    await blocked.evaluate(() => {
+      Object.defineProperty(window, 'localStorage', { get: () => { throw new DOMException('Denied', 'SecurityError'); } });
+    });
+    const denied = await ready(await play(blocked, currentId));
+    assert.equal(denied.value, null);
+    assert.equal(denied.writable, false);
+    await blocked.locator('.browser-save[data-warning]').waitFor();
+    assert.equal(await blocked.locator('.browser-save').innerText(), 'Session only');
+    const warning = await blocked.locator('.browser-save').boundingBox();
+    assert(warning.width > 100 && warning.height > 8 && warning.x + warning.width <= 340);
+    await blocked.close();
+    await a.reload();
+    assert.equal((await ready(await play(a, currentId))).value, '{"round":6}');
+    // A full site data clear removes both stores. A new session starts empty.
+    await a.evaluate(async key => {
+      localStorage.removeItem(key);
+      await new Promise((resolve, reject) => {
+        const del = indexedDB.deleteDatabase('alt-games:checkpoints:v1');
+        del.onsuccess = resolve;
+        del.onerror = () => reject(del.error);
+      });
+    }, slot(currentId));
+    await a.reload();
+    assert.equal((await ready(await play(a, currentId))).value, null);
     assert.equal(await read(a, racing), album);
     for (const [id, registered] of [['other', true], [first, false]]) {
       const unrelated = await play(a, id, 'v1', registered);
@@ -179,6 +251,6 @@ module.exports = async function testBrowserSaves(browser, base) {
     await a.reload();
     assert.equal(await read(a, first), newer);
     assert.deepEqual(errors, []);
-    console.log('PASS: browser save isolation, reload, cross-release restore, close, malformed records, stale tabs, quota and denied storage');
+    console.log('PASS: browser save isolation, reload, cross-release restore, Android checkpoint recovery, close, malformed records, stale tabs, quota and denied storage');
   } finally { await context.close(); }
 };

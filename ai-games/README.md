@@ -89,6 +89,17 @@ The racing game can save up to 524,288 characters, including 11 postcard thumbna
 Voltbreak can store 1,048,576 characters. When space runs low it keeps campaign
 progress and discards older ghost replays first. Abysslight, Ironbloom, Emberwild
 and Orbit Blitz can each save up to 65,536 characters.
+
+These five portrait games save to localStorage. A forced browser stop on
+Android can leave an earlier version on disk even after a successful write.
+Where available, the portal records the latest checkpoint in a strict
+IndexedDB transaction in the same browser profile. It can repair a missing
+save or a known earlier version before the game starts. It leaves an
+unrecognized localStorage record alone. The checkpoint contains one save
+per game and up to 32 signatures of previous values. It never leaves the
+device. Clearing site data removes both copies. With IndexedDB unavailable,
+localStorage continues to work on its own. Compact player controls show
+warnings when storage is full, blocked or changed in another tab.
 Other games and the legacy Firebase fallback retain temporary in-frame storage.
 Neither camera access nor the sandbox permissions change.
 
