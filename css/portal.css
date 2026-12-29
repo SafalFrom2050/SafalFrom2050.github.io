@@ -123,6 +123,11 @@ input::-webkit-search-cancel-button { cursor: pointer; }
 .filter-row { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.25rem; margin-block-start: .75rem; }
 .chips { position: relative; flex: 1; display: flex; gap: .625rem; overflow-x: auto; scrollbar-width: none; padding: .45rem; margin-inline: -.45rem; }
 .chips:empty { min-block-size: calc(var(--agp-touch-min) + .9rem); }
+.chips[aria-busy=true]:empty::before {
+  content: ""; flex: none; inline-size: 6rem; block-size: var(--agp-touch-min); border-radius: 2rem;
+  background: var(--agp-high); color: var(--agp-surface);
+  box-shadow: 6.75rem 0, 13.5rem 0, 20.25rem 0, 27rem 0, 33.75rem 0, 40.5rem 0, 47.25rem 0;
+}
 .chips::-webkit-scrollbar { display:none; }
 .chip-row { flex: 1; display: flex; align-items: center; gap: .875rem; }
 .chip-row .circle { background: var(--agp-surface); }
@@ -152,7 +157,7 @@ input::-webkit-search-cancel-button { cursor: pointer; }
 @supports (mask-image: url("")) {
   .play::before,.dice::before,#ranked li:first-child .quick::before { border-radius: 0; mask: url('/assets/shapes/cookie9.svg') center / contain no-repeat; }
   .find::before { border-radius: 0; mask: url('/assets/shapes/cookie12.svg') center / contain no-repeat; }
-  .icon { border-radius: 0; mask: url('/assets/shapes/clover4.svg') center / contain no-repeat; }
+  .icon, .games[inert][aria-busy=true] > li::before { border-radius: 0; mask: url('/assets/shapes/clover4.svg') center / contain no-repeat; }
 }
 
 /* Library shelves and fan-shaped category art */
@@ -168,10 +173,59 @@ input::-webkit-search-cancel-button { cursor: pointer; }
 .tile .card-text { padding-inline: .22rem; }
 .tile .card-text strong { font-size: 1.1rem; line-height: 1.24; }
 img.missing { object-fit: contain !important; background: var(--agp-low); }
-img.pending-art { background: var(--agp-surface); }
-.cover.pending-art { background: var(--agp-surface) url('/assets/brand/full-mark.webp') center / auto 36% no-repeat; }
+/* Empty tiles reserve the same art, title and genre as the finished cards. */
+.games[inert][aria-busy=true] > li { display: grid; gap: .85rem; border-radius: var(--agp-card-radius); }
+.games[inert][aria-busy=true] > li::before { content: ""; inline-size: 100%; aspect-ratio: 1; }
+.games[inert][aria-busy=true] > li > span {
+  display: grid; align-content: space-around; block-size: 2.96rem; flex: 1; margin-inline: .22rem;
+}
+.games[inert][aria-busy=true] > li > span::before,
+.games[inert][aria-busy=true] > li > span::after {
+  content: ""; background: var(--agp-highest); block-size: .88em; inline-size: 82%; border-radius: 1rem;
+}
+.games[inert][aria-busy=true] > li:nth-child(even) > span::before { inline-size: 65%; }
+.games[inert][aria-busy=true] > li > span::after { inline-size: 43%; block-size: .64em; background: var(--agp-high); }
+.games[inert][aria-busy=true] > li::before,
+img.pending-art {
+  --slot: var(--agp-high);
+  --glint: var(--agp-highest);
+  background: var(--slot) url('/assets/shapes/loading-pad.svg') center / 36% auto no-repeat;
+}
+img.cover.pending-art { background-size: auto 26%; }
+@supports (color: color-mix(in oklab, red, blue)) {
+  .games[inert][aria-busy=true] > li::before, img.pending-art {
+    --slot: color-mix(in oklab, var(--agp-surface), var(--agp-ink) 6%);
+    --glint: color-mix(in oklab, var(--slot), var(--agp-accent) 13%);
+  }
+}
+.more { min-inline-size: min(13rem,100%); }
+:is(.more, .actions .primary)[aria-busy=true]::before {
+  content: ""; inline-size: 1em; aspect-ratio: 1; border: .18em solid currentColor; border-inline-end-color: transparent; border-radius: 50%;
+}
+.actions .primary[aria-busy=true] .glyph { display: none; }
+iframe[aria-busy=true] {
+  background: url('/assets/skyloop/idle.webp') center / auto 38% no-repeat,
+    #132562 url('/assets/shapes/sky-hills.svg') center / 100% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .games[inert][aria-busy=true] > li::before, img.pending-art {
+    background-image: url('/assets/shapes/loading-pad.svg'), linear-gradient(110deg, transparent 33%, var(--glint) 50%, transparent 67%);
+    background-size: 36% auto, 300% 100%;
+    animation: card-sweep 1.8s linear infinite;
+  }
+  img.cover.pending-art { background-size: auto 26%, 300% 100%; }
+  :is(.more, .actions .primary)[aria-busy=true]::before { animation: loading-turn .85s linear infinite; }
+}
+@keyframes card-sweep {
+  from { background-position: center, 100% 0; }
+  to { background-position: center, 0 0; }
+}
+@keyframes loading-turn { to { transform: rotate(1turn); } }
+@media (forced-colors: active) {
+  .chips[aria-busy=true]:empty::before, .games[inert][aria-busy=true] > li::before, img.pending-art, .games[inert][aria-busy=true] > li > span::before,
+  .games[inert][aria-busy=true] > li > span::after { forced-color-adjust: none; background: GrayText; animation: none; }
+}
 .stack .icon:only-child { inline-size: 51%; transform: none; }
-.skeleton { aspect-ratio: .78; background: var(--agp-surface); border-radius: var(--agp-card-radius); }
 .library-head { margin-block: .75rem 1rem; gap: 1.5rem; }
 .library-search { flex: 1; }
 .library-search form { min-block-size: 3.6rem; background: var(--agp-high); }
@@ -370,6 +424,7 @@ body[data-page=lab] .studio { margin-block-start: 0; }
   .rank .icon { flex: none; inline-size: 3.25rem; }
   .card-text strong, .tile .card-text strong { font-size: 1rem; }
   .card-text small { font-size: .82rem; }
+  .games[inert][aria-busy=true] > li > span { block-size: 2.75rem; }
   .bar { margin-block-end: .65rem; }
   .bar .text-link { font-size: .875rem; }
   .games, .games:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }

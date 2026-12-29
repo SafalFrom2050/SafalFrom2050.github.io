@@ -1,7 +1,13 @@
-import { $, harmonize, share } from '/js/catalog.js';
+import { $, harmonize, share, trackFrameLoad } from '/js/catalog.js';
 import { setupPlayerDisplay } from '/ai-games/player-display.mjs';
 
 // The page, links and playable frame already exist. Enhance them in place.
+if (document.readyState !== 'complete') {
+  const frame = $('gameFrame');
+  trackFrameLoad(frame);
+  // A cached frame may have already fired load before this module ran.
+  window.addEventListener('load', () => frame.removeAttribute('aria-busy'), {once:true});
+}
 const canonical = document.querySelector('link[rel="canonical"]').href;
 if (new URLSearchParams(location.search).has('id')) {
   const url = new URL(location.href);

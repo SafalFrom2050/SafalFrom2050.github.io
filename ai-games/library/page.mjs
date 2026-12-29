@@ -1,4 +1,4 @@
-import { $, card, label, node } from '../../js/catalog.js';
+import { $, card, label, node, loadingCards, cardsReady } from '../../js/catalog.js';
 import { feed, page, sections, showcase, surprise } from './feed.mjs';
 import { spotlight } from './spotlight.mjs';
 
@@ -14,6 +14,7 @@ export function createLibrary({preview, navigate, genres, fallback}) {
   const more = $('loadMoreBtn');
   const random = $('surprise');
   const modal = $('appModal');
+  const warmup = $('warmup');
   let current, previous, curated, ranked, started, deferred;
   const open = game => {
     previous = game.id;
@@ -42,26 +43,39 @@ export function createLibrary({preview, navigate, genres, fallback}) {
       curated = result;
       if (current.home) refresh();
     }, () => {});
-    page('relevant').then(result => {
-      ranked = result.games;
+    page('relevant').then(result => result.games, () => []).then(games => {
+      ranked = games;
       if (current.home) refresh();
-    }, () => {});
+    });
   }
 
   function fill(list, items) {
+    cardsReady(list);
+    if (list.children.length === items.length && items.every((game,i) => list.children[i].dataset.id === game.id)) return;
     const old = new Map([...list.children].map(li => [li.dataset.id,li]));
     const rows = items.map(game => {
       const row = old.get(game.id) || card(game, open);
       row.dataset.id = game.id;
       return row;
     });
-    list.replaceChildren(...rows);
+    for (const [i,row] of rows.entries()) {
+      if (row !== list.children[i]) list.insertBefore(row, list.children[i] || null);
+    }
+    while (list.childElementCount > rows.length) list.lastElementChild.remove();
+  }
+
+  function finishLoading() {
+    warmup.hidden = true;
+    $('genres').removeAttribute('aria-busy');
+    more.removeAttribute('aria-busy');
+    $('resultsInfo').textContent = '';
   }
 
   function paint(state) {
     const {source, cat, q, sort, home, depth} = state;
     const focus = document.activeElement;
     const anchor = focus.closest('li[data-id]');
+    const jumping = warmup.contains(focus) && focus.matches(':focus-visible');
     const top = anchor?.getBoundingClientRect().top;
     const catalog = source.games.filter(available);
     const matches = catalog.filter(game => (cat === 'all' || game.category?.toLowerCase() === cat) &&
@@ -73,8 +87,10 @@ export function createLibrary({preview, navigate, genres, fallback}) {
       featured:curated?.featured.filter(available), picks:curated?.picks.filter(available)
     }, ranked?.filter(available), hasMore) : null;
     const games = groups?.rest || visible;
+    finishLoading();
     highlight(groups);
     for (const [id,items] of [['justBuilt',groups?.built], ['popularNow',groups?.popular]]) {
+      if (id === 'popularNow' && groups && !ranked && (hasMore || games.length)) continue;
       $(id).parentElement.hidden = !items?.length;
       fill($(id), items || []);
     }
@@ -99,11 +115,13 @@ export function createLibrary({preview, navigate, genres, fallback}) {
       }
     }
     fill(grid, games);
-    grid.removeAttribute('aria-busy');
     more.hidden = !hasMore;
     more.disabled = false;
     more.textContent = 'Load more games';
-    if (anchor) {
+    if (jumping) {
+      // Repeated presses of Space must not accidentally open the new game.
+      ($('spotlight').hidden ? $('gameSearch') : $('spotlight')).focus({preventScroll:true});
+    } else if (anchor) {
       const target = document.querySelector('li[data-id="' + anchor.dataset.id + '"] .tile');
       if (target) {
         target.focus({preventScroll:true});
@@ -118,7 +136,10 @@ export function createLibrary({preview, navigate, genres, fallback}) {
     const before = grid.childElementCount;
     state.ready = false;
     more.disabled = true;
-    more.textContent = 'Loading…';
+    if (append) {
+      more.textContent = 'Loading…';
+      more.setAttribute('aria-busy','true');
+    }
     grid.setAttribute('aria-busy','true');
     try {
       // Search and rating are catalog-wide. Ordinary browsing only requests
@@ -126,14 +147,18 @@ export function createLibrary({preview, navigate, genres, fallback}) {
       await source.read(q || cat !== 'all' || sort === 'rating' ? Infinity : depth);
     } catch {
       if (current !== state) return;
-      grid.removeAttribute('aria-busy');
+      finishLoading();
+      cardsReady(grid);
       if (append) {
         state.ready = true;
         more.disabled = false;
         more.textContent = 'Try again';
         status.textContent = 'The next games couldn’t load.';
       } else {
-        grid.replaceChildren();
+        for (const list of [grid,$('justBuilt'),$('popularNow')]) {
+          fill(list, []);
+          if (list !== grid) list.parentElement.hidden = true;
+        }
         const retry = node('button','pill','Try again');
         retry.onclick = () => render(state);
         status.replaceChildren(node('p','','Games couldn’t load. Check your connection.'), retry);
@@ -160,13 +185,19 @@ export function createLibrary({preview, navigate, genres, fallback}) {
     $('shelfTitle').textContent = q ? 'Results for “' + q + '”' : cat !== 'all' ? label(cat) : titles[sort];
     $('catalog').hidden = true;
     $('results').hidden = false;
-    $('resultsInfo').textContent = '';
-    $('justBuilt').parentElement.hidden = $('popularNow').parentElement.hidden = true;
+    $('resultsInfo').textContent = 'Loading…';
+    warmup.hidden = !home;
+    if (!$('genres').children.length) $('genres').setAttribute('aria-busy','true');
+    for (const list of [$('justBuilt'),$('popularNow')]) {
+      list.parentElement.hidden = !home;
+      if (home) loadingCards(list, list.id === 'justBuilt' ? 3 : 6);
+      else if (list.inert) fill(list, []);
+    }
     highlight(null);
     status.replaceChildren();
     random.disabled = true;
     more.hidden = true;
-    grid.replaceChildren(...Array.from({length:6}, () => node('li','skeleton')));
+    loadingCards(grid);
     if (home) loadHighlights();
     load(current);
   }

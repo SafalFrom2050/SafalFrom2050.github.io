@@ -13,6 +13,27 @@ export function node(tag, cls, text) {
   return element;
 }
 
+// Only empty slots get a skeleton. Existing cards stay usable during pagination.
+export function loadingCards(list, count = 6) {
+  if (list.inert && list.childElementCount === count) return;
+  list.setAttribute('aria-busy', 'true');
+  list.setAttribute('aria-hidden', 'true');
+  list.inert = true;
+  list.innerHTML = '<li><span></span></li>'.repeat(count);
+}
+
+export function cardsReady(list) {
+  list.removeAttribute('aria-busy');
+  list.removeAttribute('aria-hidden');
+  list.inert = false;
+}
+
+// Only paint behind the frame. Never delay or intercept input from a game.
+export function trackFrameLoad(frame) {
+  frame.setAttribute('aria-busy','true');
+  frame.addEventListener('load', () => frame.removeAttribute('aria-busy'), {once:true});
+}
+
 export function artwork(game, type = 'icon', width = 320) {
   if (game.slug) {
     const slug = encodeURIComponent(game.slug);
@@ -42,10 +63,19 @@ export function image(game, type = 'icon', width = 320, eager = false) {
 
 document.addEventListener('error', event => {
   const img = event.target;
-  if (!(img instanceof HTMLImageElement) || img.src.includes('/assets/')) return;
+  if (!(img instanceof HTMLImageElement)) return;
+  img.classList.remove('pending-art');
+  if (img.src.startsWith(location.origin + '/assets/')) return;
   img.classList.add('missing');
   img.src = '/assets/brand/full-mark.webp';
 }, true);
+
+// Pre-rendered cards also keep their shape while their lazy artwork arrives.
+for (const img of document.querySelectorAll('.tile .icon, .rank .icon, .feature .cover')) {
+  if (img.complete) continue;
+  img.classList.add('pending-art');
+  img.addEventListener('load', () => img.classList.remove('pending-art'), {once:true});
+}
 
 export function score(game) {
   const rating = Number(game.stats?.averageRating || game.rating);

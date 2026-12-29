@@ -14,7 +14,10 @@
 #details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 2rem; overflow: clip; align-items: center; }
 .preview { inline-size: 100%; min-block-size: 19rem; block-size: 100%; display: grid; place-items: center; background: var(--agp-lowest); position: relative; }
 .preview img { position: absolute; inline-size: 100%; block-size: 100%; object-fit: contain; }
-#placeholder { color: var(--agp-accent); font-weight: 800; font-stretch: var(--expanded); }
+#placeholder {
+  align-self: end; margin-block-end: 1.5rem; background: #0b1c4be6; color: white;
+  font-weight: 800; font-stretch: var(--expanded); border-radius: 2rem; padding: .55rem 1rem;
+}
 .detail-copy { padding: clamp(1.25rem, 3vw, 2.25rem); }
 #category,#modalCategory { font-size: 1rem; color: var(--ink); font-weight: 700; font-stretch: var(--wide); }
 #description,#modalDesc { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--agp-ink); margin-block: 1.25rem; line-height: 1.55; }
@@ -29,8 +32,40 @@
 .facts span:last-child { border-start-end-radius: 1.5rem; border-end-end-radius: 1.5rem; }
 #android-download { margin-block-start: .75rem; }
 .game-sheet { padding: 0; inline-size: min(40rem,100% - 2rem); }
-.banner img { inline-size: 100%; block-size: auto; aspect-ratio: 1.75; max-block-size: min(33dvh,21rem); object-fit: cover; }
+.banner img, #modalDetails[aria-busy=true] .banner:empty { inline-size: 100%; block-size: auto; aspect-ratio: 1.75; max-block-size: min(33dvh,21rem); object-fit: cover; }
 .banner:empty { min-block-size: 3.25rem; }
+/* Keep the banner, actions and metadata in place during the publication check. */
+#modalDetails[aria-busy=true] .banner:empty,
+.banner img.pending-art,
+.preview:has(#preview[hidden]) {
+  background: url('/assets/skyloop/idle.webp') center 40% / auto 50% no-repeat,
+    #132562 url('/assets/shapes/sky-hills.svg') center / 100% 100%;
+  animation: none;
+}
+:is(#details,#modalDetails)[aria-busy=true] { --bar: hsl(var(--hue) 38% 24%); }
+:is(#details,#modalDetails)[aria-busy=true] :is(.facts, #category, #modalCategory, #description, #modalDesc):empty {
+  display: block; border-radius: .7rem; background: var(--bar);
+}
+#details[aria-busy=true] #category, #modalDetails[aria-busy=true] #modalCategory:empty { inline-size: 30%; block-size: 1.35rem; }
+:is(#details,#modalDetails)[aria-busy=true] .facts:empty { block-size: 3.35rem; border-radius: 1.5rem; }
+:is(#details,#modalDetails)[aria-busy=true] :is(#description, #modalDesc):empty {
+  inline-size: 90%; block-size: .9rem; box-shadow: 0 1.55rem var(--bar); margin-block: 1.6rem 3.15rem;
+}
+:is(#details,#modalDetails)[aria-busy=true] .actions > * {
+  color: transparent; background: var(--bar); opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #modalDetails[aria-busy=true] .banner:empty, .banner img.pending-art, #details[aria-busy=true] .preview {
+    animation: skyloop-hover 1.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes skyloop-hover { to { background-position: center 31%, center; } }
+@media (forced-colors: active) {
+  :is(#details,#modalDetails)[aria-busy=true] { --bar: GrayText; }
+  :is(#details,#modalDetails)[aria-busy=true] :is(.actions > *, .facts:empty, #category:empty, #modalCategory:empty, #description:empty, #modalDesc:empty) {
+    forced-color-adjust: none;
+  }
+}
 .game-sheet .detail-copy { padding-block: 1.25rem; }
 .game-sheet h1 { margin-block-start: .35rem; font-size: clamp(1.5rem,1.25rem + 1vw,2.2rem); }
 .game-sheet:has(#modalPlayer:not([hidden])) { inline-size: min(65rem,100% - 2rem); }

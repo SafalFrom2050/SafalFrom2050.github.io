@@ -48,10 +48,10 @@
     <div class="game-heading">
       <h1 id="title">Marmalade Moto</h1>
     </div>
-    <p id="status" role="status" aria-live="polite">Loading game details…</p>
+    <p id="status" class="sr" role="status" aria-live="polite">Loading game details…</p>
     <button class="pill" id="retry" hidden>Try again</button>
-    <article id="details" hidden>
-      <div class="preview"><img id="preview" alt="Game preview" hidden><span id="placeholder">AI GAME</span></div>
+    <article id="details" aria-busy="true" aria-hidden="true" inert>
+      <div class="preview"><img id="preview" alt="Game preview" hidden><span id="placeholder">Loading game…</span></div>
       <div class="detail-copy">
         <p id="category" class="eyebrow"></p>
 

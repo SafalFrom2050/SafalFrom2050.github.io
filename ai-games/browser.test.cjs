@@ -49,21 +49,30 @@ const server = createServer((req, res) => {
       'css/style.css': 'h1 { color: rgb(1, 2, 3); }',
       'data.json': '{"title":"Game is running"}'
     };
+    const gameDetails = Promise.withResolvers();
+    await page.exposeFunction('getDetails', () => gameDetails.promise);
     await context.route('https://www.gstatic.com/firebasejs/**', route => route.fulfill({ contentType:'text/javascript', body: `window.firebase={apps:[],initializeApp(){},firestore(){return {collection(){return {doc(id){return {async get(){
+      if (id==='fixture' && window.getDetails) await window.getDetails();
       if(id==='private')throw {code:'permission-denied'};
       if(id==='network')throw {code:'unavailable'};
       return {exists:id!=='missing',data:()=>({title:'Shared test game',description:'A multi-file game',isPublished:true,publishStatus:'complete',
         screenshotUrls:id==='fixture'?[${JSON.stringify(screenshot)}]:[],
         ...(id==='edge'?{releaseId:'current',playUrl:${JSON.stringify(deliveryUrl)}}:{}),...(id==='legacy'?{htmlContent:'<h1>Legacy game</h1>'}:{fileManifest:${JSON.stringify(Object.keys(files).map(name => ({name})))}})})};
     }}}}}}}};` }));
-    await context.route('https://firebasestorage.googleapis.com/**', route => {
+    const gameFiles = Promise.withResolvers();
+    await context.route('https://firebasestorage.googleapis.com/**', async route => {
       storageRequests++;
+      await gameFiles.promise;
       const name = decodeURIComponent(new URL(route.request().url()).pathname.split('/o/')[1]).split('/').slice(2).join('/');
       return route.fulfill({contentType:'text/plain',body:files[name],headers:{'access-control-allow-origin':'*'}});
     });
     await page.goto(`${base}/ai-games?gameId=fixture`);
     const play = page.getByRole('button', {name:'Play game',exact:true});
+    await page.locator('#details[aria-busy=true][inert]').waitFor();
+    assert.equal(await play.count(),0);
+    gameDetails.resolve();
     await play.waitFor();
+    assert.equal(await page.getAttribute('#details','aria-busy'),null);
     assert.match(page.url(), /ai-games\/\?gameId=fixture$/);
     const url = 'https://gamesp.xyz/ai-games/?gameId=fixture';
     const title = 'Shared test game | Alt Games Portal';
@@ -83,7 +92,10 @@ const server = createServer((req, res) => {
     assert.deepEqual(await page.evaluate(() => window.shared), {title, url});
     assert.equal(await page.locator('#android-download').isVisible(), false);
     await play.click();
+    await page.locator('#play[aria-busy=true]:disabled').waitFor();
+    gameFiles.resolve();
     await page.frameLocator('iframe').getByText('Game is running',{exact:true}).waitFor();
+    assert.equal(await page.getAttribute('#play','aria-busy'),null);
     const frame = page.frames()[1];
     assert.equal(await frame.locator('h1').evaluate(el=>getComputedStyle(el).color),'rgb(1, 2, 3)');
     assert.equal(await frame.evaluate(()=>localStorage.getItem('test')),'ok');
@@ -106,6 +118,7 @@ const server = createServer((req, res) => {
     for(const [id,title,retry] of [['missing','Game unavailable',false],['private','Game unavailable',false],['network','Could not open game',true],['','Choose an AI game',false]]) {
       await page.goto(`${base}/ai-games/?gameId=${id}`);
       await page.getByRole('heading',{name:title,exact:true}).waitFor();
+      assert.equal(await page.isVisible('#details'),false);
       assert.equal(await page.getByRole('button',{name:'Try again'}).isVisible(),retry);
       assert.equal(await page.locator('link[rel="canonical"], meta[property="og:url"]').count(), 0);
     }

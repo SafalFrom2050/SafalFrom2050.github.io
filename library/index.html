@@ -69,7 +69,7 @@
     </search>
     <button class="surprise" id="surprise" type="button"><span>Surprise me<small>Play a random game</small></span><span class="dice"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#dice"/></svg></span></button>
   </div>
-  <div id="genres" class="chips" role="group" aria-label="Filter by genre"></div>
+  <div id="genres" class="chips" role="group" aria-label="Filter by genre" aria-busy="true"></div>
   <section id="catalog" class="shelf">
     <div class="bar category-heading">
       <h2>Genres</h2>
@@ -121,6 +121,26 @@
 <li><a class="tile" href="/game/07eN4uF4hF00eIfGtbRz/"><img class="icon" alt="" width="400" height="400" loading="lazy" src="https://img.gamepix.com/games/fruit-clicker-2/icon/fruit-clicker-2.png?w=400"><span class="card-text"><strong>Fruit Clicker 2</strong><small>Action</small></span></a></li>
 <li><a class="tile" href="/game/08AOlv90eI5EQK5zPDjD/"><img class="icon" alt="" width="400" height="400" loading="lazy" src="https://img.gamepix.com/games/cubica/icon/cubica.png?w=400"><span class="card-text"><strong>Cubica</strong><small>Puzzle</small></span></a></li>
   <!-- initial-games:end --></ul>
+    <script>
+      // Keep the pre-rendered catalog for browsing. Filter links need a different first screen.
+      {
+        const params = new URLSearchParams(location.search);
+        const q = params.get('q')?.trim();
+        if (q || params.has('cat') || params.get('sort')) {
+          document.getElementById('catalog').hidden = true;
+          document.getElementById('resultsInfo').textContent = 'Loading…';
+          if (q) {
+            document.getElementById('gameSearch').value = q;
+            document.getElementById('shelfTitle').textContent = 'Results for “' + q + '”';
+          }
+          const list = document.getElementById('grid');
+          list.setAttribute('aria-busy','true');
+          list.setAttribute('aria-hidden','true');
+          list.inert = true;
+          list.innerHTML = '<li><span></span></li>'.repeat(q ? 6 : 12);
+        }
+      }
+    </script>
     <button class="pill more" id="loadMoreBtn" hidden>Load more games</button>
   </section>
   <!-- genre-links:start -->

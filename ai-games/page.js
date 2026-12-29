@@ -1,4 +1,4 @@
-import { brandedTitle, share, score, node, harmonize } from '../js/catalog.js';
+import { brandedTitle, share, score, node, harmonize, trackFrameLoad } from '../js/catalog.js';
 import { validId } from './artifact.mjs';
 import { sharePath } from './share-link.mjs';
 import { createGameFrame, readPublishedGame } from './published-player.mjs';
@@ -9,7 +9,10 @@ const $ = id => document.getElementById(id);
 const id = document.body.dataset.gameId || new URL(location.href).searchParams.get('gameId');
 let game;
 let visit = 0;
-const status = message => { $('status').textContent = message; };
+function status(message, busy = false) {
+  $('status').classList.toggle('sr', busy);
+  $('status').textContent = message;
+}
 
 function excludeMissingGame() {
   const meta = document.createElement('meta');
@@ -75,11 +78,13 @@ async function closePlayer() {
 async function play() {
   const openingVisit = visit;
   $('play').disabled = true;
-  status('Loading game files…');
+  $('play').setAttribute('aria-busy','true');
+  status('Loading game files…', true);
   try {
     const frame = await createGameFrame(game, id, firebase.firestore());
     if (openingVisit !== visit) return;
     $('frame-host').classList.toggle('portrait', game.isPortrait !== false && game.orientation !== 'landscape');
+    trackFrameLoad(frame);
     $('frame-host').replaceChildren(frame);
     $('details').hidden = true;
     $('player').hidden = false;
@@ -89,7 +94,10 @@ async function play() {
   } catch {
     await closePlayer();
     status('Could not load this game. Check your connection and try Play again, or open the link in a full browser. The game may no longer be available.');
-  } finally { $('play').disabled = false; }
+  } finally {
+    $('play').disabled = false;
+    $('play').removeAttribute('aria-busy');
+  }
 }
 
 async function load() {
@@ -100,7 +108,6 @@ async function load() {
     status('This link is missing a valid game ID. Explore AI games to find something to play.');
     return;
   }
-  status('Loading game details…');
   try {
     if (!globalThis.firebase) throw new Error('Firebase unavailable');
     if (!firebase.apps.length) firebase.initializeApp({
@@ -133,8 +140,9 @@ async function load() {
     if (rating) $('facts').append(rating);
     if (game.stats?.playCount != null) $('facts').append(node('span','',game.stats.playCount.toLocaleString() + ' plays'));
     if (typeof game.isPortrait === 'boolean') $('facts').append(node('span','',game.isPortrait ? 'Portrait' : 'Landscape'));
-    $('details').hidden = false;
+    $('placeholder').textContent = 'AI GAME';
     status('');
+    return true;
   } catch (error) {
     const unavailable = error.code === 'permission-denied';
     if (unavailable) excludeMissingGame();
@@ -155,4 +163,10 @@ window.addEventListener('pagehide', () => {
   $('details').hidden = false;
 });
 
-load();
+load().then(ready => {
+  const details = $('details');
+  details.hidden = !ready;
+  details.removeAttribute('aria-busy');
+  details.removeAttribute('aria-hidden');
+  details.inert = false;
+});

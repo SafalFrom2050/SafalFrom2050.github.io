@@ -1,5 +1,5 @@
 /* Keep the library independent of the two-column Classics chart. */
-.ai-spot .bar { margin-block-end: .75rem; }
+.ai-spot .bar { margin-block-end: .75rem; min-block-size: calc(var(--agp-touch-min) + .5rem); }
 #collections {
   display: flex;
   padding: .25rem;
@@ -21,32 +21,34 @@
   border-radius: var(--agp-hero-radius);
 }
 .ai-slide { flex: 0 0 100%; scroll-snap-align: start; }
-.ai-spot .feature {
+.ai-spot .feature, .loading-scene {
   min-block-size: clamp(14rem, 35cqi, 25rem);
   height: 100%;
   touch-action: manipulation;
   padding: clamp(1.25rem, 4cqi, 3rem);
 }
-.ai-spot .feature:focus-visible { outline-offset: -5px; }
+.ai-spot .feature:focus-visible, .loading-scene:focus-visible { outline-offset: -5px; }
 .ai-spot .feature .cover { object-position: center 38%; }
 .ai-spot .feature::after { background: linear-gradient(0deg, #050b1df5, #050b1d80 42%, transparent 90%); }
 .ai-spot .feature-title strong { max-inline-size: 26ch; font-size: clamp(1.4rem, 4.6cqi, 3.25rem); }
 .library-actions { display: flex; align-items: center; gap: 1rem; margin-block-start: 1rem; }
 #slideControls { display: flex; align-items: center; gap: .5rem; }
 #previousSlide .glyph { transform: rotate(180deg); }
-#slides .dot { inline-size: clamp(1.5rem, 4.4vw, 2.75rem); min-inline-size: 1.5rem; }
+/* Keep the arrows still as the four New slides give way to up to six Featured games. */
+#slides { --step: clamp(1.5rem, 4.4vw, 2.75rem); min-inline-size: calc(6 * var(--step)); }
+#slides .dot { inline-size: var(--step); min-inline-size: 1.5rem; }
 #slides .dot::before { background: var(--agp-muted); }
 #slides .dot[aria-pressed=true]::before { inline-size: 78%; background: var(--agp-accent); }
 #surprise { margin-inline-start: auto; border-radius: 2rem; }
 #justBuilt { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .875rem; }
-#justBuilt .tile {
+#justBuilt .tile, #justBuilt[inert][aria-busy=true] > li {
   display: flex;
   align-items: center;
   padding: .75rem;
   height: 100%;
   background: var(--agp-surface);
 }
-#justBuilt .icon { inline-size: clamp(3.75rem, 7vw, 5.5rem); flex: none; }
+#justBuilt .icon, #justBuilt[inert][aria-busy=true] > li::before { inline-size: clamp(3.75rem, 7vw, 5.5rem); flex: none; }
 .shelf h2 .glyph { color: var(--agp-accent); }
 #shelfStatus:empty { display: none; }
 
@@ -58,7 +60,7 @@
 }
 @media (max-width: 49rem) {
   #justBuilt { grid-template-columns: 1fr; gap: .625rem; }
-  #justBuilt .tile { padding: .625rem .8rem; }
+  #justBuilt .tile, #justBuilt[inert][aria-busy=true] > li { padding: .625rem .8rem; }
   .library-actions { flex-direction: column; margin-block-start: .5rem; }
   #surprise { inline-size: 100%; border-radius: 1.5rem; }
 }
@@ -68,4 +70,79 @@
 }
 @media (max-width: 23.5rem) {
   #collections .pill { padding-inline: .55rem; font-size: .78rem; }
+}
+
+/* The opening scene uses the actual carousel and controls' measurements. */
+#warmup [aria-busy=true] .pill { inline-size: min(16rem,70%); min-block-size: calc(var(--agp-touch-min) + .5rem); background: var(--agp-surface); }
+#warmup:not([hidden]) ~ .library-actions::before {
+  content: ""; block-size: var(--agp-touch-min); inline-size: 10rem;
+  background: radial-gradient(circle, var(--agp-highest) .27rem, transparent .3rem) center / 20% 100%;
+}
+.loading-scene {
+  display: flex; align-items: center; position: relative; isolation: isolate; overflow: clip; inline-size: 100%;
+  border-radius: var(--agp-hero-radius); background: #132562 url('/assets/shapes/sky-hills.svg') center / 100% 100% no-repeat;
+  cursor: pointer; color: white; user-select: none;
+}
+.loading-scene::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(85deg, #060f32ee, #10194680 39%, transparent 70%);
+}
+.jump-copy { display: grid; gap: 1rem; max-inline-size: 54%; justify-items: start; }
+.jump-copy strong { font-size: clamp(1.45rem, 4.4cqi, 3.25rem); line-height: 1.05; text-wrap: balance; }
+.loading-dots { color: #6aeaff; }
+.jump-hint {
+  display: inline-flex; align-items: center; gap: .55em; font-weight: 700; font-stretch: var(--wide);
+  background: #0d1c4bbf; padding: .6em 1em; border: 1px solid #95cdff75; border-radius: 2em;
+  font-size: clamp(.8rem, 1.6cqi, 1.0625rem);
+}
+.jump-hint::before { content: "↑" / ""; color: #7df5ff; font-size: 1.3em; line-height: 1; }
+.island { position: absolute; inset: 0 6% 0 53%; pointer-events: none; }
+.island::before, .jumper, .prize {
+  content: ""; position: absolute; left: 50%; translate: -50% 0;
+  background: center / contain no-repeat;
+}
+.island::before { bottom: 0; block-size: 24%; inline-size: 100%; background-image: url('/assets/shapes/star-island.svg'); background-position: center top; }
+.jumper { bottom: 20%; block-size: 47%; inline-size: 100%; background-image: url('/assets/skyloop/idle.webp'); }
+.prize { top: 10%; block-size: 15%; aspect-ratio: 1; filter: drop-shadow(0 0 12px #ffe27590); }
+.prize::before, .star-count::before {
+  content: ""; display: block; aspect-ratio: 1;
+  background: linear-gradient(145deg, #fffee3 26%, #ffdf42 28% 61%, #ffa110 64%);
+  clip-path: polygon(50% 0,66% 31%,100% 37%,75% 61%,81% 96%,50% 80%,19% 96%,25% 61%,0 37%,34% 31%);
+}
+.star-count {
+  position: absolute; display: flex; align-items: center; gap: .4em; top: .9rem; right: 1rem;
+  padding: .35em .8em; border-radius: 2rem; background: #070f36cb; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.star-count::before { inline-size: 1.1em; }
+.ai-spot .feature { background: #132562 url('/assets/shapes/sky-hills.svg') center / 100% 100%; }
+.ai-spot .feature .pending-art { opacity: 0; animation: none; }
+@container carousel (max-width: 32rem) {
+  .jump-copy { max-inline-size: 52%; gap: .8rem; }
+  .jump-copy strong { font-size: clamp(1.4rem,7cqi,2rem); }
+  .jump-hint { padding: .55em .8em; }
+  .star-count { right: .5rem; top: .5rem; padding: .24em .6em; font-size: .85rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jumper { animation: sky-float 1.9s ease-in-out infinite alternate; }
+  .prize { animation: star-glow 1.2s ease-in-out infinite alternate; }
+  .jumping .jumper { animation: sky-jump .55s ease-in-out; }
+  .jumping .prize { animation: star-pop .55s ease-out; }
+  .ai-spot .feature .cover { transition: opacity .22s ease-out; }
+}
+@keyframes sky-float { to { transform: translateY(-8%) rotate(4deg); } }
+@keyframes star-glow { to { transform: scale(1.13) rotate(-12deg); } }
+@keyframes sky-jump {
+  0%,100% { transform: translateY(0); }
+  42% { transform: translateY(-55%) rotate(-10deg); }
+  84% { transform: translateY(5%) scale(1.05,.95); }
+}
+@keyframes star-pop {
+  0%,24% { transform: scale(1); }
+  48% { transform: scale(1.55) rotate(32deg); opacity: 0; }
+  62% { transform: scale(.15); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@media (forced-colors: active) {
+  .jump-hint { border-color: ButtonText; }
+  .star-count::before, .prize::before { background: ButtonText; forced-color-adjust: none; }
 }

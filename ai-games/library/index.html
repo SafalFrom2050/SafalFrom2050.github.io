@@ -37,6 +37,8 @@
   <script defer src="/js/logo.js"></script>
   <link rel="stylesheet" href="/ai-games/style.css">
   <link rel="stylesheet" href="/ai-games/library/library.css">
+  <link rel="modulepreload" href="/ai-games/library/page.mjs">
+  <link rel="preconnect" href="https://us-central1-dif-instantgames.cloudfunctions.net" crossorigin>
   <script defer src="/js/analytics.js"></script>
   <script defer src="/js/app-promo.js"></script>
   <script defer src="/cookiePopUp.js"></script>
@@ -72,7 +74,18 @@
     <label class="sort"><span class="sr">Sort AI games</span><select id="sort"><option value="fresh">Fresh</option><option value="popular">Most Played</option><option value="latest">Newest</option><option value="rating">Top rated</option></select></label>
   </div>
   <div class="filter-row"><div id="genres" class="chips" role="group" aria-label="Filter by genre"></div></div>
-  <section id="spotlight" class="carousel ai-spot" aria-roledescription="carousel" aria-label="AI game highlights" hidden>
+  <div id="warmup" class="ai-spot carousel" hidden>
+    <div class="bar" aria-hidden="true" aria-busy="true"><span class="pill"></span></div>
+    <button type="button" class="loading-scene">
+      <span class="jump-copy">
+        <strong>Loading games<span class="loading-dots" aria-hidden="true">…</span></strong>
+        <span class="jump-hint">Tap to jump</span>
+      </span>
+      <span class="island" aria-hidden="true"><span class="prize"></span><span class="jumper"></span></span>
+      <span class="star-count" hidden><span class="sr">Stars caught </span><span></span></span>
+    </button>
+  </div>
+  <section id="spotlight" class="carousel ai-spot" aria-roledescription="carousel" aria-label="AI game highlights" tabindex="-1" hidden>
     <div class="bar">
       <h2 id="collectionTitle"></h2>
       <div id="collections" role="group" aria-label="Choose collection" hidden>
@@ -104,6 +117,42 @@
     <div class="bar"><h2 id="shelfTitle">More Fresh Games</h2><span id="resultsInfo" role="status"></span></div>
     <div id="shelfStatus" role="status"></div>
     <ul id="grid" class="games" role="list"></ul>
+    <script>
+      // Reserve the first screen before the module graph or network responses arrive.
+      {
+        const params = new URLSearchParams(location.search);
+        const fresh = !params.get('q')?.trim() && (params.get('cat') || 'all').toLowerCase() === 'all' &&
+          !['popular','mostPlayed','latest','rating'].includes(params.get('sort'));
+        const warmup = document.getElementById('warmup');
+        warmup.hidden = !fresh;
+        const jump = warmup.querySelector('button');
+        const count = jump.querySelector('.star-count');
+        const hint = jump.querySelector('.jump-hint');
+        const prompt = matchMedia('(pointer: fine)').matches ? 'Click to jump' : 'Tap to jump';
+        hint.textContent = prompt;
+        jump.onfocus = () => { if (jump.matches(':focus-visible')) hint.textContent = 'Space to jump'; };
+        jump.onblur = () => { hint.textContent = prompt; };
+        let stars = 0;
+        jump.onclick = () => {
+          count.hidden = false;
+          count.lastElementChild.textContent = ++stars;
+          jump.classList.add('jumping');
+        };
+        jump.onanimationend = event => {
+          if (event.animationName === 'sky-jump') jump.classList.remove('jumping');
+        };
+        document.getElementById('resultsInfo').textContent = 'Loading…';
+        document.getElementById('genres').setAttribute('aria-busy','true');
+        for (const id of fresh ? ['justBuilt','popularNow','grid'] : ['grid']) {
+          const list = document.getElementById(id);
+          list.parentElement.hidden = false;
+          list.setAttribute('aria-busy','true');
+          list.setAttribute('aria-hidden','true');
+          list.inert = true;
+          list.innerHTML = '<li><span></span></li>'.repeat(id === 'justBuilt' ? 3 : 6);
+        }
+      }
+    </script>
     <noscript><ul class="genre-list">
   <!-- ai-links:start -->
       <li><a href="/ai-games/play/1FLI60XqhM0fB8aSxEtV/">Volt Coil</a></li>

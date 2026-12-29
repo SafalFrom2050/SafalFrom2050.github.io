@@ -1,4 +1,4 @@
-import { $, label, name, card, carousel, stack, node, classicUrl, icon } from './catalog.js';
+import { $, label, name, card, carousel, stack, node, classicUrl, icon, loadingCards, cardsReady } from './catalog.js';
 import { picks } from './picks.js';
 import { openPreview } from './preview.js';
 import { sharePath } from '../ai-games/share-link.mjs';
@@ -139,6 +139,7 @@ const updateRail = genreRail($('genres'));
 
 function chips(active, aiGames = []) {
   const list = $('genres');
+  list.removeAttribute('aria-busy');
   const cats = studio ? ['all', ...new Set(aiGames.map(g => g.category?.toLowerCase()).filter(Boolean))] : [...titles];
   if (active && !cats.includes(active)) cats.push(active);
   if (list.dataset.cats !== cats.join('|')) {
@@ -211,7 +212,8 @@ function showBatch(append = false) {
   const batch = queue.splice(0, home ? 12 : 24).map(game => card(game, preview));
   if (!append) grid.replaceChildren();
   grid.append(...batch);
-  grid.removeAttribute('aria-busy');
+  cardsReady(grid);
+  more?.removeAttribute('aria-busy');
   status.replaceChildren();
   if (!grid.childElementCount) {
     const clear = node('button', 'pill', 'Show all games');
@@ -301,6 +303,7 @@ async function render() {
     $('browse').querySelector('a.text-link').href = genrePaths[cat] || '/library/';
   }
   nextPage = null;
+  more?.removeAttribute('aria-busy');
   status.replaceChildren();
   const title = $('shelfTitle');
   title.textContent = q ? `Results for “${q}”` : cat !== 'all' ? label(cat) :
@@ -313,14 +316,17 @@ async function render() {
     return;
   }
   const keepInitial = !home && !q && cat === 'all' && !sort && grid.querySelector('.tile') && revision === 1;
-  grid.setAttribute('aria-busy', 'true');
-  if (!keepInitial) grid.replaceChildren(...Array.from({length:6}, () => node('li','skeleton')));
+  if (!keepInitial) {
+    loadingCards(grid, q ? 6 : 12);
+    if (more) $('resultsInfo').textContent = 'Loading…';
+  }
   $('surprise').disabled = true;
   try {
     await classics(cat, q, sort === 'top', revision);
   } catch {
     if (revision !== version) return;
-    grid.removeAttribute('aria-busy');
+    cardsReady(grid);
+    if (more) $('resultsInfo').textContent = '';
     if (!keepInitial) grid.replaceChildren();
     failure(status, render);
   }
@@ -330,8 +336,10 @@ if (home) {
   carousel(picks.slice(0,6));
   ranking(picks.slice(6,11));
   const row = $('aiGamesRow');
+  loadingCards(row);
   async function loadAI() {
-    row.replaceChildren(...Array.from({length:6}, () => node('li','skeleton')));
+    loadingCards(row);
+    $('aiRowStatus').textContent = 'Loading AI games…';
     try {
       const games = await listedAI(6);
       row.replaceChildren(...games.map(game => {
@@ -343,6 +351,9 @@ if (home) {
       const message = node('li', 'notice');
       row.replaceChildren(message);
       failure(message, loadAI);
+    } finally {
+      cardsReady(row);
+      $('aiRowStatus').textContent = '';
     }
   }
   new IntersectionObserver(([entry], observer) => {
@@ -352,11 +363,13 @@ if (home) {
   if (!studio) more.addEventListener('click', async () => {
     if (queue.length) return showBatch(true);
     more.disabled = true;
+    more.setAttribute('aria-busy', 'true');
     more.textContent = 'Loading…';
     const revision = version;
     try { await nextPage?.(); } catch {
       if (revision !== version) return;
       more.disabled = false;
+      more.removeAttribute('aria-busy');
       more.textContent = 'Try again';
       status.textContent = 'The next games couldn’t load.';
     }

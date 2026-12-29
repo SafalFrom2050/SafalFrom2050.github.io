@@ -19,11 +19,16 @@ module.exports = async function libraryTests(browser, base) {
   const ranks = select(0,25,1,7,5,9,11,29,14,12,16,18);
   let collection = games, curated = picks, relevant = ranks;
   const gate = Promise.withResolvers();
+  const rankings = Promise.withResolvers();
+  const preview = Promise.withResolvers();
+  let fresh = Promise.withResolvers();
+  let offline = false;
   let failed = false;
   await page.addInitScript(() => localStorage.setItem('cookieConsent','essential'));
   await page.route(/^https:\/\//, async route => {
     const request = route.request();
     const path = new URL(request.url());
+    if (path.hostname === 'www.gstatic.com') await preview.promise;
     if (path.hostname === 'www.gstatic.com') return route.fulfill({
       contentType:'text/javascript', body:`window.firebase={apps:[], initializeApp(){},
         firestore:()=>({collection:()=>({doc:id=>({get:async()=>({exists:id!=='id32',data:()=>({
@@ -37,6 +42,9 @@ module.exports = async function libraryTests(browser, base) {
       return route.fulfill({json:{result:curated}});
     }
     const {sort,limit,cursor} = request.postDataJSON().data;
+    if (sort === 'relevant') await rankings.promise;
+    if (sort === 'fresh') await fresh.promise;
+    if (offline) return route.fulfill({status:400,json:{error:{status:'INVALID_ARGUMENT'}}});
     if (sort === 'relevant' && failed) return route.abort();
     const ordered = sort === 'relevant' ? relevant : sort === 'mostPlayed' ? [...collection].reverse() : collection;
     const start = cursor ? ordered.findIndex(game => game.id === cursor.id) + 1 : 0;
@@ -47,6 +55,8 @@ module.exports = async function libraryTests(browser, base) {
   const list = selector => page.locator(selector + ' > li').evaluateAll(rows => rows.map(li => li.dataset.id));
   const selected = () => page.locator('#slides [aria-pressed=true]').getAttribute('aria-label');
   const ready = () => page.locator('#grid:not([aria-busy])').waitFor({state:'attached'});
+  const positions = () => page.evaluate(() => ['surprise','grid'].map(id =>
+    Math.round(document.getElementById(id).getBoundingClientRect().top + scrollY)));
   const close = async () => {
     await page.locator('#modalPlayBtn:enabled').waitFor();
     await page.keyboard.press('Escape');
@@ -56,13 +66,27 @@ module.exports = async function libraryTests(browser, base) {
     await page.clock.install({time:new Date('2026-01-01T00:00:00Z')});
     await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
     await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    const pending = await positions();
+    assert.equal(await page.locator('.games[aria-busy=true][inert][aria-hidden=true]').count(),3);
+    await page.locator('.loading-scene').press('Space');
+    assert.equal(await page.innerText('.star-count span:last-child'),'1');
+    fresh.resolve();
     await page.locator('#grid .tile').first().waitFor();
+    assert.equal(await page.isVisible('#warmup'),false);
+    assert.equal(await page.getAttribute('#popularNow','aria-busy'),'true');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'spotlight');
+    assert.deepEqual(await positions(),pending);
+    rankings.resolve();
+    await page.locator('#popularNow .tile').first().waitFor();
     assert.equal(await page.inputValue('#sort'),'fresh');
     assert.equal(await page.innerText('#collectionTitle'),'New');
     assert.equal(await page.locator('#slides button').count(),4);
     assert.equal(await page.isVisible('#collections'),false);
     gate.resolve();
     await page.locator('#collections').waitFor();
+    assert.deepEqual(await positions(),pending);
+    assert.equal(await page.locator('.games[aria-busy],.games[inert]').count(),0);
     assert.equal(await selected(),'Show Game 25');
     const controls = await page.locator('#slideControls').boundingBox();
     const surprise = await page.locator('#surprise').boundingBox();
@@ -106,6 +130,12 @@ module.exports = async function libraryTests(browser, base) {
     await launch.focus();
     const scroll = await page.evaluate(()=>scrollY);
     await launch.press('Enter');
+    await page.locator('#modalDetails[aria-busy=true]').waitFor();
+    assert(await page.isDisabled('#modalPlayBtn'));
+    const banner = await page.locator('.banner').boundingBox();
+    preview.resolve();
+    await page.locator('#modalPlayBtn:enabled').waitFor();
+    assert.equal((await page.locator('.banner').boundingBox()).height,banner.height);
     await close();
     assert.equal(await selected(),'Show Game 8');
     assert.equal(await page.evaluate(()=>scrollY),scroll);
@@ -130,7 +160,29 @@ module.exports = async function libraryTests(browser, base) {
     await page.locator('#slides button[aria-label="Show Game 7"][aria-pressed=true]').waitFor();
     assert.equal(await page.isVisible('#appModal'),false);
 
+    fresh = Promise.withResolvers();
+    await page.goto(url+'?sort=popular');
+    await ready();
+    assert.equal(await page.isVisible('#warmup'),false);
+    await page.selectOption('#sort','fresh');
+    await page.locator('.loading-scene').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const mobilePending = await positions();
+    assert.equal(await page.locator('.jumper').evaluate(el=>getComputedStyle(el).animationName),'none');
+    await page.tap('.loading-scene');
+    assert.equal(await page.innerText('.star-count span:last-child'),'1');
+    fresh.resolve();
+    await ready();
+    await page.locator('#popularNow .tile').first().waitFor();
+    assert.deepEqual(await positions(),mobilePending);
+    offline = true;
     await page.goto(url+'?cat=puzzle&q=Finder&sort=popular');
+    const retry = page.getByRole('button',{name:'Try again'});
+    await retry.waitFor();
+    assert.equal(await page.isVisible('#warmup'),false);
+    assert.equal(await page.locator('.games[aria-busy],.games[inert]').count(),0);
+    offline = false;
+    await retry.click();
     await page.locator('#grid .tile').first().waitFor();
     assert.equal(await page.inputValue('#sort'),'popular');
     assert.equal(await page.isVisible('#spotlight'),false);

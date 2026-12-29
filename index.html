@@ -78,7 +78,7 @@
       </div>
       <div id="slides" class="slides" role="group" aria-label="Choose featured game"></div>
     </div>
-    <div class="filter-row"><div id="genres" class="chips" role="group" aria-label="Filter by genre"></div><button class="surprise" id="surprise" type="button"><span>Surprise me<small>Play a random game</small></span><span class="dice"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#dice"/></svg></span></button></div>
+    <div class="filter-row"><div id="genres" class="chips" role="group" aria-label="Filter by genre" aria-busy="true"></div><button class="surprise" id="surprise" type="button"><span>Surprise me<small>Play a random game</small></span><span class="dice"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#dice"/></svg></span></button></div>
     <section class="chart">
       <div class="bar"><h2><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#chart"/></svg>Top Charts</h2><a href="/library/?sort=top" class="text-link">See all <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div>
       <ol id="ranked" role="list"><!-- ranked:start -->
@@ -142,6 +142,7 @@
   <script type="module" src="/js/skyloop.js"></script>
   <section data-agp="studio" class="shelf">
     <div class="bar"><h2>Made with Skyloop</h2><a href="/ai-games/library/" class="text-link">See all <svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#arrow"/></svg></a></div>
+    <span id="aiRowStatus" class="sr" role="status"></span>
     <ul id="aiGamesRow" class="games" role="list"></ul>
   </section>
   <section class="shelf">

@@ -1,4 +1,4 @@
-import { $, image, artwork, name, node, genre, harmonize, share, score } from './catalog.js';
+import { $, image, artwork, name, node, genre, harmonize, share, score, trackFrameLoad } from './catalog.js';
 import { validId } from '../ai-games/artifact.mjs';
 import { sharePath } from '../ai-games/share-link.mjs';
 import { createGameFrame, readPublishedGame } from '../ai-games/published-player.mjs';
@@ -30,6 +30,8 @@ if (sheet) {
   });
   sheet.addEventListener('close', () => {
     revision++;
+    details.removeAttribute('aria-busy');
+    play.removeAttribute('aria-busy');
     void display.exit();
     player.querySelector('.frame-host').replaceChildren();
     player.hidden = true;
@@ -50,13 +52,18 @@ export async function openPreview(item, connection, unavailable) {
   const current = ++revision;
   const id = item.id;
   const banner = details.querySelector('.banner');
+  details.setAttribute('aria-busy','true');
+  play.removeAttribute('aria-busy');
   banner.replaceChildren();
+  const cover = artwork(item,'cover',900);
+  if (cover) banner.append(image(item,'cover',900,true));
   $('modalTitle').textContent = item.title || 'AI game';
-  $('modalCategory').textContent = '';
+  $('modalCategory').textContent = item.category ? genre(item) : '';
   $('modalStats').replaceChildren();
   $('modalDesc').textContent = '';
   play.disabled = true;
   $('share').disabled = true;
+  message.classList.add('sr');
   message.textContent = 'Checking availability…';
   harmonize(sheet, null);
   sheet.showModal();
@@ -73,15 +80,22 @@ export async function openPreview(item, connection, unavailable) {
       message.replaceChildren('The game couldn’t load. ', retry);
       return;
     }
+  } finally {
+    if (revision === current) {
+      details.removeAttribute('aria-busy');
+      message.classList.remove('sr');
+    }
   }
   if (revision !== current) return;
   if (!game) {
     unavailable?.();
+    banner.replaceChildren();
+    $('modalCategory').textContent = '';
     $('modalTitle').textContent = 'Game unavailable';
     message.textContent = 'This game is missing or no longer published.';
     return;
   }
-  banner.append(image(game,'cover',900,true));
+  if (!cover || cover !== artwork(game,'cover',900)) banner.replaceChildren(image(game,'cover',900,true));
   harmonize(sheet, artwork(game));
   $('modalTitle').textContent = name(game);
   $('modalCategory').textContent = genre(game);
@@ -100,13 +114,16 @@ export async function openPreview(item, connection, unavailable) {
   message.textContent = restricted ? 'Share this link and open it in Safari to play.' :
     play.disabled ? 'This game isn’t available to play here.' : '';
   play.onclick = async () => {
+    message.classList.add('sr');
     message.textContent = 'Loading game…';
+    play.setAttribute('aria-busy','true');
     play.disabled = true;
     try {
       const frame = await createGameFrame(game, id, db);
       if (current !== revision || !sheet.open) return;
       const host = player.querySelector('.frame-host');
       host.classList.toggle('portrait', game.isPortrait && game.orientation !== 'landscape');
+      trackFrameLoad(frame);
       host.replaceChildren(frame);
       details.hidden = close.hidden = true;
       player.hidden = false;
@@ -115,7 +132,11 @@ export async function openPreview(item, connection, unavailable) {
     } catch {
       if (current === revision) message.textContent = 'Game unavailable. Check your connection and try Play again.';
     } finally {
-      if (current === revision) play.disabled = false;
+      if (current === revision) {
+        message.classList.remove('sr');
+        play.disabled = false;
+        play.removeAttribute('aria-busy');
+      }
     }
   };
 }
