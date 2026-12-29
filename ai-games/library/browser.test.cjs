@@ -98,8 +98,19 @@ module.exports = async function libraryTests(browser, base) {
     assert.deepEqual(await list('#popularNow'),['id11','id29','id14','id12','id16','id18']);
     assert.deepEqual(await list('#grid'),['id10','id13','id15','id17','id19']);
     await page.clock.fastForward(5000);
+    // The slide marker changes synchronously. Chrome delivers the matching
+    // scroll later and the carousel restarts its idle timer in that handler.
+    // Wait for this real event before advancing the simulated six seconds.
+    await page.locator('#featured').evaluate(track => {
+      track.addEventListener('scroll', function moved() {
+        if (track.scrollLeft <= 0) return;
+        track.removeEventListener('scroll', moved);
+        track.dataset.slideMoved = 'true';
+      });
+    });
     await page.locator('#nextSlide').press('Enter');
     assert.equal(await selected(),'Show Game 1');
+    await page.locator('#featured[data-slide-moved="true"]').waitFor({state:'attached'});
     await page.clock.fastForward(5999);
     assert.equal(await selected(),'Show Game 1');
     await page.clock.fastForward(1);
