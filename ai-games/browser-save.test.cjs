@@ -7,6 +7,13 @@ module.exports = async function testBrowserSaves(browser, base) {
   const first = 'gw7TEG3FwHeL9UfPDfOt';
   const second = 'VAIiWJDXlnauOyoJEDf1';
   const racing = 'OWwfxDdB9THjaTaM8hXG';
+  const collection = new Map([
+    ['yR3bYkbUp2RB4xpqKpQb', 1048576], // Voltbreak
+    ['1vl5IdOZ39nc77UJvMEE', 65536], // Abysslight
+    ['DvULMItGteWqvFp2pHXw', 65536], // Ironbloom
+    ['fOlIpulVvK24N2oDJXdY', 65536], // Emberwild
+    ['tbjUILYp0Ds0f44yITHQ', 65536], // Orbit Blitz
+  ]);
   const slot = id => 'alt-games:progress:v1:' + id;
   const origin = 'https://skyloop-play-pilot.skyloop-shared-game-assets.workers.dev';
   const errors = [];
@@ -58,7 +65,7 @@ module.exports = async function testBrowserSaves(browser, base) {
     const frame = page.frames().find(f => f.url().includes('/play/') &&
       (releaseId !== 'scored' || f.url().endsWith('?skyloop=game')));
     assert(frame);
-    if (register && [first, second, racing].includes(id)) {
+    if (register && ([first, second, racing].includes(id) || collection.has(id))) {
       await frame.waitForFunction(() => window.responses[0]?.type === 'ready');
     }
     return frame;
@@ -126,6 +133,27 @@ module.exports = async function testBrowserSaves(browser, base) {
     assert.equal(await read(a, second), '{"gold":91}');
     await a.evaluate(() => document.getElementById('host').replaceChildren());
     assert.equal(await a.locator('.browser-save').count(), 0);
+    // Each unscored title has its own bounded save across releases.
+    const records = new Map();
+    for (const [id, limit] of collection) {
+      const frame = await play(a, id);
+      const state = await ready(frame);
+      assert.equal(state.value, null);
+      assert.equal(state.limit, limit);
+      const value = JSON.stringify({ id, record: 'x'.repeat(limit > 65536 ? 76000 : 32) });
+      await write(frame, value);
+      await checkpoint(a);
+      records.set(id, value);
+      assert.equal(await read(a, id), value);
+      await write(frame, JSON.stringify({ oversized: 'x'.repeat(limit) }));
+      await checkpoint(a);
+      assert.equal(await read(a, id), value);
+    }
+    await a.reload();
+    for (const [id, value] of records) {
+      assert.equal((await ready(await play(a, id, 'v2'))).value, value);
+    }
+    assert.equal(await read(a, racing), album);
     for (const [id, registered] of [['other', true], [first, false]]) {
       const unrelated = await play(a, id, 'v1', registered);
       await a.waitForTimeout(90);

@@ -62,7 +62,8 @@ destroys its frame and resources.
 
 ## Progress in this browser
 
-Sundial GT, Skywake, Pocket Kaiju, Blackwater, Gravity Rushdown and Tiny World keep
+Sundial GT, Skywake, Pocket Kaiju, Blackwater, Gravity Rushdown, Tiny World,
+Voltbreak, Abysslight, Ironbloom, Emberwild and Orbit Blitz keep
 their checkpoints, unlocks, records and preferences in this browser profile
 on `gamesp.xyz`. The library and direct links use the same save for a game.
 Closing the browser or updating a game preserves that save. Clearing site
@@ -73,7 +74,7 @@ The portal never uploads this progress or associates it with a user account.
 Submitting a guest score is a separate, optional action.
 
 `browser-save.mjs` binds a storage slot to the public ID of a validated
-release frame. Only the six listed titles can request a slot. Their entry
+release frame. Only the eleven listed titles can request a slot. Their entry
 modules transfer a MessagePort to the portal before reading game state.
 The portal checks the exact sandbox window, including the single nested game
 inside the score player. A game can read only its own initial record and
@@ -85,6 +86,9 @@ Progress is sent at game checkpoints. Closing the player gives it a final
 opportunity to save. Reloads and browser exits rely on the latest checkpoint.
 Sundial GT stores its postcards with the driver’s records, paint and settings.
 The racing game can save up to 524,288 characters, including 11 postcard thumbnails.
+Voltbreak can store 1,048,576 characters. When space runs low it keeps campaign
+progress and discards older ghost replays first. Abysslight, Ironbloom, Emberwild
+and Orbit Blitz can each save up to 65,536 characters.
 Other games and the legacy Firebase fallback retain temporary in-frame storage.
 Neither camera access nor the sandbox permissions change.
 

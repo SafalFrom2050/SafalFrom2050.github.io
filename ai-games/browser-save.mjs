@@ -7,6 +7,11 @@ const limits = new Map([
   ['kB8vPhk1m5VxkAyQlzQH', 1048576], // Gravity Rushdown, including replay ghosts
   ['lDbCE44NU8flA1BEWp30', 65536],   // Tiny World
   ['OWwfxDdB9THjaTaM8hXG', 524288],  // Sundial GT, including up to 11 postcard thumbnails
+  ['yR3bYkbUp2RB4xpqKpQb', 1048576],  // Voltbreak, including replay ghosts
+  ['1vl5IdOZ39nc77UJvMEE', 65536],  // Abysslight
+  ['DvULMItGteWqvFp2pHXw', 65536],  // Ironbloom
+  ['fOlIpulVvK24N2oDJXdY', 65536],  // Emberwild
+  ['tbjUILYp0Ds0f44yITHQ', 65536],  // Orbit Blitz
 ]);
 const sessions = new WeakMap();
 const request = 'alt-games:progress:v1';
