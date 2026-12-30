@@ -4,6 +4,8 @@ const { validId } = require('../ai-games/artifact.mjs');
 const { publicImage } = require('./sync-ai-games');
 const { ROOT, ORIGIN, read, write, escape, json, insert } = require('./site');
 const { brandedTitle, metadata } = require('./metadata');
+const { lineup } = require('./bio');
+const { preview } = require('./ai-previews');
 
 function render(template, game, url) {
     const { id, title, image } = game;
@@ -20,6 +22,39 @@ function render(template, game, url) {
     return insert(template, 'metadata', tags + '\n  <script type="application/ld+json">' + json(schema) + '</script>')
         .replace('<body>', () => `<body data-game-id="${id}">`)
         .replace('<h1 id="title">AI game</h1>', () => `<h1 id="title">${escape(title)}</h1>`);
+}
+
+function renderBio(games, sharePath) {
+    const {lead, trending, label, featured, picks, more} = lineup(games);
+    const heading = trending ? 'Trending on Instagram' : lead.category || 'AI Games';
+    const intro = lead.description.match(/^.{1,84}?[.!?](?=\s|$)/)?.[0];
+    const hero = `    <a class="feature" href="${sharePath(lead.id)}">
+      <img class="cover" src="${escape(preview(lead,true))}" width="1200" height="675" alt="" fetchpriority="high">
+      <div class="lab-title">
+        <span class="lab-tag">${trending ? '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 17 7-7 4 4 7-8m-6 0h6v6"/></svg>' : ''}${escape(heading)}</span>
+        <h1>${escape(lead.title)}</h1>
+        ${intro ? '<p>' + escape(intro) + '</p>' : ''}
+      </div>
+      <span class="pill"><svg class="glyph" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg>Play now</span>
+    </a>`;
+
+    function tile(game) {
+        return `        <li><a class="tile" href="${sharePath(game.id)}">
+          <img class="icon" src="${escape(preview(game))}" width="416" height="260" alt="" loading="lazy">
+          <span class="card-text"><strong>${escape(game.title)}</strong><small>${escape(game.category || 'AI Games')}</small></span>
+        </a></li>`;
+    }
+    function shelf(id, title, list) {
+        if (!list.length) return '';
+        return `    <section class="shelf" aria-labelledby="${id}">
+      <h2 id="${id}">${title}</h2>
+      <ul class="games${list === more ? '' : ' curated'}" role="list">
+${list.map(tile).join('\n')}
+      </ul>
+    </section>`;
+    }
+    return [hero, shelf('featured-title', label, featured), shelf('editors-title', 'Editor’s Picks', picks),
+        shelf('more-title', 'More games', more)].filter(Boolean).join('\n');
 }
 
 function build() {
@@ -45,6 +80,8 @@ export const shareIds = new Set(${JSON.stringify(games.map(game => game.id), nul
     }
     const library = 'ai-games/library/index.html';
     write(library, insert(read(library), 'ai-links', links.join('\n')));
+    const bio = 'bio/index.html';
+    write(bio, insert(read(bio), 'lab-games', renderBio(games, sharePath)));
 
     // Only prune our own generated HTML when a game is withdrawn.
     const directory = path.join(ROOT, 'ai-games/play');
@@ -58,5 +95,5 @@ export const shareIds = new Set(${JSON.stringify(games.map(game => game.id), nul
     console.log('Built', games.length, 'AI game share pages.');
 }
 
-module.exports = { render };
+module.exports = { render, renderBio };
 if (require.main === module) build();

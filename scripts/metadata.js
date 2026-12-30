@@ -10,6 +10,7 @@ const coverAlts = new Map([
     [skyloop, 'Alt Games Portal — AI games by Skyloop. Skyloop builds a floating island with a star gate.']
 ]);
 const website = { '@id': ORIGIN + '/#website' };
+const {lead} = require('./bio').lineup(JSON.parse(read('scripts/ai-games.json')));
 const publisher = {
     '@type': 'Organization', '@id': ORIGIN + '/#organization',
     name: brand, url: ORIGIN + '/',
@@ -32,8 +33,9 @@ const pages = {
         description: 'Play AI games made by the Alt Games Portal community. Try a game in your browser, then make and share your own with Skyloop on Android.'
     },
     '/bio/': {
-        name: 'Game Lab with Skyloop', studio: true,
-        description: 'Meet Skyloop, your game creation guide in the Alt Games Portal Android app. Describe your idea, pick a style and play the game you create.'
+        type: 'CollectionPage', name: 'Game Lab – Featured Games & Editor’s Picks', studio: true,
+        image: lead?.image || cover, imageAlt: lead && 'Game preview for ' + lead.title,
+        description: 'Play featured games and editor’s picks in your browser. Discover new games from the community and create your own with Skyloop on Android.'
     },
     '/about/': {
         type: 'AboutPage', name: 'About ' + brand,

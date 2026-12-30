@@ -1,5 +1,6 @@
 // Public Firestore projection only. Never write prompts, identities, game files or download tokens.
 const { validId } = require('../ai-games/artifact.mjs');
+const { syncShowcase } = require('./bio');
 const { write } = require('./site');
 
 const base = 'projects/dif-instantgames/databases/(default)/documents';
@@ -24,14 +25,17 @@ function publicGame(doc) {
     const description = text(fields.description?.stringValue);
     const images = fields.screenshotUrls?.arrayValue?.values || [];
     const image = images.map(value => publicImage(value.stringValue)).find(Boolean);
-    return { id, title, description, image };
+    const category = text(fields.category?.stringValue).slice(0,40).replace(/\b3d\b/ig,'3D') || undefined;
+    const created = Date.parse(fields.createdAt?.timestampValue);
+    const releaseDay = Number.isFinite(created) ? Math.floor(created / 86400000) : undefined;
+    return { id, title, description, image, category, releaseDay };
 }
 
 async function snapshot(request = fetch) {
     const batchSize = 100;
     const query = {
         from: [{collectionId:'ai_games'}],
-        select: {fields:['title','description','screenshotUrls','isPublished','publishStatus'].map(fieldPath => ({fieldPath}))},
+        select: {fields:['title','description','screenshotUrls','category','createdAt','isPublished','publishStatus'].map(fieldPath => ({fieldPath}))},
         where: {compositeFilter:{op:'AND', filters:[
             {fieldFilter:{field:{fieldPath:'isPublished'}, op:'EQUAL', value:{booleanValue:true}}},
             {fieldFilter:{field:{fieldPath:'publishStatus'}, op:'EQUAL', value:{stringValue:'complete'}}}
@@ -64,7 +68,11 @@ async function snapshot(request = fetch) {
 }
 
 module.exports = { publicGame, publicImage, snapshot };
-if (require.main === module) snapshot().then(games => {
+if (require.main === module) snapshot().then(async games => {
+    const selected = await syncShowcase(games).catch(() => {
+        console.warn('Showcase unavailable. Keeping the last public selections.');
+    });
+    if (selected) write('scripts/ai-showcase.json', JSON.stringify(selected, null, 2));
     write('scripts/ai-games.json', JSON.stringify(games, null, 2));
     console.log('Synced', games.length, 'published AI games with', games.filter(g => g.image).length, 'public screenshots.');
 }).catch(error => { console.error(error); process.exitCode = 1; });

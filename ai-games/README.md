@@ -12,7 +12,8 @@ link directly can only see the generic Skyloop artwork. New games use this
 fallback until the next successful refresh and deployment.
 
 The hourly Build Game Pages workflow projects only titles, descriptions,
-screenshot references and publication flags from the public Firestore query.
+screenshot references, categories, creation dates and publication flags from
+the public Firestore query. It stores dates as release days.
 `scripts/sync-ai-games.js` saves the preview fields without download tokens.
 `scripts/build-ai-games.js` renders `play/<id>/index.html` from the shared
 player shell, refreshes the share ID list and removes withdrawn pages.
