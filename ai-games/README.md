@@ -64,7 +64,7 @@ destroys its frame and resources.
 ## Progress in this browser
 
 Sundial GT, Skywake, Pocket Kaiju, Blackwater, Gravity Rushdown, Tiny World,
-Voltbreak, Abysslight, Ironbloom, Emberwild, Orbit Blitz and Stormback keep
+Voltbreak, Abysslight, Ironbloom, Emberwild, Orbit Blitz, Stormback and Overtide keep
 their checkpoints, unlocks, records and preferences in this browser profile
 on `gamesp.xyz`. The library and direct links use the same save for a game.
 Closing the browser or updating a game preserves that save. Clearing site
@@ -75,7 +75,7 @@ The portal never uploads this progress or associates it with a user account.
 Submitting a guest score is a separate, optional action.
 
 `browser-save.mjs` binds a storage slot to the public ID of a validated
-release frame. Only the twelve listed titles can request a slot. Their entry
+release frame. Only the thirteen listed titles can request a slot. Their entry
 modules transfer a MessagePort to the portal before reading game state.
 The portal checks the exact sandbox window, including the single nested game
 inside the score player. A game can read only its own initial record and
@@ -95,7 +95,11 @@ Stormback keeps the campaign and Quick Ride in one slot of up to 262,144
 characters. If space runs low, it drops optional ghost traces before any
 beacons, equipment, medals or scores.
 
-These six portrait games save to localStorage. A forced browser stop on
+Overtide stores the parked car, campaign, settings and one timed ghost in up
+to 65,536 characters. If a new ghost is too large, the game still saves the
+other progress and keeps the prior ghost.
+
+These seven games save to localStorage. A forced browser stop on
 Android can leave an earlier version on disk even after a successful write.
 Where available, the portal records the latest checkpoint in a strict
 IndexedDB transaction in the same browser profile. It can repair a missing

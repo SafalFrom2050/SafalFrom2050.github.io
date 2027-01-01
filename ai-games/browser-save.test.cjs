@@ -14,6 +14,7 @@ module.exports = async function testBrowserSaves(browser, base) {
     ['fOlIpulVvK24N2oDJXdY', 65536], // Emberwild
     ['tbjUILYp0Ds0f44yITHQ', 65536], // Orbit Blitz
     ['GUSB3w7nySYECmc7au5P', 262144], // Stormback, campaign and Quick Ride
+    ['tNgpyFT6iPXrW5cBvZlG', 65536], // Overtide, including a personal ghost
   ]);
   const slot = id => 'alt-games:progress:v1:' + id;
   const origin = 'https://skyloop-play-pilot.skyloop-shared-game-assets.workers.dev';

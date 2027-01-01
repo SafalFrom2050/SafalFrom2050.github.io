@@ -15,6 +15,7 @@ const checkpointLimits = new Map([
   ['fOlIpulVvK24N2oDJXdY', 65536],  // Emberwild
   ['tbjUILYp0Ds0f44yITHQ', 65536],  // Orbit Blitz
   ['GUSB3w7nySYECmc7au5P', 262144], // Stormback, campaign and Quick Ride
+  ['tNgpyFT6iPXrW5cBvZlG', 65536], // Overtide, including a personal ghost
 ]);
 for (const [id, limit] of checkpointLimits) limits.set(id, limit);
 const sessions = new WeakMap();
